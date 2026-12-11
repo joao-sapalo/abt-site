@@ -3,7 +3,11 @@
  * Fonte: conteudos/textos-pt.md e maquete v0.4. A rever por um falante angolano.
  * Regra: nada de números, nomes, datas ou parceiros que não estejam validados.
  */
+import pages from './pt-pages';
+
 const pt = {
+  pages,
+
   meta: {
     siteName: 'Africa Builds Tech',
     tagline: 'Built in Africa. Ready for the World.',
