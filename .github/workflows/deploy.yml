@@ -90,7 +90,7 @@ jobs:
       # ---- FTP (shared cPanel without SSH) ----
       - name: Deploy with FTP
         if: env.DEPLOY_METHOD == 'ftp'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
