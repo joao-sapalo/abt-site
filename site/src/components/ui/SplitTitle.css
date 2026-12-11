@@ -1,0 +1,19 @@
+.split__w {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  transform: translateY(0.45em);
+  transition: opacity 0.6s, transform 0.6s var(--ease-out);
+  transition-delay: calc(var(--i) * 55ms);
+}
+
+.split.is-in .split__w {
+  opacity: 1;
+  transform: none;
+}
+
+html.leve .split__w {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
