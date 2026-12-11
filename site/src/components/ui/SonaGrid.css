@@ -1,0 +1,28 @@
+.sona {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.sona--texture .sona__grid { opacity: 0.15; }
+.sona--presence .sona__grid { opacity: 0.3; }
+
+.sona__line {
+  stroke-dasharray: 0.18 0.82;
+  stroke-dashoffset: 1;
+  animation: sona-run 9s linear infinite;
+  filter: drop-shadow(0 0 6px rgba(232, 100, 44, 0.7));
+}
+
+@keyframes sona-run {
+  to { stroke-dashoffset: 0; }
+}
+
+html.leve .sona__line {
+  animation: none;
+  stroke-dasharray: none;
+  opacity: 0.6;
+}
