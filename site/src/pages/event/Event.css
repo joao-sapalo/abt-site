@@ -72,3 +72,50 @@
 @media (max-width: 700px) {
   .event-dates { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* ABT family logos under the partner names. */
+.initiative {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(242, 230, 211, 0.14);
+}
+
+.initiative__label {
+  margin: 0 0 22px;
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+
+.initiative__logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 28px 44px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.initiative__logos img {
+  display: block;
+  max-width: 44vw;
+  opacity: 0.9;
+  transition: opacity var(--dur-fast);
+}
+
+.initiative__logos li:hover img {
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .initiative__logos {
+    gap: 22px 28px;
+  }
+
+  .initiative__logos img {
+    height: 30px !important;
+  }
+}

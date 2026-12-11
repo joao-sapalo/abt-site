@@ -207,6 +207,7 @@ const pages = {
     partnersTitle: 'Com o apoio de',
     partners: ['União Africana', 'AMDC'],
     partnersNote: 'Nomes autorizados; logótipos só com autorização renovada.',
+    initiative: 'Uma iniciativa Africa Builds Tech',
     galleryTitle: 'A 1.ª edição em fotografias',
     galleryLead: '36 fotografias reais: os projetos dos jovens, a chegada do público, a plateia e o palco.',
     galleryCta: 'Entrar na galeria',

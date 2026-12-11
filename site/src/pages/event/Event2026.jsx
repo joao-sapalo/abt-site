@@ -8,6 +8,17 @@ import Journey from '../../components/home/Journey';
 import { Numbers, Funnel } from '../../components/home/Stats';
 import Button from '../../components/ui/Button';
 import GalleryTeaser from '../../components/gallery/GalleryTeaser';
+import Logo from '../../components/ui/Logo';
+
+// ABT family, single-colour sand versions (made for dark backgrounds).
+const FAMILY = [
+  ['africa-builds-tech_mono-sable.svg', 'Africa Builds Tech'],
+  ['abt-studio_mono-sable.svg', 'ABT Studio'],
+  ['abt-foundation_mono-sable.svg', 'ABT Foundation'],
+  ['abt-academy_mono-sable.svg', 'ABT Academy'],
+  ['abt-accelerator_mono-sable.svg', 'ABT Accelerator'],
+  ['abt-desafios_mono-sable.svg', 'ABT Desafios'],
+];
 import './Event.css';
 
 export default function Event2026() {
@@ -52,6 +63,16 @@ export default function Event2026() {
           ))}
         </ul>
         <p className="note">{p('partnersNote')}</p>
+        <div className="initiative">
+          <p className="initiative__label">{p('initiative')}</p>
+          <ul className="initiative__logos">
+            {FAMILY.map(([file, name]) => (
+              <li key={file}>
+                <Logo file={file} alt={name} height={40} />
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
       <Doors />
     </>

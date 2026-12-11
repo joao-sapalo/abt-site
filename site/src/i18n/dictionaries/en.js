@@ -278,6 +278,7 @@ const en = {
       galleryTitle: 'The 1st edition in photos',
       galleryLead: '36 real photos: the young people\'s projects, the crowd arriving, the audience and the stage.',
       galleryCta: 'Enter the gallery',
+      initiative: 'An Africa Builds Tech initiative',
     },
     gallery: {
       seoTitle: 'Gallery 2026 — the 1st edition in photos',
