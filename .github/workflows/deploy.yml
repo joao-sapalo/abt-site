@@ -46,7 +46,6 @@ jobs:
         run: npm run build
         env:
           CI: true
-          GENERATE_SOURCEMAP: false
           REACT_APP_SITE_URL: ${{ vars.SITE_URL }}
           REACT_APP_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
           REACT_APP_ACADEMY_URL: ${{ vars.ACADEMY_URL }}
