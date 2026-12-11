@@ -198,7 +198,7 @@ npm run build && npm run serve   # http://localhost:5000
 
 1. Antes de terminar a sessão, atualiza as secções 1, 2, 3 e 8.
 2. Regista decisões novas na secção 5 e bloqueios na secção 6.
-3. Commits sempre com o autor `joao-sapalo` (já configurado no repo; não mudar `user.name`/`user.email`). Um commit por feature ou fix, em Conventional Commits (`feat(scope):`, `fix(scope):`, `docs:` …).
+3. Commits sempre com o autor `joao-sapalo` (já configurado no repo; não mudar `user.name`/`user.email`). **Sem** linhas `Co-Authored-By` de agentes/IA: o único contribuidor é o utilizador. Um commit por feature ou fix, em Conventional Commits (`feat(scope):`, `fix(scope):`, `docs:` …).
 4. Não apagues trabalho de outro agente sem confirmar no histórico.
 5. Mantém o dossier original intacto. Nunca escrevas “em constituição” e nunca menciones as entidades proibidas (o CI verifica).
 6. Nada vai para produção sem a validação de Leslie DIBY.
