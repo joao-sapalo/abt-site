@@ -46,10 +46,14 @@
 - [x] Secções da home: Studio demo, Programas, Edição 2027, Prova, Sobre, Portas.
 - [x] Modo dados leves: liga-se com *Save-Data*, *reduced motion* ou o botão; desliga o Lenis e o vídeo.
 
-**Páginas** (19 rotas × PT/EN/FR, lazy-loaded)
+**Páginas** (20 rotas × PT/EN/FR, lazy-loaded)
 - [x] Studio, Studio/Demos, Studio/Portfólio.
 - [x] Foundation, Academy, Accelerator, Desafios.
-- [x] Evento 2026, Evento 2027.
+- [x] Evento 2026 (com teaser em rolos de filme), Evento 2027.
+- [x] **Galeria 2026** (`/:lang/evento/2026/galeria`), com 36 fotografias reais da 1.ª edição:
+  - túnel 3D: o scroll move a câmara através das fotos;
+  - 4 capítulos em mosaico 16:9, com inclinação e foco de luz que seguem o rato;
+  - visualizador em ecrã inteiro: teclado, swipe, projeção automática, miniaturas e link por foto (`#foto-07`).
 - [x] Sobre, Equipa, Imprensa (kit de logótipos), Parceiros.
 - [x] Contacto, Notícias, Privacidade, Termos, Aviso legal, 404.
 
@@ -128,7 +132,8 @@
 | IDs de analytics (Meta, TikTok, GA) | ❌ Não recebidos | Equipa técnica |
 | URL do portal Academy | ❌ Não validado | Agente Academy |
 | Retrato, biografia e citação de Leslie | ❌ Não recebidos | Leslie / Elísio |
-| Fotos e vídeos reais 2026 (vídeo do hero) | ❌ Não recebidos | Elísio |
+| Fotos e vídeos reais 2026 (vídeo do hero) | 🟡 36 fotos recebidas (galeria); vídeo do hero ainda não | Elísio |
+| Autorização de imagem das pessoas nas fotos da galeria | ❌ Por confirmar antes de publicar (Lei 22/11; o dossier pede acordo escrito dos jovens) | Leslie |
 | Nomes e fichas dos 16 projetos Accelerator | ❌ Não recebidos | Agente Accelerator |
 | Programa 2027 | ❌ Não validado | Leslie |
 | Revisão das traduções EN/FR | ❌ Pendente | Tradutor nativo |
@@ -177,6 +182,13 @@ Ficheiros-chave para editar conteúdos:
 ### 2026-12-11 — Migração para Vite
 - `react-scripts` removido; Vite 8 + Vitest 5 + ESLint 9. Dev server pronto em ~0,7 s; build em ~2 s; JS principal 131 KB gzip.
 - PostgreSQL 18 instalado no PC do utilizador via winget (fora do projeto; o site ainda não usa base de dados).
+
+### 2026-12-11 — Galeria imersiva 2026
+- Originais em `site/imagens-evento/`. `npm run gallery` (sharp) gera `public/galeria/2026/NN.webp` (1920 px), `NN-sm.webp` (640 px) e `src/data/gallery2026.json` (dimensões, cor dominante, pré-visualização desfocada). O resultado vai para o git; o CI não precisa de sharp.
+- Capítulos e seleção do túnel: `src/data/gallery2026.js`. Ao acrescentar fotos, correr `npm run gallery` e pôr os novos ids num capítulo (há um teste que o exige).
+- Componentes em `src/components/gallery/`: DepthTunnel, GalleryChapter, Lightbox e GalleryTeaser.
+- As legendas descrevem só o que se vê nas fotos: sem nomes de pessoas, sem dados inventados.
+- O `react-router-dom` foi atualizado para a 7.18 (alteração do utilizador, testada e incluída). JS principal: 138 KB gzip.
 
 ### 2026-12-11 — Fase 2 (documentação)
 - 10 capturas em `docs/images/`; README completo; `docs/DEPLOY.md`; este ficheiro atualizado.

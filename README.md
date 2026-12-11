@@ -95,6 +95,7 @@ Corre-se em `site/`.
 | `npm run test:ci` | Testes uma vez (usado no CI) |
 | `npm run lint` | ESLint, zero avisos permitidos |
 | `npm run sitemap` | Regenera `public/sitemap.xml` a partir de `src/routes.js` |
+| `npm run gallery` | Otimiza as fotos de `imagens-evento/` para a galeria: WebP em 2 tamanhos e metadados |
 | `npm run serve` | Serve o build como SPA na porta 5000 |
 
 ---
@@ -143,6 +144,10 @@ Corre-se em `site/`.
   - Telemóvel: modo “stories”, que avança com toques.
 - **Cortina de transição** entre universos, na cor de cada marca.
 - **Contadores e funil** dos números oficiais 2026, que animam quando entram no ecrã.
+- **Galeria 2026** (`/pt/evento/2026/galeria`), com 36 fotografias reais:
+  - túnel 3D em que o scroll atravessa as fotos;
+  - capítulos em mosaico com inclinação 3D e foco de luz;
+  - visualizador em ecrã inteiro com swipe, teclado, projeção automática e link próprio para cada foto.
 - **Trama lusona** (`SonaGrid`) como fundo, com zonas livres para não cruzar logótipos nem títulos.
 - **Modo dados leves** (`html.leve`): liga-se sozinho com *Save-Data* ou `prefers-reduced-motion`, ou com o botão no cabeçalho. Desliga o vídeo, o Lenis e as animações pesadas.
 - Som ambiente opcional, desligado por omissão.
