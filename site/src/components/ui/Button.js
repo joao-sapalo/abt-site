@@ -48,7 +48,7 @@ export default function Button({
   if (url) {
     const external = /^https?:/.test(url);
     return (
-      <a className={cls} href={url} onClick={handle} {...(external ? { target: '_blank', rel: 'noopener' } : {})} {...rest}>
+      <a className={cls} href={url} onClick={handle} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} {...rest}>
         {content}
       </a>
     );
