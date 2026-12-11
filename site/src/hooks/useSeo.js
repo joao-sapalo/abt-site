@@ -44,7 +44,8 @@ export default function useSeo({ title, description, image } = {}) {
     setMeta('property', 'og:description', desc);
     setMeta('property', 'og:url', url);
     setMeta('property', 'og:locale', { pt: 'pt_AO', en: 'en_US', fr: 'fr_FR' }[lang]);
-    setMeta('property', 'og:image', image || `${SITE_URL}/og-image.png`);
+    const ogImage = image ? (image.startsWith('/') ? `${SITE_URL}${image}` : image) : `${SITE_URL}/og-image.png`;
+    setMeta('property', 'og:image', ogImage);
     setLink('canonical', url);
     LANGS.forEach((l) => setLink('alternate', `${SITE_URL}${switchLangPath(pathname, l)}`, l));
     setLink('alternate', `${SITE_URL}${switchLangPath(pathname, DEFAULT_LANG)}`, 'x-default');
