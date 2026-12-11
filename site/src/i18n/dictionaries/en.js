@@ -118,7 +118,7 @@ const en = {
       foundation: {
         label: 'ABT Foundation: a young person’s path',
         kicker: 'A young person’s path',
-        logo: 'abt-foundation_dark.svg',
+        logo: 'abt-foundation_malachite.svg',
         logoAlt: 'ABT Foundation',
         kind: 'ai',
         frames: [
