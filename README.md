@@ -65,7 +65,7 @@ Orçamento atual do build: **JS principal ≈ 132 KB gzip** (limite 150 KB) e **
 
 ## Começar
 
-Requisitos: **Node 20 LTS** (ver `.nvmrc`) e npm.
+Requisitos: **Node 24 LTS** (mínimo 22.12, exigido pelo Vitest e pelo jsdom; ver `.nvmrc`) e npm.
 
 ```bash
 cd site

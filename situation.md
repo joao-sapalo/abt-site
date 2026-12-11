@@ -16,7 +16,7 @@
 | Autor dos commits | `joao-sapalo <269934922+joao-sapalo@users.noreply.github.com>` (config local do repo) |
 | Commits | ~92 (meta do cliente: ~500 commits com sentido, um por feature ou fix) |
 | App | `site/` (Vite 8 + React 18; testes Vitest; ESLint 9 flat config) |
-| Node | 20 LTS (`.nvmrc`) |
+| Node | 24 LTS (`.nvmrc`; mínimo 22.12) |
 | Responsável de validação | Leslie DIBY |
 
 ---

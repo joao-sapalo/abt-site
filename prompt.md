@@ -188,7 +188,7 @@ Estrutura em `/pt` (padrão), `/en` e `/fr`. Slugs iguais nas três línguas, co
 
 ### Nota sobre o CRA → Vite
 
-O projeto começou em CRA (`react-scripts@5.0.1`), mas o arranque era muito lento e foi migrado para **Vite** a pedido do cliente. O build continua estático, na mesma pasta `build/` (`static/js|css|media`), com o prefixo `REACT_APP_` nas variáveis de ambiente. O deploy em cPanel não muda. Node recomendado: **20 LTS**; o build também foi validado em Node 26.
+O projeto começou em CRA (`react-scripts@5.0.1`), mas o arranque era muito lento e foi migrado para **Vite** a pedido do cliente. O build continua estático, na mesma pasta `build/` (`static/js|css|media`), com o prefixo `REACT_APP_` nas variáveis de ambiente. O deploy em cPanel não muda. Node recomendado: **24 LTS** (mínimo 22.12); validado também em Node 26.
 
 ---
 
