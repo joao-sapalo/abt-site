@@ -1,0 +1,232 @@
+.journey {
+  position: relative;
+  background: var(--abt-night-deep);
+}
+
+.journey__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.journey__frame {
+  position: relative;
+  min-height: 70vh;
+  display: grid;
+  align-items: end;
+}
+
+.journey__media {
+  position: absolute !important;
+  inset: 0;
+  min-height: 0;
+}
+
+.journey__media .media__caption {
+  top: calc(120px + env(safe-area-inset-top, 0px));
+  margin: 0 var(--gutter);
+}
+
+.journey__frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 35%, rgba(5, 7, 11, 0.88));
+  pointer-events: none;
+}
+
+.journey__cap {
+  position: relative;
+  z-index: 2;
+  padding-block: 0 96px;
+  display: grid;
+  gap: 22px;
+  justify-items: stretch;
+}
+
+.journey__text {
+  font-size: clamp(30px, 4.6vw, 66px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  width: 100%;
+}
+
+.journey__head {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: calc(88px + env(safe-area-inset-top, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.journey__head small {
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.journey__segs {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 44px;
+  display: flex;
+  gap: 6px;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.journey__segs i {
+  flex: 1;
+  height: 3px;
+  background: color-mix(in srgb, var(--abt-sable) 25%, transparent);
+  overflow: hidden;
+}
+
+.journey__segs i::after {
+  content: '';
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--abt-sable);
+  transition: width 0.4s var(--ease-out);
+}
+
+.journey__segs i.is-done::after,
+.journey__segs i.is-on::after {
+  width: 100%;
+}
+
+.journey__count {
+  position: absolute;
+  z-index: 3;
+  right: var(--gutter);
+  bottom: 60px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+
+.journey__tap,
+.journey__hint {
+  display: none;
+}
+
+/* Desktop: pinned screen, the scroll chooses the shot */
+.journey--pin {
+  height: calc(var(--n) * 85vh);
+}
+
+.journey--pin .journey__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.journey--pin .journey__frame,
+.journey--story .journey__frame {
+  position: absolute;
+  inset: 0;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+  pointer-events: none;
+}
+
+.journey--pin .journey__frame.is-on,
+.journey--story .journey__frame.is-on {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Cinematic push-in on the active shot */
+.journey--pin .journey__media .media__art,
+.journey--story .journey__media .media__art {
+  transition: transform 6s linear;
+}
+
+.journey--pin .journey__frame.is-on .journey__text,
+.journey--story .journey__frame.is-on .journey__text {
+  animation: journey-rise 0.8s var(--ease-out) both;
+}
+
+@keyframes journey-rise {
+  from { opacity: 0; transform: translateY(28px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+/* Phone: stories */
+.journey--story .journey__sticky {
+  position: relative;
+  height: min(88svh, 760px);
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.journey--story .journey__segs {
+  top: calc(76px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+}
+
+.journey--story .journey__segs i.is-on::after {
+  width: 0;
+  transition: none;
+  animation: seg-fill linear forwards;
+}
+
+.journey--story.is-paused .journey__segs i.is-on::after {
+  animation-play-state: paused;
+}
+
+.journey--story .journey__media .media__caption {
+  top: auto;
+  bottom: 230px;
+}
+
+.journey--story .journey__tap {
+  display: block;
+  position: absolute;
+  z-index: 2;
+  top: 130px;
+  bottom: 200px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.journey--story .journey__tap--prev { left: 0; width: 30%; }
+.journey--story .journey__tap--next { right: 0; width: 70%; }
+
+.journey--story .journey__hint {
+  display: block;
+  position: absolute;
+  z-index: 3;
+  left: var(--gutter);
+  bottom: 18px;
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+.journey--story .journey__count { bottom: 18px; }
+
+@keyframes seg-fill {
+  to { width: 100%; }
+}
+
+/* Light data mode: stacked shots */
+.journey--stack .journey__head {
+  position: static;
+  padding-block: 96px 16px;
+}
