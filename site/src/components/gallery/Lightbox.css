@@ -1,0 +1,328 @@
+/* Full-screen viewer for the event gallery. */
+html.lb-open,
+html.lb-open body {
+  overflow: hidden;
+}
+
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--abt-night-deep);
+  color: var(--abt-sable);
+  animation: lb-in 0.35s var(--ease-out) both;
+}
+
+/* The photo itself, blurred and enlarged, tints the whole screen. */
+.lb__ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lb__ambient img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(48px) saturate(1.3);
+  transform: scale(1.25);
+  opacity: 0.42;
+  animation: lb-fade 0.8s ease both;
+}
+
+.lb__ambient::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(80% 70% at 50% 50%, transparent, rgba(5, 7, 11, 0.85));
+}
+
+.lb__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px var(--gutter);
+}
+
+.lb__count {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  min-width: 0;
+}
+
+.lb__count b {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.lb__count span {
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  opacity: 0.7;
+}
+
+.lb__count em {
+  font-style: normal;
+  font-size: var(--fs-small);
+  opacity: 0.85;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lb__actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lb__btn {
+  height: 44px;
+  min-width: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 230, 211, 0.28);
+  background: rgba(5, 7, 11, 0.4);
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-small);
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background var(--dur-fast), border-color var(--dur-fast);
+}
+
+.lb__btn--icon {
+  padding: 0;
+  font-size: 1.125rem;
+}
+
+.lb__btn:hover,
+.lb__btn:focus-visible,
+.lb__btn[aria-pressed='true'] {
+  background: rgba(242, 230, 211, 0.14);
+  border-color: var(--abt-sable);
+}
+
+.lb__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0 clamp(16px, 8vw, 120px);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+}
+
+.lb__stage.is-dragging {
+  cursor: grabbing;
+}
+
+.lb__figure {
+  margin: 0;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  width: min(100%, calc((100vh - 230px) * 16 / 9));
+  background-size: cover;
+  background-position: center;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  animation: lb-photo 0.55s var(--ease-out) both;
+}
+
+.lb__drag {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.lb__stage.is-dragging .lb__drag {
+  transition: none;
+}
+
+.lb__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* Projection mode: slow Ken Burns push while the timer runs. */
+.lb__figure.is-playing img {
+  animation: lb-kenburns 5.4s linear both;
+}
+
+.lb__timer {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  width: min(240px, 40vw);
+  height: 2px;
+  margin-left: min(-120px, -20vw);
+  background: var(--abt-orange);
+  transform-origin: left;
+  animation: lb-timer linear both;
+}
+
+.lb__nav {
+  position: absolute;
+  top: 50%;
+  width: 56px;
+  height: 56px;
+  margin-top: -28px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 230, 211, 0.28);
+  background: rgba(5, 7, 11, 0.45);
+  color: var(--abt-sable);
+  font-size: 1.25rem;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: background var(--dur-fast), transform var(--dur-fast);
+}
+
+.lb__nav:hover,
+.lb__nav:focus-visible {
+  background: rgba(242, 230, 211, 0.16);
+  transform: scale(1.06);
+}
+
+.lb__nav--prev { left: clamp(8px, 2vw, 32px); }
+.lb__nav--next { right: clamp(8px, 2vw, 32px); }
+
+.lb__thumbs {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  padding: 14px var(--gutter) 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.lb__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.lb__thumbs button {
+  flex: 0 0 auto;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.4;
+  scroll-snap-align: center;
+  outline-offset: 2px;
+  transition: opacity var(--dur-fast), transform var(--dur-fast);
+}
+
+.lb__thumbs button:hover,
+.lb__thumbs button:focus-visible {
+  opacity: 0.85;
+}
+
+.lb__thumbs button[aria-current='true'] {
+  opacity: 1;
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 2px var(--abt-sable);
+}
+
+.lb__thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.lb__keys {
+  position: relative;
+  margin: 0;
+  padding: 0 var(--gutter) 14px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  opacity: 0.5;
+  text-align: center;
+}
+
+@keyframes lb-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes lb-fade {
+  from { opacity: 0; }
+}
+
+@keyframes lb-photo {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * 60px)) scale(0.97);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@keyframes lb-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.08) translate(-1%, -1%); }
+}
+
+@keyframes lb-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+html.leve .lb,
+html.leve .lb__figure,
+html.leve .lb__ambient img,
+html.leve .lb__figure.is-playing img {
+  animation: none;
+}
+
+@media (max-width: 700px) {
+  .lb__nav {
+    display: none; /* swipe instead */
+  }
+
+  .lb__fs,
+  .lb__keys,
+  .lb__count em {
+    display: none;
+  }
+
+  .lb__stage {
+    padding: 0;
+  }
+
+  .lb__figure {
+    border-radius: 0;
+    width: 100%;
+  }
+
+  .lb__thumbs button {
+    width: 72px;
+  }
+}
