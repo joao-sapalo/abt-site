@@ -19,7 +19,7 @@ export default function CookieBanner() {
   const decide = (choice) => setConsent(saveConsent(choice));
 
   return (
-    <section className="cookies" role="region" aria-label={t('cookies.title')}>
+    <section className="cookies" aria-label={t('cookies.title')}>
       <p>
         {t('cookies.text')} <Link to={path('privacidade')}>{t('cookies.policy')}</Link>
       </p>

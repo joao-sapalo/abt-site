@@ -39,13 +39,13 @@ export default function Footer() {
             <h4>{t('footer.contact')}</h4>
             <ul>
               <li>
-                <a href={whatsappLink()} target="_blank" rel="noopener">
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">
                   WhatsApp {WHATSAPP_DISPLAY}
                 </a>
               </li>
               {SOCIAL.map((s) => (
                 <li key={s.label}>
-                  <a href={s.href} target="_blank" rel="noopener">
+                  <a href={s.href} target="_blank" rel="noopener noreferrer">
                     {s.label}
                   </a>
                 </li>

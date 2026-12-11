@@ -34,7 +34,7 @@ export default function Doors({ title, items, id = 'construir' }) {
                 {inner}
               </Link>
             ) : (
-              <a key={d.title} className={cls} href={whatsappLink(d.action)} target="_blank" rel="noopener" onClick={track}>
+              <a key={d.title} className={cls} href={whatsappLink(d.action)} target="_blank" rel="noopener noreferrer" onClick={track}>
                 {inner}
               </a>
             );
