@@ -114,6 +114,7 @@ export default function Journey({ id, data, tone = 'night', mode: forcedMode }) 
                   caption={f.media}
                   video={f.video}
                   poster={f.poster}
+                  logo={data.kind === 'real' ? data.logo : undefined}
                   active={on && visible}
                   className="journey__media"
                 />

@@ -6,6 +6,7 @@ import './MediaSlot.css';
  * A photo/video slot. Until real media arrives (conteudos/medias.csv),
  * it renders an honest, art-directed placeholder with a caption.
  * When `video` is provided, the clip plays only while `active` and visible.
+ * `logo` (a file in /public/logos) fills the empty slot with an official logo.
  */
 export default function MediaSlot({
   tone = 'night',
@@ -16,6 +17,8 @@ export default function MediaSlot({
   poster,
   image,
   alt = '',
+  logo,
+  logoAlt = '',
   active = true,
   showCaption = true,
   className = '',
@@ -55,6 +58,11 @@ export default function MediaSlot({
         </video>
       )}
       {!image && !hasVideo && <div className="media__art" aria-hidden="true" />}
+      {logo && !image && !hasVideo && (
+        <div className="media__logo">
+          <img src={`${import.meta.env.BASE_URL}logos/${logo}`} alt={logoAlt} aria-hidden={logoAlt ? undefined : true} decoding="async" />
+        </div>
+      )}
       {showCaption && caption && !image && !hasVideo && (
         <figcaption className="media__caption">
           {label && <b>{label}</b>}
