@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { readConsent, saveConsent } from '../../lib/analytics';
@@ -13,13 +13,30 @@ export default function CookieBanner() {
   const [consent, setConsent] = useState(() => readConsent());
   const [custom, setCustom] = useState(false);
   const [prefs, setPrefs] = useState({ analytics: false, marketing: false });
+  const ref = useRef(null);
+
+  // Publish the banner height so fixed UI (hero chips, story bars) moves above it.
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = ref.current;
+    if (consent || !el || typeof ResizeObserver === 'undefined') {
+      root.style.setProperty('--cookie-h', '0px');
+      return undefined;
+    }
+    const ro = new ResizeObserver(() => root.style.setProperty('--cookie-h', `${el.offsetHeight + 12}px`));
+    ro.observe(el);
+    return () => {
+      ro.disconnect();
+      root.style.setProperty('--cookie-h', '0px');
+    };
+  }, [consent, custom]);
 
   if (consent) return null;
 
   const decide = (choice) => setConsent(saveConsent(choice));
 
   return (
-    <section className="cookies" aria-label={t('cookies.title')}>
+    <section ref={ref} className="cookies" aria-label={t('cookies.title')}>
       <p>
         {t('cookies.text')} <Link to={path('privacidade')}>{t('cookies.policy')}</Link>
       </p>
