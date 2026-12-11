@@ -11,7 +11,7 @@ export default function PageHero({ tone = 'night', logo, logoAlt, kicker, title,
   const [ref, inView] = useInView({ threshold: 0.1 });
   return (
     <section ref={ref} className={`phero phero--${tone} in ${inView ? 'is-in' : ''}`}>
-      <SonaGrid />
+      <SonaGrid className="sona--clear-left" />
       <div className="wrap phero__inner">
         {logo && <Logo file={logo} alt={logoAlt} height={56} className="phero__logo" />}
         {kicker && <span className="phero__kicker">{kicker}</span>}

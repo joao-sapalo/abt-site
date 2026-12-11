@@ -14,7 +14,7 @@ export default function Doors({ title, items, id = 'construir' }) {
   const doors = items || t('doors.items');
   return (
     <section className="doors band in" id={id}>
-      <SonaGrid />
+      <SonaGrid className="sona--clear-center" />
       <div className="wrap doors__inner">
         <SplitTitle>{title || t('doors.title')}</SplitTitle>
         <div className="doors__grid">

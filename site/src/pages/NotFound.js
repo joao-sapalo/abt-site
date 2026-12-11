@@ -16,7 +16,7 @@ export default function NotFound() {
   useSeo({ title: '404' });
   return (
     <section className="notfound in">
-      <SonaGrid />
+      <SonaGrid className="sona--clear-center" />
       <div className="wrap notfound__inner">
         <span className="notfound__code">404</span>
         <h1>{c.title}</h1>
