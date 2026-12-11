@@ -16,7 +16,8 @@
     "lint": "eslint src --max-warnings=0",
     "serve": "serve -s build -l 5000",
     "prebuild": "node scripts/generate-sitemap.js",
-    "sitemap": "node scripts/generate-sitemap.js"
+    "sitemap": "node scripts/generate-sitemap.js",
+    "gallery": "node scripts/build-gallery.mjs"
   },
   "dependencies": {
     "@fontsource/montserrat": "^5.3.1",
@@ -24,7 +25,7 @@
     "lenis": "^1.3.30",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "react-router-dom": "^6.30.6"
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
@@ -39,6 +40,7 @@
     "globals": "^17.15.0",
     "jsdom": "^31.2.0",
     "serve": "^14.2.8",
+    "sharp": "^0.35.6",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   }
