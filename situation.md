@@ -12,7 +12,8 @@
 | Fase | 2 — v1 completa em local; falta remoto, conteúdos reais e validação |
 | Saúde do projeto | 🟢 Lint ✔ · 17 testes ✔ · build ✔ (JS 131,7 KB gzip / limite 150) |
 | Site em produção | Não |
-| Repositório | Git local em `main`, **sem remoto** (o `gh` CLI não está instalado) |
+| Repositório | Git local em `main`; remoto `origin` = `github.com/joao-sapalo/abt-site` (**ainda público — não fazer push até ficar privado**); credencial GitHub guardada no Git Credential Manager |
+| Autor dos commits | `joao-sapalo <269934922+joao-sapalo@users.noreply.github.com>` (config local do repo) |
 | Commits | ~92 (meta do cliente: ~500 commits com sentido, um por feature ou fix) |
 | App | `site/` (CRA / react-scripts 5.0.1, React 18) |
 | Node | 20 LTS (`.nvmrc`) |
@@ -110,6 +111,7 @@
 | 2026-12-11 | Título do PageHero com animação CSS (sem observer) | Pinta logo, melhor LCP. |
 | 2026-12-11 | Botão do portal Academy só com `REACT_APP_ACADEMY_URL` | URL do portal ainda não validada. |
 | 2026-12-11 | Sem preços, sem dados inventados; IA sempre legendada | Regras absolutas do dossier. |
+| 2026-12-11 | Todos os commits em nome de `joao-sapalo` (email noreply do GitHub); histórico reescrito antes do 1.º push, original em `backup/autor-original` | Pedido do utilizador: commits ligados à sua conta. |
 | 2026-12-11 | Repositório deve ser **privado** | `prompt.md` contém notas internas e nomes restritos. |
 
 ---
@@ -118,7 +120,7 @@
 
 | Item | Estado | Precisa de |
 |---|---|---|
-| Repositório GitHub (remoto) | ❌ Por criar | Utilizador: criar repo privado ou instalar `gh` e autenticar |
+| Repositório GitHub (remoto) | ⏳ Criado mas **público**; push adiado pelo utilizador | Utilizador: tornar privado e autorizar o push |
 | Credenciais VPS/cPanel → GitHub Secrets | ❌ Não configuradas | João (nunca no chat) |
 | Endpoint dos formulários (admin) | ❌ Não recebido | Equipa técnica |
 | IDs de analytics (Meta, TikTok, GA) | ❌ Não recebidos | Equipa técnica |
@@ -196,7 +198,7 @@ npm run build && npm run serve   # http://localhost:5000
 
 1. Antes de terminar a sessão, atualiza as secções 1, 2, 3 e 8.
 2. Regista decisões novas na secção 5 e bloqueios na secção 6.
-3. Um commit por feature ou fix, em Conventional Commits (`feat(scope):`, `fix(scope):`, `docs:` …).
+3. Commits sempre com o autor `joao-sapalo` (já configurado no repo; não mudar `user.name`/`user.email`). Um commit por feature ou fix, em Conventional Commits (`feat(scope):`, `fix(scope):`, `docs:` …).
 4. Não apagues trabalho de outro agente sem confirmar no histórico.
 5. Mantém o dossier original intacto. Nunca escrevas “em constituição” e nunca menciones as entidades proibidas (o CI verifica).
 6. Nada vai para produção sem a validação de Leslie DIBY.
