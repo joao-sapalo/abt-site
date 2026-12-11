@@ -1,0 +1,106 @@
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(24px, 5vw, 72px);
+  align-items: start;
+}
+
+.contact h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  margin-bottom: 14px;
+}
+
+.contact__wa {
+  display: grid;
+  gap: 14px;
+  justify-items: start;
+  padding: 28px;
+  background: var(--abt-nuit);
+}
+
+.contact__num {
+  font-size: clamp(22px, 2.4vw, 30px);
+  font-weight: 800;
+}
+
+.contact__form {
+  display: grid;
+  gap: 18px;
+  justify-items: stretch;
+}
+
+.contact__form .btn {
+  justify-self: start;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.field input[type='text'],
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  font: 400 16px var(--abt-font);
+  color: var(--abt-sable);
+  background: color-mix(in srgb, var(--abt-nuit) 70%, transparent);
+  border: 1px solid color-mix(in srgb, var(--abt-sable) 30%, transparent);
+  border-radius: 6px;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field.has-error input,
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--abt-orange);
+}
+
+.field--check label {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-weight: 400;
+  font-size: 14px;
+}
+
+.field--check input {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--abt-orange);
+  flex: none;
+}
+
+.field__error {
+  color: #ffb08c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact__status {
+  min-height: 1.6em;
+  font-weight: 700;
+}
+
+@media (max-width: 980px) {
+  .contact { grid-template-columns: minmax(0, 1fr); }
+}
