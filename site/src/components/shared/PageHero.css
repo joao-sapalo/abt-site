@@ -1,0 +1,68 @@
+.phero {
+  position: relative;
+  overflow: hidden;
+  padding-block: calc(140px + env(safe-area-inset-top, 0px)) clamp(48px, 6vw, 88px);
+  min-height: min(78svh, 760px);
+  display: grid;
+  align-items: end;
+}
+
+.phero--night { background: var(--abt-nuit); }
+.phero--studio { background: var(--abt-encre); }
+.phero--foundation { background: var(--abt-malachite); }
+.phero--event { background: var(--abt-nuit-2); }
+
+.phero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: grid;
+  gap: 22px;
+  justify-items: start;
+}
+
+.phero__kicker {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.phero__title {
+  font-size: var(--fs-display);
+  max-width: 15ch;
+}
+
+.phero__logo,
+.phero__kicker,
+.phero__title,
+.phero__lead,
+.phero__cta {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+}
+
+.phero.is-in .phero__logo,
+.phero.is-in .phero__kicker,
+.phero.is-in .phero__title,
+.phero.is-in .phero__lead,
+.phero.is-in .phero__cta {
+  opacity: 1;
+  transform: none;
+}
+
+.phero.is-in .phero__kicker { transition-delay: 0.05s; }
+.phero.is-in .phero__title { transition-delay: 0.12s; }
+.phero.is-in .phero__lead { transition-delay: 0.22s; }
+.phero.is-in .phero__cta { transition-delay: 0.32s; }
+
+html.leve .phero__logo,
+html.leve .phero__kicker,
+html.leve .phero__title,
+html.leve .phero__lead,
+html.leve .phero__cta {
+  opacity: 1;
+  transform: none;
+}
