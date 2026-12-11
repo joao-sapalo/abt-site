@@ -1,0 +1,12 @@
+{
+  "short_name": "ABT",
+  "name": "Africa Builds Tech",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "logos/africa-builds-tech_icone-app.svg", "sizes": "1024x1024", "type": "image/svg+xml" }
+  ],
+  "start_url": "/pt",
+  "display": "standalone",
+  "theme_color": "#111B2E",
+  "background_color": "#111B2E"
+}
