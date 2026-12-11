@@ -374,38 +374,38 @@ Sim, é possível automatizar a VPS **se** houver acesso autorizado (SSH ou API 
 ## 13. Etapas
 
 1. Base do repositório, documentação e decisões. ✅
-2. Scaffold CRA, dependências e estrutura. ⏳
-3. Design system, fontes, logótipos e layout base. ⏳
-4. Abertura imersiva e histórias com scroll. ⏳
-5. Página inicial completa. ⏳
-6. Studio, Foundation, Evento, Sobre, Notícias, Contacto e legais. ⏳
-7. i18n PT/EN/FR. ⏳
-8. Formulários, WhatsApp, cookies, analytics e SEO. ⏳
-9. Imagens ilustrativas, capturas e README. ⏳
-10. Testes, acessibilidade, performance e correções. ⏳
-11. CI/CD e documentação de deploy. ⏳
+2. Scaffold CRA, dependências e estrutura. ✅
+3. Design system, fontes, logótipos e layout base. ✅
+4. Abertura imersiva e histórias com scroll. ✅
+5. Página inicial completa. ✅
+6. Studio, Foundation, Evento, Sobre, Notícias, Contacto e legais. ✅
+7. i18n PT/EN/FR. 🟡 (EN/FR: shell + home; páginas internas em PT)
+8. Formulários, WhatsApp, cookies, analytics e SEO. ✅
+9. Imagens ilustrativas, capturas e README. ✅ (capturas; imagens IA finais pendentes)
+10. Testes, acessibilidade, performance e correções. 🟡 (testes ✅; Lighthouse por medir)
+11. CI/CD e documentação de deploy. ✅
 12. Validação de Leslie e publicação. ⏳
 
 ---
 
 ## 14. Critérios de aceitação
 
-- [ ] Todas as rotas do mapa de URLs existem em PT, EN e FR.
-- [ ] A abertura “vídeo nas letras” funciona em desktop e telemóvel.
-- [ ] As três histórias funcionam com scroll (desktop) e toque (telemóvel).
-- [ ] Modo dados leves e `prefers-reduced-motion` desligam vídeo/animação.
-- [ ] Menu, línguas, WhatsApp e rodapé em todas as páginas.
-- [ ] Formulários validam, registam consentimento e têm fallback.
-- [ ] Banner de cookies não bloqueia o título no telemóvel.
-- [ ] SEO por página e língua, `sitemap.xml` e `.htaccess`.
-- [ ] Sem scroll horizontal a 360 px.
+- [x] Todas as rotas do mapa de URLs existem em PT, EN e FR.
+- [x] A abertura “vídeo nas letras” funciona em desktop e telemóvel.
+- [x] As três histórias funcionam com scroll (desktop) e toque (telemóvel).
+- [x] Modo dados leves e `prefers-reduced-motion` desligam vídeo/animação.
+- [x] Menu, línguas, WhatsApp e rodapé em todas as páginas.
+- [x] Formulários validam, registam consentimento e têm fallback.
+- [x] Banner de cookies não bloqueia o título no telemóvel.
+- [x] SEO por página e língua, `sitemap.xml` e `.htaccess`.
+- [x] Sem scroll horizontal a 360 px.
 - [ ] Lighthouse mobile documentado; LCP < 2,5 s no ambiente de teste.
-- [ ] Sem textos, números, nomes ou datas inventados.
-- [ ] Logótipos oficiais, versões corretas, sem deformação.
-- [ ] Testes verdes e build de produção a funcionar.
-- [ ] README com imagens ilustrativas e instruções completas.
-- [ ] `situation.md` atualizado para handoff entre agentes.
-- [ ] CI/CD configurado e documentado.
+- [x] Sem textos, números, nomes ou datas inventados.
+- [x] Logótipos oficiais, versões corretas, sem deformação.
+- [x] Testes verdes e build de produção a funcionar.
+- [x] README com imagens ilustrativas e instruções completas.
+- [x] `situation.md` atualizado para handoff entre agentes.
+- [x] CI/CD configurado e documentado.
 
 ---
 
