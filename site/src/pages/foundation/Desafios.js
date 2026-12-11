@@ -37,7 +37,7 @@ export default function Desafios() {
             <div className="card" key={k}>
               <h3>{p(`${k}.title`)}</h3>
               <p>{p(`${k}.text`)}</p>
-              <Button whatsapp={k === 'forCompanies' ? 'challenge' : 'Olá! Quero participar no ABT Desafios.'} arrow track={`desafios_${k}`}>
+              <Button whatsapp={k === 'forCompanies' ? 'challenge' : 'participate'} arrow track={`desafios_${k}`}>
                 {p(`${k}.cta`)}
               </Button>
             </div>

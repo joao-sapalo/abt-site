@@ -17,6 +17,7 @@ export const WHATSAPP_MESSAGES = {
   immersiveHotel: 'Olá! Quero um site imersivo para o meu hotel.',
   immersiveCompany: 'Olá! Quero um site imersivo para a minha empresa.',
   eventComms: 'Olá! Quero comunicar um evento.',
+  participate: 'Olá! Quero participar no ABT Desafios.',
 };
 
 export function whatsappLink(keyOrMessage) {
