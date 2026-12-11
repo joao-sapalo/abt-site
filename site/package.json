@@ -4,7 +4,7 @@
   "private": true,
   "description": "Site oficial Africa Builds Tech — experiência imersiva em React (Vite).",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.12"
   },
   "scripts": {
     "start": "vite",
