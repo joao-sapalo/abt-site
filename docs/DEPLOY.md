@@ -1,6 +1,6 @@
 # Deploy — cPanel / VPS
 
-O site é um **build estático** (HTML, CSS e JS) gerado pelo Create React App. Qualquer alojamento Apache serve, desde que leia o `.htaccess`. Este ficheiro trata o SPA fallback, os redirecionamentos 301, o HTTPS, a cache e os cabeçalhos de segurança.
+O site é um **build estático** (HTML, CSS e JS) gerado pelo Vite. Qualquer alojamento Apache serve, desde que leia o `.htaccess`. Este ficheiro trata o SPA fallback, os redirecionamentos 301, o HTTPS, a cache e os cabeçalhos de segurança.
 
 Há três formas de publicar, da mais recomendada à mais manual:
 
@@ -127,9 +127,9 @@ npm run build
 
 Se o site ficar em `dominio/novo/`:
 
-- Em `site/package.json`, definir `"homepage": "/novo"`.
+- Em `site/vite.config.js`, definir `base: '/novo/'`.
 - No `.htaccess`, usar `RewriteBase /novo/` e ajustar as regras que começam por `/`.
-- O `BrowserRouter` já usa `PUBLIC_URL` como `basename`, por isso não é preciso mudar o código.
+- O `BrowserRouter` já usa `import.meta.env.BASE_URL` como `basename`, por isso não é preciso mudar o código.
 
 ## Automatizar a VPS por API
 

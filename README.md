@@ -50,12 +50,12 @@ Quem visita percorre o site como uma viagem. O título abre-se como uma janela p
 | Camada | Escolha |
 |---|---|
 | Framework | **React 18** em JavaScript puro |
-| Build | **Create React App** (`react-scripts` 5.0.1). Gera um build estático, ideal para cPanel/VPS |
+| Build | **Vite** (arranque instantâneo em dev). Gera um build estático em `site/build/`, ideal para cPanel/VPS |
 | Rotas | `react-router-dom` 6, rotas `/:lang/...` (PT, EN, FR) |
 | Animação | **GSAP 3 + ScrollTrigger** (máscara da abertura, scrub) |
 | Scroll suave | **Lenis** (só em rato/trackpad e fora do modo leve) |
 | Tipografia | **Montserrat** self-hosted via `@fontsource` (400/500/700/800) |
-| Testes | Jest + React Testing Library |
+| Testes | Vitest + React Testing Library |
 | Servidor local | `serve` |
 | Alojamento | Apache (cPanel/VPS) com `.htaccess` |
 
@@ -70,7 +70,7 @@ Requisitos: **Node 20 LTS** (ver `.nvmrc`) e npm.
 ```bash
 cd site
 npm ci
-npm start          # http://localhost:3000
+npm start          # http://localhost:3000 (Vite)
 ```
 
 Para ver o build de produção:
@@ -113,7 +113,7 @@ Corre-se em `site/`.
 │   ├── workflows/deploy.yml               # deploy automático (SSH/rsync ou FTPS)
 │   ├── dependabot.yml
 │   └── pull_request_template.md
-├── site/                                  # aplicação React (CRA)
+├── site/                                  # aplicação React (Vite)
 │   ├── public/                            # index.html, .htaccess, logos/, sitemap.xml
 │   ├── scripts/generate-sitemap.js
 │   └── src/
