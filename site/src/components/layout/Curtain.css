@@ -1,0 +1,32 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.42s var(--ease-in-out);
+  pointer-events: none;
+}
+
+.curtain--in {
+  transform: scaleY(1);
+}
+
+.curtain--out {
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+.curtain span {
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 64px);
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.curtain--in span {
+  opacity: 1;
+}
