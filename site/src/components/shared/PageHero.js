@@ -1,16 +1,15 @@
-import useInView from '../../hooks/useInView';
 import Logo from '../ui/Logo';
 import SonaGrid from '../ui/SonaGrid';
 import './PageHero.css';
 
 /**
- * Hero for internal pages, coloured by universe. Title lines rise in;
- * the sona trellis sits on the flat colour (never on photos).
+ * Hero for internal pages, coloured by universe. Lines rise in with a
+ * CSS-only stagger on load (no observer, so the H1 paints immediately
+ * for LCP); the sona trellis sits on the flat colour, never on photos.
  */
 export default function PageHero({ tone = 'night', logo, logoAlt, kicker, title, lead, children }) {
-  const [ref, inView] = useInView({ threshold: 0.1 });
   return (
-    <section ref={ref} className={`phero phero--${tone} in ${inView ? 'is-in' : ''}`}>
+    <section className={`phero phero--${tone} in`}>
       <SonaGrid className="sona--clear-left" />
       <div className="wrap phero__inner">
         {logo && <Logo file={logo} alt={logoAlt} height={56} className="phero__logo" />}
