@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useI18n } from '../../i18n/I18nContext';
 import { whatsappLink } from '../../lib/whatsapp';
-import { trackCta } from '../../lib/analytics';
+import { trackCta } from '../../lib/events';
 import SplitTitle from '../ui/SplitTitle';
 import SonaGrid from '../ui/SonaGrid';
 import './Doors.css';

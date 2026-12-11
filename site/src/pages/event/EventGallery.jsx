@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useI18n } from '../../i18n/I18nContext';
 import { useMotion } from '../../context/MotionContext';
 import useSeo from '../../hooks/useSeo';
-import { trackCta } from '../../lib/analytics';
+import { trackCta } from '../../lib/events';
 import DepthTunnel from '../../components/gallery/DepthTunnel';
 import GalleryChapter from '../../components/gallery/GalleryChapter';
 import Lightbox from '../../components/gallery/Lightbox';

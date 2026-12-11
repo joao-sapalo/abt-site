@@ -1,5 +1,5 @@
 import { whatsappLink } from './whatsapp';
-import { trackLead } from './analytics';
+import { trackLead } from './events';
 
 const ENDPOINT = import.meta.env.REACT_APP_FORM_ENDPOINT || '';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

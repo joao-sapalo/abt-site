@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { trackCta } from '../../lib/analytics';
+import { trackCta } from '../../lib/events';
 import { whatsappLink } from '../../lib/whatsapp';
 import './Button.css';
 

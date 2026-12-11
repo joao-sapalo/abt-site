@@ -1,4 +1,4 @@
-import { saveConsent, readConsent, trackCta } from './analytics';
+import { saveConsent, readConsent, trackCta } from './events';
 
 beforeEach(() => {
   window.localStorage.clear();

@@ -4,9 +4,9 @@ import Header from './Header';
 import Footer from './Footer';
 import SkipLink from './SkipLink';
 import ScrollProgress from './ScrollProgress';
-import CookieBanner from './CookieBanner';
+import PrivacyBar from './PrivacyBar';
 import { useMotion } from '../../context/MotionContext';
-import { trackPage } from '../../lib/analytics';
+import { trackPage } from '../../lib/events';
 import { ScrollTrigger } from '../../lib/gsap';
 
 export default function Layout() {
@@ -36,7 +36,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
-      <CookieBanner />
+      <PrivacyBar />
     </>
   );
 }
