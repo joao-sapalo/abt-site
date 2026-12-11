@@ -1,0 +1,75 @@
+.gteaser {
+  padding-block: var(--band-y);
+  background: var(--abt-night-deep);
+  color: var(--abt-sable);
+  overflow: hidden;
+}
+
+.gteaser__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding-inline: var(--gutter);
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.gteaser__title {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 16px;
+  max-width: 14ch;
+}
+
+.gteaser__reels {
+  display: grid;
+  gap: 10px;
+  transform: rotate(-3deg) scale(1.06);
+  cursor: pointer;
+}
+
+.reel {
+  overflow: hidden;
+}
+
+.reel__track {
+  display: flex;
+  gap: 10px;
+  width: max-content;
+  animation: reel-move 70s linear infinite;
+}
+
+.reel--reverse .reel__track {
+  animation-direction: reverse;
+  animation-duration: 80s;
+}
+
+.gteaser__reels:hover .reel__track {
+  animation-play-state: paused;
+}
+
+.reel img {
+  display: block;
+  width: clamp(200px, 22vw, 340px);
+  aspect-ratio: 16 / 9;
+  height: auto;
+  object-fit: cover;
+  border-radius: 3px;
+  filter: saturate(0.9);
+}
+
+@keyframes reel-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+html.leve .reel__track {
+  animation: none;
+}
+
+html.leve .gteaser__reels {
+  transform: none;
+}

@@ -7,6 +7,7 @@ import Doors from '../../components/shared/Doors';
 import Journey from '../../components/home/Journey';
 import { Numbers, Funnel } from '../../components/home/Stats';
 import Button from '../../components/ui/Button';
+import GalleryTeaser from '../../components/gallery/GalleryTeaser';
 import './Event.css';
 
 export default function Event2026() {
@@ -32,6 +33,7 @@ export default function Event2026() {
         </div>
         <Numbers />
       </Section>
+      <GalleryTeaser />
       <Journey id="percurso" tone="event" data={t('home.journeys.event')} />
       <Section tone="event" title={t('home.proof.funnelTitle')}>
         <div style={{ marginTop: 32, maxWidth: 720 }}>
