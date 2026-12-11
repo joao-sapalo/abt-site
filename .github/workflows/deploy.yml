@@ -1,0 +1,113 @@
+name: Deploy
+
+# Deploys site/build to the cPanel / VPS host on every push to main,
+# or manually from the Actions tab. Choose the method with the
+# repository variable DEPLOY_METHOD = "ssh" (rsync, recommended) or "ftp".
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL || 'https://africabuildstech.ao' }}
+    env:
+      DEPLOY_METHOD: ${{ vars.DEPLOY_METHOD || 'ssh' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: site/.nvmrc
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        working-directory: site
+        run: npm ci --no-audit --no-fund
+
+      - name: Test
+        working-directory: site
+        run: npm run test:ci
+        env:
+          CI: true
+
+      - name: Build
+        working-directory: site
+        run: npm run build
+        env:
+          CI: true
+          GENERATE_SOURCEMAP: false
+          REACT_APP_SITE_URL: ${{ vars.SITE_URL }}
+          REACT_APP_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+          REACT_APP_ACADEMY_URL: ${{ vars.ACADEMY_URL }}
+
+      - name: Verify .htaccess is in the build
+        run: test -f site/build/.htaccess
+
+      # ---- SSH / rsync (VPS or cPanel with SSH access) ----
+      - name: Check SSH secrets
+        if: env.DEPLOY_METHOD == 'ssh'
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          if [ -z "$HOST" ] || [ -z "$KEY" ]; then
+            echo "::error::Missing VPS_HOST / VPS_SSH_KEY secrets. See docs/DEPLOY.md"; exit 1
+          fi
+
+      - name: Deploy with rsync
+        if: env.DEPLOY_METHOD == 'ssh'
+        env:
+          HOST: ${{ secrets.VPS_HOST }}
+          USER: ${{ secrets.VPS_USER }}
+          PORT: ${{ secrets.VPS_PORT || '22' }}
+          TARGET: ${{ secrets.VPS_PATH }}
+          KEY: ${{ secrets.VPS_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          SSH="ssh -i ~/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes"
+          STAMP=$(date +%Y%m%d-%H%M%S)
+          # Keep a compressed backup of the live site (last 5 kept)
+          $SSH "$USER@$HOST" "mkdir -p ~/abt-backups && tar -czf ~/abt-backups/site-$STAMP.tgz -C '$TARGET' . 2>/dev/null || true; ls -1t ~/abt-backups/site-*.tgz 2>/dev/null | tail -n +6 | xargs -r rm -f"
+          rsync -az --delete-after \
+            --exclude '.well-known/' --exclude 'cgi-bin/' --exclude '.user.ini' \
+            -e "$SSH" site/build/ "$USER@$HOST:$TARGET/"
+          $SSH "$USER@$HOST" "find '$TARGET' -type d -exec chmod 755 {} + && find '$TARGET' -type f -exec chmod 644 {} +"
+          rm -f ~/.ssh/deploy_key
+
+      # ---- FTP (shared cPanel without SSH) ----
+      - name: Deploy with FTP
+        if: env.DEPLOY_METHOD == 'ftp'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_SERVER_DIR }}
+          local-dir: site/build/
+          protocol: ftps
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .well-known/**
+            cgi-bin/**
+
+      - name: Smoke test
+        if: vars.SITE_URL != ''
+        run: |
+          sleep 5
+          code=$(curl -s -o /dev/null -w '%{http_code}' "${{ vars.SITE_URL }}/pt")
+          echo "GET /pt -> $code"
+          test "$code" = "200"
