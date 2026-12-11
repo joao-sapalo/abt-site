@@ -1,0 +1,20 @@
+.tag {
+  display: inline-block;
+  font: 700 12px/1 var(--abt-font);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 7px 10px;
+  white-space: nowrap;
+}
+
+.tag--sable { background: var(--abt-sable); color: var(--abt-nuit); }
+.tag--night { background: var(--abt-nuit); color: var(--abt-sable); }
+.tag--malachite { background: var(--abt-malachite); color: var(--abt-sable); }
+.tag--orange { background: var(--abt-orange); color: var(--abt-nuit); }
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
