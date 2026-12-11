@@ -1,0 +1,66 @@
+.org {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.org__item {
+  display: grid;
+  gap: 18px;
+  align-content: space-between;
+  min-height: 220px;
+  padding: 26px;
+  text-decoration: none;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.org__item:hover {
+  transform: translateY(-4px);
+}
+
+.org__item span {
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.org__item--studio { background: var(--abt-encre); }
+.org__item--foundation { background: var(--abt-malachite); }
+.org__item--event { background: var(--abt-nuit-2); }
+
+.press-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.press-logos a {
+  display: grid;
+  gap: 12px;
+  place-items: center;
+  padding: 24px;
+  min-height: 150px;
+  background: var(--abt-nuit-2);
+  text-decoration: none;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.press-logos a.is-light {
+  background: var(--abt-papier);
+  color: var(--abt-nuit);
+}
+
+.press-logos a.is-malachite {
+  background: var(--abt-malachite);
+}
+
+.press-logos img {
+  max-height: 56px;
+  width: auto;
+}
+
+@media (max-width: 980px) {
+  .org { grid-template-columns: minmax(0, 1fr); }
+}
