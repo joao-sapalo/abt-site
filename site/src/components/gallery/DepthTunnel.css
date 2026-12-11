@@ -88,6 +88,17 @@
   background: radial-gradient(50% 45% at 50% 50%, rgba(5, 7, 11, 0.72), transparent 80%);
 }
 
+.tunnel__logo {
+  display: block;
+  margin: 0 auto 26px;
+  animation: tunnel-in 1.1s var(--ease-out) both;
+}
+
+.tunnel--static .tunnel__logo {
+  margin: 0 0 24px;
+  animation: none;
+}
+
 .tunnel__kicker {
   font-size: var(--fs-tiny);
   font-weight: 700;

@@ -54,6 +54,8 @@ export default function EventGallery() {
     <div className="gallery">
       <DepthTunnel
         photos={TUNNEL}
+        logo="africa-builds-tech_dark.svg"
+        logoAlt="Africa Builds Tech"
         kicker={g('kicker')}
         title={g('title')}
         lead={g('lead')}

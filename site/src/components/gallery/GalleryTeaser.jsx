@@ -1,5 +1,6 @@
 import { useI18n } from '../../i18n/I18nContext';
 import Button from '../ui/Button';
+import Logo from '../ui/Logo';
 import { PHOTOS } from '../../data/gallery2026';
 import './GalleryTeaser.css';
 
@@ -28,6 +29,7 @@ export default function GalleryTeaser() {
     <section className="gteaser">
       <div className="wrap gteaser__head">
         <div>
+          <Logo file="africa-builds-tech_dark.svg" alt="Africa Builds Tech" height={36} className="gteaser__logo" />
           <h2 className="gteaser__title">{t('pages.event2026.galleryTitle')}</h2>
           <p className="lead">{t('pages.event2026.galleryLead')}</p>
         </div>

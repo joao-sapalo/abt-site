@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLightMode } from '../../context/LightModeContext';
+import Logo from '../ui/Logo';
 import './DepthTunnel.css';
 
 const SPACING = 760; // px between photos along the Z axis
@@ -26,7 +27,7 @@ function placement(i) {
  * out in depth, so scrolling feels like walking into the event.
  * In light mode (Save-Data, reduced motion) it becomes a static collage.
  */
-export default function DepthTunnel({ photos, kicker, title, lead, leadStatic, hint, endTitle, endText, endCta, onOpen, onEnd }) {
+export default function DepthTunnel({ photos, logo, logoAlt, kicker, title, lead, leadStatic, hint, endTitle, endText, endCta, onOpen, onEnd }) {
   const { light } = useLightMode();
   const sectionRef = useRef(null);
   const worldRef = useRef(null);
@@ -120,6 +121,7 @@ export default function DepthTunnel({ photos, kicker, title, lead, leadStatic, h
     return (
       <section className="tunnel tunnel--static u-night" aria-label={title}>
         <div className="wrap tunnel__static">
+          {logo && <Logo file={logo} alt={logoAlt} height={40} className="tunnel__logo" />}
           <p className="tunnel__kicker">{kicker}</p>
           <h1 className="tunnel__title">{title}</h1>
           <p className="lead">{leadStatic || lead}</p>
@@ -165,6 +167,7 @@ export default function DepthTunnel({ photos, kicker, title, lead, leadStatic, h
         </div>
 
         <div className="tunnel__intro" ref={introRef}>
+          {logo && <Logo file={logo} alt={logoAlt} height={48} className="tunnel__logo" />}
           <p className="tunnel__kicker">{kicker}</p>
           <h1 className="tunnel__title">{title}</h1>
           <p className="tunnel__lead">{lead}</p>
@@ -175,6 +178,7 @@ export default function DepthTunnel({ photos, kicker, title, lead, leadStatic, h
         </div>
 
         <div className="tunnel__end" ref={endRef}>
+          {logo && <Logo file={logo} alt="" decorative height={40} className="tunnel__logo" />}
           <h2 className="tunnel__endTitle">{endTitle}</h2>
           <p>{endText}</p>
           <button type="button" className="btn btn--primary" onClick={onEnd}>
