@@ -1,0 +1,39 @@
+id,pagina,secao,tipo,origem,descricao,formato,estado
+M01,início,abertura,vídeo,IA,"Ambiente «construir em África»: Luanda, mãos a trabalhar, luz quente (ou plano aéreo real do Baobab Live)","8 s loop, sem som, ≤1,5 MB + foto telemóvel ≤150 KB",a produzir
+M02,início,panorâmico Studio,foto,IA ou Elísio,"Mãos de um designer a desenhar um logótipo, ecrã e caderno, luz natural",WebP 1280/1920,a produzir
+M03,início,panorâmico Foundation,foto,Elísio,"Jovens concentrados no telemóvel durante a formação IA, Praça da Família",WebP,a selecionar (2026)
+M04,início,panorâmico Evento,foto,Elísio,"Palco do Baobab Live, público de braços no ar, luz quente",WebP,a selecionar (2026)
+S01,studio + início,capítulo restaurante 1/6,vídeo,IA,"Na cozinha, a dona prepara uma muamba de galinha; a sala está vazia (prompt R1)","5 s, 720p, ≤1,5 MB + poster",a produzir
+S02,studio + início,capítulo restaurante 2/6,vídeo,IA,"À mesa, a equipa ABT mostra-lhe o site do restaurante num telemóvel; ela sorri (prompt R2)",5 s,a produzir
+S03,studio + início,capítulo restaurante 3/6,vídeo,IA,"O novo logótipo aparece na fachada, nos menus e no telemóvel (prompt R3)",5 s,a produzir
+S04,studio + início,capítulo restaurante 4/6,vídeo,IA,"Uma cliente lê o QR na mesa, o menu abre-se, ela escolhe (prompt R4)",5 s,a produzir
+S05,studio + início,capítulo restaurante 5/6,vídeo,IA,"Na cozinha, o pedido aparece; o telemóvel da dona vibra no WhatsApp (prompt R5)",5 s,a produzir
+S06,studio + início,capítulo restaurante 6/6,vídeo,IA,"À noite, a sala está cheia, conversas e risos (prompt R6)",5 s,a produzir
+S07,studio,demo telemóvel,foto,Agente Studio,Foto de produto por setor dentro do telemóvel (ou captura das demos),WebP 600 px,a receber
+F01,foundation + início,capítulo jovem 1/5,vídeo,IA,"Um jovem abre a ABT Academy no telemóvel, no seu bairro",5 s,a produzir
+F02,foundation + início,capítulo jovem 2/5,vídeo,IA,À noite termina o curso; o certificado aparece no ecrã,5 s,a produzir
+F03,foundation + início,capítulo jovem 3/5,vídeo,IA,"Apresenta o seu projeto a um júri, em palco",5 s,a produzir
+F04,foundation + início,capítulo jovem 4/5,vídeo,IA,"Com um mentor, afina o protótipo num portátil",5 s,a produzir
+F05,foundation + início,capítulo jovem 5/5,vídeo,IA,Aperto de mão com o primeiro cliente,5 s,a produzir
+F06,foundation,Academy,foto,IA,"Mãos a seguir uma aula no telemóvel, certificado em segundo plano",WebP,a produzir
+F07,foundation,Accelerator,foto,Elísio,"Equipa jovem a apresentar o protótipo a um mentor (projeto real, com acordo)",WebP,a produzir
+F08,foundation,Desafios,foto,IA ou Elísio,"Estudantes à volta de uma mesa, post-its e portátil",WebP,a produzir
+D01,foundation/desafios,capítulo desafio 1/4,vídeo,IA,Uma empresa apresenta o seu problema a estudantes,5 s,a produzir
+D02,foundation/desafios,capítulo desafio 2/4,vídeo,IA,Equipa de estudantes a trabalhar,5 s,a produzir
+D03,foundation/desafios,capítulo desafio 3/4,vídeo,IA,O protótipo ganha forma,5 s,a produzir
+D04,foundation/desafios,capítulo desafio 4/4,vídeo,IA,Apresentação final em palco,5 s,a produzir
+E01,evento + início,mosaico,vídeo,Elísio,Momentos do concerto e da Praça da Família,"10 s loop, ≤2 MB",a montar (2026)
+E02,evento + início,mosaico,foto,Elísio,"Orador em palco no Summit, InterContinental",WebP,a selecionar (2026)
+E03,evento + início,mosaico,foto,Elísio,Os três vencedores Jovens Talentos no palco com o júri,WebP,a selecionar (2026)
+E04,evento/2026,percurso do visitante,fotos,Elísio,"Código QR no WhatsApp, chegada, stands, formação, final, concerto (6 fotos)",WebP,a selecionar (2026)
+A01,sobre + início,fundadora,foto,Elísio,"Retrato de Leslie DIBY no trabalho, luz natural",4:5 WebP,a fotografar
+A02,sobre + início,cofundadores e conselho,fotos,Elísio ou fornecidas,Retratos (só com acordo escrito),1:1 WebP,a receber
+A03,sobre + início,equipa,fotos,Elísio,Cada membro no trabalho,1:1 WebP,a fotografar
+A04,sobre,vídeo fundadora (opcional),vídeo,Elísio,Leslie fala 30 s sobre a missão,"30 s, legendado",opcional
+E1,studio,história Empresa 1/5,vídeo,IA,Diretora olha para um site antigo e sem vida (prompt E1),5 s,a produzir
+E2,studio,história Empresa 2/5,vídeo,IA,Equipa ABT filma o terreno (prompt E2),5 s,a produzir
+E3,studio,história Empresa 3/5,vídeo,IA,Ecrã com o site imersivo ao ritmo do scroll (prompt E3),5 s,a produzir
+E4,studio,história Empresa 4/5,vídeo,IA,Parceiro estrangeiro descobre a empresa no tablet (prompt E4),5 s,a produzir
+E5,studio,história Empresa 5/5,vídeo,IA,A diretora apresenta o site à equipa (prompt E5),5 s,a produzir
+L1-L5,studio,história Loja,vídeo,IA,"5 planos: loja, catálogo, carrinho, WhatsApp, pacote",5 s,prompts a escrever
+H1-H5,studio,história Hotel (site imersivo),vídeo,IA,"5 planos: site antigo, filmagem, visita imersiva, viajante, chegada",5 s,prompts a escrever

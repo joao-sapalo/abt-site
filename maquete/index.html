@@ -1,0 +1,491 @@
+<title>ABT Site Accueil</title>
+<meta name="claude:search" content="Maquette immersive v0.4 de la page d'accueil Africa Builds Tech, en portugais. Ouverture signature : la vidéo joue dans les lettres AFRICA BUILDS puis on les traverse en défilant ; trois histoires vidéo (un restaurant, le chemin d'un jeune, la journée de l'événement) au défilement sur ordinateur et à toucher comme des stories sur téléphone ; démo de site dans un téléphone ; preuve 2026, 2027, fondatrice, portes finales, son d'ambiance optionnel.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : la vitrine immersive d'une marque mère, sobre et fière
+   IDEA on entre dans AFRICA BUILDS : la vidéo vit dans les lettres, puis chaque univers est une histoire vécue
+   PICTURE lettres-fenêtres plein écran, puis trois chapitres vidéo plein écran (stories sur téléphone)
+   COLOUR bleu nuit dominant, encre Studio, malachite Foundation, sable, orange pour boutons et bandeau
+   TYPE Montserrat 800 titres, 400 texte, bandeaux 700 capitales espacées
+   LAYOUT laptop : écrans pleins fixés au défilement ; phone : stories à toucher, blocs courts */
+:root{--nuit:#111B2E;--nuit2:#1A2640;--sable:#F2E6D3;--orange:#E8642C;--orange-t:#A8441A;--papier:#FBF7F0;--ardoise:#3A4250;--encre:#0D0F14;--graphite:#23262E;--pierre:#8A8F99;--mal:#1F7A5C;--mal2:#18644B;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--sable);font:400 16px/1.6 Montserrat,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+a{color:inherit}button{font-family:inherit}
+.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.04;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.6vw,64px)}
+h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.01em}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;background:var(--sable);color:var(--nuit);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,border-color .2s;background:none;color:inherit}
+.btn.p{background:var(--orange);color:var(--nuit)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.s{border-color:color-mix(in srgb,currentColor 45%,transparent)}
+.btn.s:hover{border-color:currentColor}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
+.lk{font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent)}
+.lk:hover{border-color:currentColor}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.ph{position:relative;margin:0;overflow:hidden;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sable) 7%,transparent) 0 2px,transparent 2px 14px),linear-gradient(160deg,#2A3550,#151E31);min-height:200px}
+.ph figcaption{position:absolute;right:0;top:0;margin:14px;padding:10px 12px;background:color-mix(in srgb,var(--nuit) 88%,transparent);font-size:13px;line-height:1.45;max-width:32ch;border-left:3px solid var(--sable)}
+.ph figcaption b{display:block;letter-spacing:.14em;font-size:11px;margin-bottom:3px}
+.ph.real{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--sable) 6%,transparent) 0 2px,transparent 2px 14px),linear-gradient(160deg,#3A2E28,#1B1A22)}
+header{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .3s}
+header.solid{background:color-mix(in srgb,var(--nuit) 92%,transparent);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;gap:18px;height:76px}
+.nav>a img{height:44px;width:auto;display:block}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.88}.nav ul a:hover{opacity:1}
+.snd{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--sable) 30%,transparent);background:none;color:var(--sable);font:700 13px Montserrat,sans-serif;cursor:pointer}
+.snd i{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.snd i b{width:2px;height:4px;background:currentColor}
+.snd[aria-pressed=true] i b{animation:eq .9s ease-in-out infinite alternate}
+.snd[aria-pressed=true] i b:nth-child(2){animation-delay:.3s}.snd[aria-pressed=true] i b:nth-child(3){animation-delay:.6s}
+@keyframes eq{to{height:12px}}
+.lang{display:flex;font-size:13px;font-weight:700;border:1px solid color-mix(in srgb,var(--sable) 30%,transparent);border-radius:999px;overflow:hidden}
+.lang span{padding:6px 10px}.lang span:first-child{background:var(--sable);color:var(--nuit)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.mbtn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--sable) 35%,transparent);background:none;color:var(--sable);font-size:20px;cursor:pointer}
+.mq{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--sable);color:var(--nuit);font-size:12px;font-weight:500;padding:6px 10px;border-radius:6px;max-width:calc(100vw - 24px)}
+.cur{position:fixed;inset:0;z-index:60;display:grid;place-items:center;transform:scaleY(0);transform-origin:bottom;transition:transform .42s cubic-bezier(.7,0,.3,1);pointer-events:none}
+.cur.on{transform:scaleY(1)}.cur.off{transform-origin:top}
+.cur span{font-weight:800;font-size:clamp(28px,5vw,64px);letter-spacing:-.02em;opacity:0;transition:opacity .2s}
+.cur.on span{opacity:1}
+/* 1 ouverture signature */
+.sig{position:relative;height:230vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:30%}
+.media{position:absolute;inset:0;background:radial-gradient(60% 55% at var(--gx) 58%,rgba(232,100,44,.8),transparent 72%),radial-gradient(50% 50% at 75% 32%,rgba(242,230,211,.55),transparent 70%),radial-gradient(70% 60% at 45% 105%,rgba(31,122,92,.7),transparent 72%),linear-gradient(170deg,#4A3A5E,#24314F 55%,#15203A);animation:drift 12s ease-in-out infinite alternate}
+.media::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(242,230,211,.05) 0 2px,transparent 2px 16px)}
+@keyframes drift{from{--gx:20%}to{--gx:72%}}
+.mlabel{position:absolute;left:max(5vw,16px);top:calc(90px + env(safe-area-inset-top,0px));z-index:2;padding:10px 12px;background:color-mix(in srgb,var(--nuit) 88%,transparent);font-size:13px;line-height:1.45;max-width:32ch;border-left:3px solid var(--sable);opacity:var(--a,0)}
+.mlabel b{display:block;letter-spacing:.14em;font-size:11px}
+.mask{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.after{position:absolute;z-index:2;left:0;right:0;bottom:calc(150px + env(safe-area-inset-bottom,0px));opacity:var(--a,0);transform:translateY(calc((1 - var(--a,0))*20px))}
+.word{justify-self:start;display:inline-block;overflow:hidden;background:var(--orange);color:var(--nuit);padding:.12em .4em;font-weight:800;font-size:clamp(26px,4.4vw,64px);letter-spacing:.14em;line-height:1.1}
+.word .w{display:inline-block;transition:transform .45s cubic-bezier(.7,0,.3,1),opacity .3s}
+.word .w.out{transform:translateY(-110%);opacity:0}
+.word .w.pre{transform:translateY(110%);opacity:0;transition:none}
+.sub{font-size:clamp(17px,1.6vw,22px);font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.chips{position:absolute;z-index:3;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.uni{display:grid;gap:2px;text-align:left;padding:14px 16px;border:1px solid color-mix(in srgb,var(--sable) 28%,transparent);background:color-mix(in srgb,var(--nuit) 70%,transparent);color:var(--sable);cursor:pointer;transition:border-color .25s,background .25s}
+.uni b{font-size:15px}.uni span{font-size:13px;opacity:.8}
+.uni.on,.uni:hover{border-color:var(--sable);background:color-mix(in srgb,var(--nuit) 90%,transparent)}
+.uni.on b::after{content:" ●";color:var(--orange);font-size:10px;vertical-align:middle}
+.hint{position:absolute;z-index:2;left:0;right:0;text-align:center;bottom:calc(120px + env(safe-area-inset-bottom,0px));font-size:13px;font-weight:700;letter-spacing:.14em;opacity:calc(1 - var(--a,0)*3)}
+.leve{position:absolute;z-index:3;right:max(5vw,16px);top:calc(90px + env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;background:color-mix(in srgb,var(--nuit) 70%,transparent);padding:6px 10px;border-radius:6px}
+.leve input{width:18px;height:18px;accent-color:var(--orange)}
+/* 2 histoires */
+.jrn{position:relative;background:#05070B}
+.jrn ol{list-style:none;margin:0;padding:0}
+.jrn li{position:relative;min-height:70vh;display:grid;align-items:end}
+.jrn li .ph{position:absolute;inset:0;min-height:0}
+.jrn li .ph figcaption{top:calc(110px + env(safe-area-inset-top,0px));margin:0 max(5vw,16px)}
+.jrn li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,7,11,.88));pointer-events:none}
+.jrn .cap{position:relative;z-index:2;padding-block:0 96px;display:grid;gap:22px;justify-items:start}
+.jrn .cap p{font-size:clamp(30px,4.6vw,66px);font-weight:800;line-height:1.05;letter-spacing:-.02em;max-width:18ch}
+.jrn .hd2{position:absolute;z-index:3;left:0;right:0;top:calc(88px + env(safe-area-inset-top,0px));display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;font-weight:700;pointer-events:none}
+.jrn .hd2 img{height:30px;width:auto}
+.jrn .hd2 small{font-weight:500;opacity:.75}
+.jrn .seg{position:absolute;z-index:3;left:0;right:0;bottom:44px;display:flex;gap:6px}
+.jrn .seg i{flex:1;height:3px;background:color-mix(in srgb,var(--sable) 25%,transparent);overflow:hidden}
+.jrn .seg i::after{content:"";display:block;height:100%;width:0;background:var(--sable)}
+.jrn .seg i.done::after,.jrn .seg i.on::after{width:100%}
+.tapl,.tapr,.storyhint{display:none}
+html.pin .jrn{height:calc(var(--n)*85vh)}
+html.pin .jrn .sk{position:sticky;top:0;height:100vh;overflow:hidden}
+html.pin .jrn li,html.story .jrn li{position:absolute;inset:0;min-height:0;opacity:0;transition:opacity .5s;pointer-events:none}
+html.pin .jrn li.on,html.story .jrn li.on{opacity:1;pointer-events:auto}
+html.story .jrn .sk{position:relative;height:min(88svh,760px);overflow:hidden}
+html.story .jrn .seg{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto}
+html.story .jrn .hd2{top:calc(88px + env(safe-area-inset-top,0px))}
+html.story .jrn .seg i.on::after{width:0;animation:fill 5s linear forwards}
+html.story .jrn.paused .seg i.on::after{animation-play-state:paused}
+html.story .jrn li .ph figcaption{top:auto;bottom:230px}
+html.story .tapl,html.story .tapr{display:block;position:absolute;z-index:2;top:130px;bottom:200px;background:none;border:0;cursor:pointer}
+html.story .tapl{left:0;width:30%}html.story .tapr{right:0;width:70%}
+html.story .storyhint{display:block;position:absolute;z-index:3;right:max(5vw,16px);bottom:18px;font-size:12px;opacity:.7}
+@keyframes fill{to{width:100%}}
+html.leve .jrn .seg{display:none}
+html.leve .jrn .hd2{position:static;padding-block:96px 16px}
+/* blocs de suite */
+.band{padding-block:clamp(64px,8vw,112px)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 290px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px}
+.secs{display:grid;gap:8px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;min-height:54px;border:1px solid var(--graphite);background:transparent;color:var(--sable);font:700 16px Montserrat,sans-serif;cursor:pointer;text-align:left;transition:background .25s,border-color .25s}
+.sec:hover{border-color:var(--pierre)}
+.sec[aria-checked=true]{background:var(--sable);color:var(--encre);border-color:var(--sable)}
+.sec small{font-weight:500;font-size:13px;opacity:.7}
+.feat{display:grid;gap:14px;align-content:center;justify-items:start}
+.feat .note{font-size:13px;color:var(--pierre)}
+.phone{width:290px;height:590px;border-radius:44px;border:11px solid #000;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;box-shadow:0 0 0 1px #2c2f38,0 30px 60px -20px rgba(0,0,0,.6);transition:background .5s,color .5s;justify-self:center}
+.phone .sb{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:12px;font-weight:700}
+.phone .hd{display:flex;align-items:center;gap:10px;padding:6px 18px 12px}
+.phone .lg{width:34px;height:34px;border-radius:50%;background:var(--c);transition:background .5s}
+.phone .nm{font-weight:800;font-size:15px;line-height:1.15}
+.phone .pic{height:140px;margin:0 14px;border-radius:16px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 25%,transparent) 0 2px,transparent 2px 12px),color-mix(in srgb,var(--c) 14%,var(--bg));display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--c)}
+.phone .tl{padding:14px 18px 6px;font-weight:800;font-size:18px;line-height:1.15}
+.phone ul{list-style:none;margin:0;padding:4px 14px;display:grid;gap:8px}
+.phone li{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13px;font-weight:500;transition:transform .4s,opacity .4s}
+.phone li i{width:36px;height:36px;border-radius:9px;flex:none;background:color-mix(in srgb,var(--c) 22%,var(--bg))}
+.phone .cb{position:absolute;left:14px;right:14px;bottom:16px;height:46px;border-radius:999px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;transition:background .5s}
+.phone.sw li{transform:translateY(8px);opacity:0}
+.emp{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:56px;padding:22px 24px;background:var(--graphite)}
+.kpi{display:flex;gap:26px}.kpi b{display:block;font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1;white-space:nowrap}.kpi span{font-size:13px;color:var(--pierre)}
+.studio{background:var(--encre)}
+.found{background:var(--mal)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.prg{background:var(--mal2);padding:24px;display:grid;gap:14px;align-content:start;text-decoration:none;transition:transform .25s}
+.prg:hover{transform:translateY(-4px)}
+.prg img{height:42px;width:auto}
+.prg p{font-size:15px;opacity:.92}
+.prg .go{font-weight:700;margin-top:6px}
+.part{margin-top:20px;font-size:16px;opacity:.88;max-width:70ch}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.nums div{padding:18px 0;border-top:2px solid var(--sable)}
+.nums b{display:block;font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.nums span{display:block;margin-top:8px;font-size:14px;opacity:.8}
+.fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:64px;align-items:start}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 4em;gap:6px 14px;align-items:center;margin-bottom:12px}
+.fr .lb{grid-column:1/-1;font-size:15px;opacity:.85}
+.fr .bar{height:26px;background:color-mix(in srgb,var(--sable) 12%,transparent)}
+.fr .bar i{display:block;height:100%;width:100%;background:var(--sable);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.fr b{font-size:22px;font-weight:800;text-align:right;white-space:nowrap}
+.y27{background:var(--sable);color:var(--nuit);padding:clamp(24px,3vw,40px);display:grid;gap:16px;align-content:start}
+.y27 .lp{background:var(--nuit);padding:18px;justify-self:start}
+.y27 .lp img{width:min(240px,100%);height:auto;display:block}
+.camp{font-weight:800;font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em}
+.camp em{font-style:normal;display:inline-block;background:var(--orange);padding:2px 10px;margin-top:6px}
+.y27 ul{margin:0;padding-left:18px;color:var(--ardoise)}
+.y27 small{color:var(--ardoise)}
+.who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:44px}
+.who .ph{aspect-ratio:4/5;min-height:0}
+.who .t{display:grid;gap:14px;justify-items:start}
+.who .t b{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.slot{border:1px dashed color-mix(in srgb,var(--sable) 35%,transparent);padding:10px 12px;font-size:13px;opacity:.8}
+.manif{font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.35;max-width:34ch}
+.wd{display:inline-block;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*55ms)}
+h2.pre .wd{opacity:0;transform:translateY(.45em)}
+.end{background:var(--nuit)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.door{position:relative;display:grid;align-content:space-between;gap:40px;min-height:260px;padding:28px;text-decoration:none;overflow:hidden;isolation:isolate}
+.door::before{content:"";position:absolute;inset:0;background:var(--sable);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.3,1);z-index:-1}
+.door:hover::before{transform:scaleY(1)}
+.door:hover{color:var(--nuit)}
+.door b{font-size:clamp(24px,2.4vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.door span{font-weight:700;display:flex;justify-content:space-between}
+.d1{background:var(--encre)}.d2{background:var(--mal)}.d3{background:var(--nuit2)}
+footer{background:var(--encre);padding-block:56px 70px;font-size:15px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.ft img{height:44px;width:auto}
+.ft h4{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pierre)}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ft a{text-decoration:none;opacity:.85}.ft a:hover{opacity:1;text-decoration:underline}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--graphite);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--pierre);font-size:13px}
+html.leve .sig{height:auto}
+html.leve .stage{position:relative;height:auto;min-height:100svh;display:grid;align-content:end;padding-block:140px 28px}
+html.leve .media{animation:none}
+html.leve .mask,html.leve .hint{display:none}
+html.leve .after,html.leve .chips{position:relative;bottom:auto}
+html.leve .chips{margin-top:20px}
+@media(max-width:1100px){.nav ul{gap:14px;font-size:14px}.lang{display:none}}
+@media(max-width:980px){.nav ul,.nav .btn{display:none}.nav .snd{margin-left:auto}.mbtn{display:block}.nav.open ul{display:grid;position:absolute;top:76px;left:0;right:0;gap:0;background:var(--nuit);padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--graphite)}.nav.open ul a{display:block;padding:14px 0;font-size:17px}.demo{grid-template-columns:minmax(0,1fr)}.phone{order:-1}.trio,.doors{grid-template-columns:minmax(0,1fr)}.fun,.who{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.chips{grid-template-columns:minmax(0,1fr);gap:6px}.uni{padding:10px 14px}.uni span{display:none}.after{bottom:calc(210px + env(safe-area-inset-bottom,0px))}.hint{bottom:calc(185px + env(safe-area-inset-bottom,0px))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.who .ph{aspect-ratio:1}.snd span{display:none}.mlabel{display:none}}
+@media(max-width:420px){.ft{grid-template-columns:1fr}.phone{transform:scale(.92);transform-origin:top center;margin-bottom:-46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="mq">Maquette v0.4 · ne pas publier · emplacements photo/vidéo à remplir · portugais à relire</div>
+<div class="cur" id="cur" aria-hidden="true"><span id="curt"></span></div>
+
+<header id="hdr" class="in"><nav class="nav wrap" id="nav" aria-label="Principal">
+  <a href="#top" aria-label="Africa Builds Tech, início"><img src="logos/africa-builds-tech_dark.svg" alt="Africa Builds Tech"></a>
+  <ul><li><a href="#studio" data-go="studio">Studio</a></li><li><a href="#foundation" data-go="foundation">Foundation</a></li><li><a href="#evento" data-go="evento">Evento</a></li><li><a href="#sobre" data-go="sobre">Sobre nós</a></li><li><a href="#construir">Contacto</a></li></ul>
+  <button class="snd" id="snd" aria-pressed="false" title="Som de ambiente"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Som</span></button>
+  <div class="lang" aria-label="Língua"><span>PT</span><span>EN</span><span>FR</span></div>
+  <a class="btn p" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20ABT%20Studio.">Pedir orçamento</a>
+  <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false">☰</button>
+</nav></header>
+
+<main>
+<section class="sig" id="top">
+  <div class="stage" id="stage">
+    <div class="media" aria-hidden="true"></div>
+    <div class="mlabel"><b>VÍDEO · ABERTURA</b>Ambiente «construir em África»: Luanda, mãos a trabalhar, luz quente. 8 s em loop, sem som. Aqui: fundo animado provisório.</div>
+    <svg class="mask" id="mask" aria-hidden="true"></svg>
+    <h1 class="sr">Africa Builds</h1>
+    <div class="after in"><div class="wrap" style="display:grid;gap:14px">
+      <span class="word" aria-live="polite"><span class="w" id="w">BRANDS</span></span>
+      <p class="sub" id="sub">ABT Studio: marcas, sites, aplicações e vídeo.</p>
+    </div></div>
+    <span class="hint" aria-hidden="true">DESÇA PARA ENTRAR ↓</span>
+    <label class="leve"><input type="checkbox" id="leve"> Dados leves</label>
+    <div class="chips in">
+      <button class="uni on" data-i="0" data-go="studio"><b>ABT Studio</b><span>Damos forma à sua marca</span></button>
+      <button class="uni" data-i="1" data-go="foundation"><b>ABT Foundation</b><span>Formação e projetos de jovens</span></button>
+      <button class="uni" data-i="2" data-go="evento"><b>O evento anual</b><span>Luanda, junho de 2027</span></button>
+    </div>
+  </div>
+</section>
+
+<section class="jrn" id="studio" style="--n:6" aria-label="ABT Studio: a história de um restaurante">
+  <div class="sk">
+    <div class="hd2 in"><img src="logos/abt-studio_dark.svg" alt="ABT Studio"><small>A história de um restaurante · imagens ilustrativas geradas por IA</small></div>
+    <ol>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 1/6</b>Na cozinha, a dona prepara uma muamba de galinha; a sala está vazia.</figcaption></figure><div class="cap in"><p>Um restaurante cheio de sabor. Mesas vazias.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 2/6</b>À mesa, a equipa ABT mostra-lhe o site do restaurante num telemóvel. Ela sorri.</figcaption></figure><div class="cap in"><p>Vê o seu site antes de pagar.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 3/6</b>O novo logótipo aparece na fachada, nos menus e no telemóvel.</figcaption></figure><div class="cap in"><p>A marca ganha forma.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 4/6</b>Uma cliente lê o QR na mesa, o menu abre-se, ela escolhe.</figcaption></figure><div class="cap in"><p>Os clientes encomendam à mesa.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 5/6</b>Na cozinha, o pedido aparece; o telemóvel da dona vibra no WhatsApp.</figcaption></figure><div class="cap in"><p>O pedido chega à cozinha e ao WhatsApp.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 6/6</b>À noite, a sala está cheia, conversas e risos.</figcaption></figure><div class="cap in"><p>Damos forma à sua marca.</p><a class="btn p" href="#studio-demo">Ver a demo do meu negócio <span class="ar">→</span></a></div></li>
+    </ol>
+    <button class="tapl" aria-label="Plano anterior"></button><button class="tapr" aria-label="Plano seguinte"></button>
+    <div class="seg in"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="storyhint">Toque para avançar</span>
+  </div>
+</section>
+
+<section class="studio band in" id="studio-demo"><div class="wrap">
+  <h2 data-w>Veja o seu site antes de pagar.</h2>
+  <div class="demo">
+    <div class="secs" role="radiogroup" aria-label="Setor">
+      <button class="sec" role="radio" aria-checked="true" data-s="0">Restaurante <small>e pastelaria</small></button>
+      <button class="sec" role="radio" aria-checked="false" data-s="1">Loja <small>e acessórios</small></button>
+      <button class="sec" role="radio" aria-checked="false" data-s="2">Salão <small>de beleza</small></button>
+      <button class="sec" role="radio" aria-checked="false" data-s="3">Perfumaria <small>e cosmética</small></button>
+    </div>
+    <div class="phone" id="phone" style="--bg:#FFF4E6;--ink:#2B1A12;--c:#8A3B1E">
+      <div class="sb"><span>9:41</span><span>4G ▮▮▮</span></div>
+      <div class="hd"><span class="lg"></span><span class="nm" id="pn">O seu restaurante</span></div>
+      <div class="pic">FOTO DO CLIENTE</div>
+      <p class="tl" id="pt">A cozinha de Luanda, à sua mesa.</p>
+      <ul id="pl"></ul>
+      <div class="cb" id="pc">Encomendar no WhatsApp</div>
+    </div>
+    <div class="feat">
+      <div class="tags"><span class="tag">Branding</span><span class="tag">Web</span><span class="tag">App</span></div>
+      <p id="pf">Menu por QR na mesa, pedidos enviados para a cozinha e promoções.</p>
+      <p class="note">Exemplo ilustrativo. A cor vem sempre de cada cliente.</p>
+      <a class="btn p" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20ver%20a%20demo%20do%20meu%20neg%C3%B3cio.">Quero a minha demo <span class="ar">→</span></a>
+      <a class="lk" href="studio.html">Ver todas as histórias, packs e ofertas do Studio →</a>
+    </div>
+  </div>
+  <div class="emp"><div><b style="font-size:18px">Empresas e instituições</b><p style="opacity:.8;font-size:15px">Comunicação de eventos, sites imersivos, vídeo. Sob orçamento.</p></div><div class="kpi"><div><b>7 034</b><span>visitantes ABT 2026</span></div><div><b>28,7 %</b><span>de conversão</span></div></div></div>
+</div></section>
+
+<section class="jrn" id="foundation" style="--n:5" aria-label="ABT Foundation: o caminho de um jovem">
+  <div class="sk">
+    <div class="hd2 in"><img src="logos/abt-foundation_dark.svg" alt="ABT Foundation"><small>O caminho de um jovem · imagens ilustrativas geradas por IA</small></div>
+    <ol>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 1/5</b>Um jovem abre a ABT Academy no telemóvel, sentado no seu bairro.</figcaption></figure><div class="cap in"><p>Aprende no teu telemóvel, onde estiveres.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 2/5</b>À noite, termina o curso; o certificado aparece no ecrã.</figcaption></figure><div class="cap in"><p>Certifica-te. É grátis.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 3/5</b>Apresenta o seu projeto a um júri, em palco.</figcaption></figure><div class="cap in"><p>Apresenta o teu projeto.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 4/5</b>Com um mentor, melhora o protótipo num portátil.</figcaption></figure><div class="cap in"><p>Melhora-o com um mentor.</p></div></li>
+      <li><figure class="ph"><figcaption><b>VÍDEO IA · 5/5</b>Aperto de mão com o primeiro cliente.</figcaption></figure><div class="cap in"><p>Vende.</p><a class="btn p" href="#programas">Começar grátis <span class="ar">→</span></a></div></li>
+    </ol>
+    <button class="tapl" aria-label="Plano anterior"></button><button class="tapr" aria-label="Plano seguinte"></button>
+    <div class="seg in"><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="storyhint">Toque para avançar</span>
+  </div>
+</section>
+
+<section class="found band in" id="programas"><div class="wrap">
+  <h2 data-w>Aprender. Construir. Vender.</h2>
+  <div class="trio">
+    <a class="prg" href="#programas"><img src="logos/abt-academy_malachite.svg" alt="ABT Academy"><p>Formação online gratuita, com certificado: IA no Dia a Dia, Gestor de Redes Sociais, Design e Conteúdo.</p><span class="go">Começar grátis →</span></a>
+    <a class="prg" href="#programas"><img src="logos/abt-accelerator_malachite.svg" alt="ABT Accelerator"><p>Os 16 projetos do concurso Jovens Talentos 2026: melhorar, vender, encontrar clientes. Resultados em junho de 2027.</p><span class="go">Conhecer os projetos →</span></a>
+    <a class="prg" href="#construir"><img src="logos/abt-desafios_malachite.svg" alt="ABT Desafios"><p>Uma empresa propõe um problema real. Equipas de estudantes resolvem-no e apresentam a solução na final.</p><span class="go">Propor um desafio →</span></a>
+  </div>
+</div></section>
+
+<section class="jrn" id="evento" style="--n:5" aria-label="Africa Builds Tech 2026: um dia na Praça da Família">
+  <div class="sk">
+    <div class="hd2 in"><img src="logos/africa-builds-tech_dark.svg" alt="Africa Builds Tech"><small>28 de novembro de 2026 · fotografias e vídeos reais</small></div>
+    <ol>
+      <li><figure class="ph real"><figcaption><b>FOTO REAL · ELÍSIO · 1/5</b>O código QR de entrada recebido no WhatsApp, num telemóvel.</figcaption></figure><div class="cap in"><p>O código QR chega no WhatsApp.</p></div></li>
+      <li><figure class="ph real"><figcaption><b>VÍDEO REAL · ELÍSIO · 2/5</b>Chegada à Praça da Família, a multidão cresce.</figcaption></figure><div class="cap in"><p>Mais de 3 000 pessoas na Praça da Família.</p></div></li>
+      <li><figure class="ph real"><figcaption><b>FOTO REAL · ELÍSIO · 3/5</b>Formação IA: jovens com o telemóvel na mão.</figcaption></figure><div class="cap in"><p>Cerca de 2 000 jovens formados em IA, no local.</p></div></li>
+      <li><figure class="ph real"><figcaption><b>FOTO REAL · ELÍSIO · 4/5</b>Os projetos Jovens Talentos em palco, frente ao júri.</figcaption></figure><div class="cap in"><p>16 projetos em palco. 3 vencedores.</p></div></li>
+      <li><figure class="ph real"><figcaption><b>VÍDEO REAL · ELÍSIO · 5/5</b>Concerto Baobab Live ao anoitecer.</figcaption></figure><div class="cap in"><p>Em junho de 2027, voltamos.</p><a class="btn p" href="#prova">Ver o balanço <span class="ar">→</span></a></div></li>
+    </ol>
+    <button class="tapl" aria-label="Plano anterior"></button><button class="tapr" aria-label="Plano seguinte"></button>
+    <div class="seg in"><i></i><i></i><i></i><i></i><i></i></div>
+    <span class="storyhint">Toque para avançar</span>
+  </div>
+</section>
+
+<section class="band in" id="prova"><div class="wrap">
+  <h2 data-w>Novembro de 2026. Luanda respondeu.</h2>
+  <p class="part">A primeira edição foi levada a cabo pela Intellico, com a União Africana e o AMDC como parceiros oficiais.</p>
+  <div class="nums">
+    <div><b data-n="3000" data-suf="+">3 000+</b><span>pessoas no Baobab Live</span></div>
+    <div><b data-n="2000" data-pre="≈">≈2 000</b><span>jovens formados em IA</span></div>
+    <div><b data-n="3241">3 241</b><span>inscritos online</span></div>
+    <div><b data-n="200">200</b><span>participantes no Summit</span></div>
+    <div><b>20/21</b><span>províncias</span></div>
+    <div><b data-n="524">524</b><span>instituições</span></div>
+  </div>
+  <div class="fun">
+    <div id="funnel">
+      <h3 style="margin-bottom:20px">Jovens Talentos 2026, à escala real.</h3>
+      <div class="fr"><span class="lb">Candidaturas · 960 jovens nas equipas</span><div class="bar"><i data-v="755"></i></div><b>755</b></div>
+      <div class="fr"><span class="lb">Dossiers completos</span><div class="bar"><i data-v="112"></i></div><b>112</b></div>
+      <div class="fr"><span class="lb">Projetos expostos, hoje no ABT Accelerator</span><div class="bar"><i data-v="16"></i></div><b>16</b></div>
+      <div class="fr"><span class="lb">Vencedores</span><div class="bar"><i data-v="3"></i></div><b>3</b></div>
+    </div>
+    <div class="y27">
+      <div class="lp"><img src="logos/africa-builds-tech_evenement-2027_dark.svg" alt="Africa Builds Tech, Luanda, junho 2027"></div>
+      <p class="camp">Built in Africa.<br><em>Ready for the World.</em></p>
+      <p>Luanda, junho de 2027. O Summit e o Live, com:</p>
+      <ul><li>a final ABT Desafios</li><li>o novo concurso Jovens Talentos</li><li>formação ABT Academy no local</li><li>os resultados dos 16 projetos do ABT Accelerator</li></ul>
+      <small>Tema proposto. Datas, locais e programa completo: a anunciar.</small>
+      <div style="display:flex;flex-wrap:wrap;gap:12px"><a class="btn p" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20receber%20as%20novidades%202027.">Receber as novidades <span class="ar">→</span></a><a class="btn s" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20ser%20parceiro%20do%20Africa%20Builds%20Tech.">Ser parceiro</a></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band in" id="sobre" style="background:var(--nuit2)"><div class="wrap">
+  <h2 data-w>Quem constrói o Africa Builds Tech.</h2>
+  <div class="who">
+    <figure class="ph real"><figcaption><b>FOTO REAL · RETRATO</b>Leslie DIBY no trabalho, luz natural. Por Elísio.</figcaption></figure>
+    <div class="t">
+      <p class="manif">Formamos, construímos e mostramos o que Angola sabe fazer: marcas, competências e projetos prontos para o mundo.</p>
+      <b>Leslie DIBY</b>
+      <span>Cofundadora e Diretora-Geral. Cofundou o Africa Builds Tech e criou o concurso Jovens Talentos.</span>
+      <div class="slot">Citação de Leslie · a fornecer e validar</div>
+      <a class="lk" href="#sobre">Conhecer a equipa e o conselho →</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="end band in" id="construir"><div class="wrap">
+  <h2 data-w>O que quer construir?</h2>
+  <div class="doors">
+    <a class="door d1" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20ABT%20Studio."><b>Uma marca, um site ou uma aplicação.</b><span>ABT Studio · WhatsApp <span>→</span></span></a>
+    <a class="door d2" href="#programas"><b>As minhas competências.</b><span>ABT Academy · grátis <span>→</span></span></a>
+    <a class="door d3" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20propor%20um%20desafio%20ou%20uma%20parceria."><b>Um desafio ou uma parceria.</b><span>Empresas e instituições <span>→</span></span></a>
+  </div>
+</div></section>
+</main>
+
+<footer class="in"><div class="wrap">
+  <div class="ft">
+    <div><img src="logos/africa-builds-tech_dark.svg" alt="Africa Builds Tech"><p style="margin-top:16px;color:var(--pierre)">Built in Africa. Luanda, Angola.</p></div>
+    <div><h4>Studio</h4><ul><li><a href="studio.html">Ofertas e demos</a></li><li><a href="studio.html#portfolio">Portfolio</a></li></ul></div>
+    <div><h4>Foundation</h4><ul><li><a href="#programas">Academy</a></li><li><a href="#programas">Accelerator</a></li><li><a href="#programas">Desafios</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li>WhatsApp +244 942 649 399</li><li><a href="https://www.instagram.com/africabuildstech/">Instagram</a></li><li><a href="https://www.tiktok.com/@africa.builds.tech">TikTok</a></li><li><a href="https://youtube.com/@Africa.buildstech">YouTube</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Africa Builds Tech</span><span>Privacidade · Termos · Aviso legal</span></div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let leve=reduce||!!(navigator.connection&&navigator.connection.saveData);
+try{if(localStorage.getItem('abt-leve')==='1')leve=true}catch(e){}
+$('#leve').checked=leve;
+const wide=matchMedia('(min-width: 821px)');
+const stage=$('#stage'),mask=$('#mask'),sig=$('#top');let origin=[0,0];
+const jrns=$$('.jrn');
+
+function drawMask(){const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+  const fs=Math.min(W*.17,H*.26),y1=H*.42,y2=y1+fs*.92;
+  mask.setAttribute('viewBox','0 0 '+W+' '+H);
+  const t=(y,s,id)=>'<text'+(id?' id="'+id+'"':'')+' x="'+W/2+'" y="'+y+'" text-anchor="middle" font-family="Montserrat,Arial,sans-serif" font-weight="800" font-size="'+fs+'" letter-spacing="'+(-fs*.02)+'">'+s+'</text>';
+  mask.innerHTML='<defs><mask id="mk" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'"><rect width="'+W+'" height="'+H+'" fill="#fff"/><g id="mg">'+t(y1,'AFRICA')+t(y2,'BUILDS','t2')+'</g></mask></defs><rect id="cov" width="'+W+'" height="'+H+'" fill="#111B2E" mask="url(#mk)"/>';
+  try{const r=$('#t2').getExtentOfChar(2);origin=[r.x+r.width/2,r.y+r.height*.55]}catch(e){origin=[W/2,y2-fs*.35]}
+}
+
+const words=[['BRANDS','ABT Studio: marcas, sites, aplicações e vídeo.'],['TALENT','ABT Foundation: formação gratuita e projetos de jovens.'],['FOR THE WORLD','O evento anual: Luanda, junho de 2027.']];
+let wi=0,timer=0;const w=$('#w'),sub=$('#sub'),unis=$$('.uni');
+function setWord(i){wi=i;w.classList.add('out');setTimeout(()=>{w.textContent=words[i][0];sub.textContent=words[i][1];w.classList.remove('out');w.classList.add('pre');w.offsetWidth;w.classList.remove('pre')},leve?0:320);unis.forEach((u,k)=>u.classList.toggle('on',k===i))}
+function cycle(){clearInterval(timer);if(!leve)timer=setInterval(()=>setWord((wi+1)%3),2600)}
+unis.forEach(u=>{u.addEventListener('mouseenter',()=>{clearInterval(timer);setWord(+u.dataset.i)});u.addEventListener('mouseleave',cycle);u.addEventListener('focus',()=>{clearInterval(timer);setWord(+u.dataset.i)})});
+
+const cur=$('#cur'),curt=$('#curt');
+const U={studio:['ABT Studio','#0D0F14'],foundation:['ABT Foundation','#1F7A5C'],evento:['Africa Builds Tech','#1A2640'],sobre:['Sobre nós','#1A2640']};
+function go(id){const t=document.getElementById(id);if(!t)return;
+  if(leve){t.scrollIntoView();return}
+  cur.style.background=U[id][1];curt.textContent=U[id][0];cur.classList.remove('off');cur.classList.add('on');
+  setTimeout(()=>{root.style.scrollBehavior='auto';t.scrollIntoView();root.style.scrollBehavior='';cur.classList.add('off');cur.classList.remove('on')},520);
+  setTimeout(()=>cur.classList.remove('off'),1100);}
+$$('[data-go]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();$('#nav').classList.remove('open');go(b.dataset.go)}));
+$('#mbtn').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',n.classList.contains('open'))});
+
+function show(j,k){const lis=j.querySelectorAll('li');k=Math.max(0,Math.min(lis.length-1,k));j._k=k;
+  lis.forEach((l,i)=>l.classList.toggle('on',i===k));
+  j.querySelectorAll('.seg i').forEach((s,i)=>{s.classList.toggle('done',i<k);s.classList.remove('on');if(i===k){void s.offsetWidth;s.classList.add('on')}})}
+jrns.forEach(j=>{show(j,0);const n=j.querySelectorAll('li').length;
+  j.querySelector('.tapr').addEventListener('click',()=>{if(j._k<n-1)show(j,j._k+1)});
+  j.querySelector('.tapl').addEventListener('click',()=>show(j,j._k-1));
+  j.addEventListener('pointerdown',()=>j.classList.add('paused'));
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>j.addEventListener(ev,()=>j.classList.remove('paused')));
+  j.querySelectorAll('.seg i').forEach(s=>s.addEventListener('animationend',()=>{if(root.classList.contains('story')&&s.classList.contains('on')&&j._vis&&j._k<n-1)show(j,j._k+1)}));
+});
+const jio=new IntersectionObserver(es=>es.forEach(e=>{const j=e.target;j._vis=e.isIntersecting;if(root.classList.contains('story'))j.classList.toggle('paused',!e.isIntersecting)}),{threshold:.6});
+jrns.forEach(j=>jio.observe(j));
+
+const S=[
+ {bg:'#FFF4E6',ink:'#2B1A12',c:'#8A3B1E',n:'O seu restaurante',t:'A cozinha de Luanda, à sua mesa.',l:['Muamba de galinha','Calulu de peixe','Funge','Sumos naturais'],b:'Encomendar no WhatsApp',f:'Menu por QR na mesa, pedidos enviados para a cozinha e promoções.'},
+ {bg:'#F4F4F2',ink:'#151515',c:'#1E1E1E',n:'A sua loja',t:'A nova coleção chegou.',l:['Sandálias','Bolsas','Óculos de sol','Bijuteria'],b:'Adicionar ao carrinho',f:'Catálogo, carrinho e encomenda por WhatsApp.'},
+ {bg:'#FBEFF1',ink:'#2E1420',c:'#8C2F5A',n:'O seu salão',t:'Marque a sua hora em 30 segundos.',l:['Tranças','Manicure','Maquilhagem','Tratamento capilar'],b:'Marcar hora',f:'Marcações online e lembretes automáticos para as clientes.'},
+ {bg:'#F3EFE8',ink:'#1D1B33',c:'#3D3A6B',n:'A sua perfumaria',t:'O seu perfume, entregue em Luanda.',l:['Perfumes','Cuidados de rosto','Corpo','Ofertas'],b:'Encomendar no WhatsApp',f:'Catálogo, carrinho e encomenda por WhatsApp.'}];
+const ph=$('#phone'),pl=$('#pl');
+function sector(i){const s=S[i];$$('.sec').forEach((b,k)=>b.setAttribute('aria-checked',k===i));ph.classList.add('sw');
+  setTimeout(()=>{ph.style.setProperty('--bg',s.bg);ph.style.setProperty('--ink',s.ink);ph.style.setProperty('--c',s.c);
+    $('#pn').textContent=s.n;$('#pt').textContent=s.t;$('#pc').textContent=s.b;$('#pf').textContent=s.f;
+    pl.innerHTML=s.l.map(x=>'<li><i></i>'+x+'</li>').join('');ph.classList.remove('sw')},leve?0:220);}
+$$('.sec').forEach((b,i)=>{b.addEventListener('click',()=>sector(i));b.addEventListener('keydown',e=>{if(/Arrow(Down|Right|Up|Left)/.test(e.key)){e.preventDefault();const n=(i+(/Down|Right/.test(e.key)?1:3))%4;sector(n);$$('.sec')[n].focus()}})});
+pl.innerHTML=S[0].l.map(x=>'<li><i></i>'+x+'</li>').join('');
+
+const hs=$$('h2[data-w]');
+hs.forEach(h=>{h.innerHTML=h.textContent.split(' ').map((t,i)=>'<span class="wd" style="--i:'+i+'">'+t+'</span>').join(' ')});
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');hio.unobserve(e.target)}}),{threshold:.3});
+function armTitles(){hs.forEach(h=>{if(leve){h.classList.remove('pre');return}if(h.getBoundingClientRect().top>innerHeight){h.classList.add('pre');hio.observe(h)}})}
+
+const hdr=$('#hdr');let ticking=false;
+function onScroll(){if(ticking)return;ticking=true;requestAnimationFrame(()=>{ticking=false;
+  const H=innerHeight;
+  let p=1;if(!leve){const r=sig.getBoundingClientRect(),tot=sig.offsetHeight-H;p=Math.max(0,Math.min(1,-r.top/Math.max(1,tot)))}
+  hdr.classList.toggle('solid',leve?scrollY>40:p>=1&&scrollY>40);
+  const g=$('#mg'),cov=$('#cov');
+  if(g&&cov){const s=1+40*Math.pow(p,2.4);g.setAttribute('transform','translate('+origin[0]+' '+origin[1]+') scale('+s+') translate('+(-origin[0])+' '+(-origin[1])+')');cov.setAttribute('opacity',String(Math.max(0,1-Math.max(0,(p-.55)/.3))))}
+  const a=Math.max(0,Math.min(1,(p-.6)/.3));stage.style.setProperty('--a',leve?'1':a.toFixed(3));
+  if(root.classList.contains('pin'))jrns.forEach(j=>{const r=j.getBoundingClientRect(),tot=j.offsetHeight-H,q=Math.max(0,Math.min(.999,-r.top/Math.max(1,tot)));const k=Math.floor(q*j.querySelectorAll('li').length);if(k!==j._k)show(j,k)});
+})}
+addEventListener('scroll',onScroll,{passive:true});
+
+function mode(){root.classList.toggle('leve',leve);root.classList.toggle('pin',!leve&&wide.matches);root.classList.toggle('story',!leve&&!wide.matches);jrns.forEach(j=>show(j,0));drawMask();onScroll()}
+wide.addEventListener('change',mode);
+const ro=new ResizeObserver(()=>{drawMask();onScroll()});ro.observe(stage);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{drawMask();onScroll()});
+
+const bars=$$('.bar i');bars.forEach(b=>b.style.transform='scaleX('+(+b.dataset.v/755)+')');
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||leve)return;io.unobserve(e.target);
+  if(e.target.id==='funnel'){bars.forEach(b=>{b.style.transition='none';b.style.transform='scaleX(0)';void b.offsetWidth;b.style.transition='';b.style.transform='scaleX('+(+b.dataset.v/755)+')'})}
+  else{const el=e.target,to=+el.dataset.n,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now();
+    const st=t=>{const q=Math.min(1,(t-t0)/1200),v=Math.round(to*(1-Math.pow(1-q,3)));el.textContent=pre+fmt(v)+suf;if(q<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
+}),{threshold:.5});
+io.observe($('#funnel'));$$('[data-n]').forEach(el=>io.observe(el));
+
+let ac=null,master=null;const snd=$('#snd');
+snd.addEventListener('click',async()=>{try{
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(master);master.connect(ac.destination);
+    [110,164.81,220,277.18].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=f;g.gain.value=.18/(i+1);const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.07+i*.03;lg.gain.value=.08/(i+1);l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(lp);o.start();l.start()})}
+  const on=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',String(on));
+  if(on)await ac.resume();master.gain.setTargetAtTime(on?.05:0,ac.currentTime,.6);
+}catch(e){snd.hidden=true}});
+
+$('#leve').addEventListener('change',e=>{leve=e.target.checked||reduce;try{localStorage.setItem('abt-leve',e.target.checked?'1':'0')}catch(x){}mode();cycle();armTitles()});
+mode();cycle();armTitles();
+}
+</script>
