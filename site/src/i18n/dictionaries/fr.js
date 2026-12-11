@@ -118,7 +118,7 @@ const fr = {
       foundation: {
         label: 'ABT Foundation : le chemin d’un jeune',
         kicker: 'Le chemin d’un jeune',
-        logo: 'abt-foundation_dark.svg',
+        logo: 'abt-foundation_malachite.svg',
         logoAlt: 'ABT Foundation',
         kind: 'ai',
         frames: [

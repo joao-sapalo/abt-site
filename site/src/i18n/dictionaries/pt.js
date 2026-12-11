@@ -123,7 +123,7 @@ const pt = {
       foundation: {
         label: 'ABT Foundation: o caminho de um jovem',
         kicker: 'O caminho de um jovem',
-        logo: 'abt-foundation_dark.svg',
+        logo: 'abt-foundation_malachite.svg',
         logoAlt: 'ABT Foundation',
         kind: 'ai',
         frames: [
