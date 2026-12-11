@@ -1,0 +1,57 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font: 700 15px var(--abt-font);
+  text-decoration: none;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background: none;
+  color: inherit;
+  transition: transform var(--dur-fast), border-color var(--dur-fast), background var(--dur-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn--primary {
+  background: var(--abt-orange);
+  color: var(--abt-nuit);
+}
+
+.btn--primary:hover {
+  transform: translateY(-2px);
+}
+
+.btn--secondary {
+  border-color: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.btn--secondary:hover {
+  border-color: currentColor;
+}
+
+.btn--small {
+  min-height: 42px;
+  padding: 0 18px;
+  font-size: 14px;
+}
+
+.btn__arrow {
+  transition: transform var(--dur-fast);
+}
+
+.btn:hover .btn__arrow {
+  transform: translateX(4px);
+}
+
+.link-underline {
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.link-underline:hover {
+  border-color: currentColor;
+}
