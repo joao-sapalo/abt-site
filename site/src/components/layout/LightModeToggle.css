@@ -1,0 +1,18 @@
+.light-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-tiny);
+  cursor: pointer;
+  background: color-mix(in srgb, var(--abt-nuit) 70%, transparent);
+  padding: 6px 10px;
+  border-radius: 6px;
+  min-height: 36px;
+}
+
+.light-toggle input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--abt-orange);
+  margin: 0;
+}
