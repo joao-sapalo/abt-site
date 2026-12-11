@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import { LANGS, DEFAULT_LANG, switchLangPath } from '../i18n/config';
 
-const SITE_URL = (process.env.REACT_APP_SITE_URL || 'https://africabuildstech.ao').replace(/\/$/, '');
+const SITE_URL = (import.meta.env.REACT_APP_SITE_URL || 'https://africabuildstech.ao').replace(/\/$/, '');
 
 function setMeta(attr, key, content) {
   let el = document.head.querySelector(`meta[${attr}="${key}"]`);

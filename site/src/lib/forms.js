@@ -1,7 +1,7 @@
 import { whatsappLink } from './whatsapp';
 import { trackLead } from './analytics';
 
-const ENDPOINT = process.env.REACT_APP_FORM_ENDPOINT || '';
+const ENDPOINT = import.meta.env.REACT_APP_FORM_ENDPOINT || '';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_RE = /^\+?[\d\s()-]{8,}$/;
 

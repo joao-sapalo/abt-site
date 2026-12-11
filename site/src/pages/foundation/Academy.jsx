@@ -8,7 +8,7 @@ import Button from '../../components/ui/Button';
 import Tag from '../../components/ui/Tag';
 import './Programmes.css';
 
-const ACADEMY_URL = process.env.REACT_APP_ACADEMY_URL || '';
+const ACADEMY_URL = import.meta.env.REACT_APP_ACADEMY_URL || '';
 
 export default function Academy() {
   const { t } = useI18n();

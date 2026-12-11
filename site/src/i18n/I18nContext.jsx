@@ -18,8 +18,7 @@ export function translate(lang, key) {
   const value = lookup(DICTIONARIES[lang] || pt, key);
   if (value !== undefined) return value;
   const fallback = lookup(pt, key);
-  if (fallback === undefined && process.env.NODE_ENV !== 'production') {
-    // eslint-disable-next-line no-console
+  if (fallback === undefined && import.meta.env.DEV) {
     console.warn(`[i18n] missing key "${key}"`);
   }
   return fallback === undefined ? key : fallback;

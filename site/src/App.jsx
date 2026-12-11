@@ -36,7 +36,7 @@ export default function App() {
     <LightModeProvider>
       <MotionProvider>
         <CurtainProvider>
-          <BrowserRouter basename={process.env.PUBLIC_URL || ''} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
             <Suspense fallback={<Fallback />}>
               <Routes>
                 <Route path="/" element={<Navigate to={`/${preferredLang()}`} replace />} />

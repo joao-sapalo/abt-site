@@ -6,7 +6,7 @@ export default function Logo({ file, alt, height = 44, className = '', decorativ
   return (
     <img
       className={className}
-      src={`${process.env.PUBLIC_URL}/logos/${file}`}
+      src={`${import.meta.env.BASE_URL}logos/${file}`}
       alt={decorative ? '' : alt}
       aria-hidden={decorative || undefined}
       style={{ height, width: 'auto' }}

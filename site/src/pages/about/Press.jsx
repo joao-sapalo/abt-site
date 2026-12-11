@@ -27,8 +27,8 @@ export default function Press() {
       <Section tone="night" title={p('logosTitle')} lead={p('logosNote')}>
         <div className="press-logos">
           {KIT.map((k) => (
-            <a key={k.file} className={k.bg} href={`${process.env.PUBLIC_URL}/logos/${k.file}`} target="_blank" rel="noopener noreferrer">
-              <img src={`${process.env.PUBLIC_URL}/logos/${k.file}`} alt={k.file.replace('.svg', '')} loading="lazy" />
+            <a key={k.file} className={k.bg} href={`${import.meta.env.BASE_URL}logos/${k.file}`} target="_blank" rel="noopener noreferrer">
+              <img src={`${import.meta.env.BASE_URL}logos/${k.file}`} alt={k.file.replace('.svg', '')} loading="lazy" />
               <span>{k.file}</span>
             </a>
           ))}

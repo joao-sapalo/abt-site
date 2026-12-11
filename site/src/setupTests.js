@@ -1,4 +1,4 @@
-import '@testing-library/jest-dom';
+import '@testing-library/jest-dom/vitest';
 
 // jsdom lacks these browser APIs used by the motion layer.
 if (!window.matchMedia) {
