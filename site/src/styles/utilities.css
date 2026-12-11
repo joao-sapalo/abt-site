@@ -1,0 +1,53 @@
+.in {
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.wrap {
+  max-width: var(--wrap);
+  margin-inline: auto;
+}
+
+.band {
+  padding-block: var(--band-y);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lead {
+  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
+  max-width: 56ch;
+  opacity: 0.88;
+}
+
+.note {
+  font-size: var(--fs-small);
+  opacity: 0.75;
+}
+
+.stack {
+  display: grid;
+  gap: var(--stack-gap, 16px);
+  justify-items: start;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.u-studio { background: var(--abt-encre); }
+.u-foundation { background: var(--abt-malachite); }
+.u-event { background: var(--abt-nuit-2); }
+.u-night { background: var(--abt-nuit); }
+.u-sable { background: var(--abt-sable); color: var(--abt-nuit); }

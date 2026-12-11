@@ -1,0 +1,59 @@
+/*
+ * Africa Builds Tech — design tokens.
+ * Source of truth: marca/tokens.css (December 2026). Do not invent colours.
+ * Orange is reserved for action buttons and the symbol's starting point.
+ */
+:root {
+  /* Common */
+  --abt-nuit: #111b2e;
+  --abt-nuit-2: #1a2640;
+  --abt-sable: #f2e6d3;
+  --abt-orange: #e8642c;
+  --abt-orange-text: #a8441a;
+  --abt-papier: #fbf7f0;
+  --abt-ardoise: #3a4250;
+  --abt-brume: #9aa3b2;
+  --abt-filet: #e1d9ca;
+
+  /* Studio universe */
+  --abt-encre: #0d0f14;
+  --abt-graphite: #23262e;
+  --abt-pierre: #8a8f99;
+
+  /* Foundation universe */
+  --abt-malachite: #1f7a5c;
+  --abt-malachite-dark: #18644b;
+
+  /* Story backdrop */
+  --abt-night-deep: #05070b;
+
+  /* Typography */
+  --abt-font: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --fs-body: 1rem;
+  --fs-small: 0.875rem;
+  --fs-tiny: 0.8125rem;
+  --fs-h2: clamp(2rem, 4.6vw, 4rem);
+  --fs-h3: clamp(1.25rem, 2vw, 1.625rem);
+  --fs-display: clamp(2.75rem, 7vw, 6rem);
+
+  /* Layout */
+  --gutter: max(5vw, 16px);
+  --wrap: 1240px;
+  --header-h: 76px;
+  --band-y: clamp(64px, 8vw, 112px);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.7, 0, 0.3, 1);
+  --dur-fast: 0.2s;
+  --dur: 0.45s;
+
+  /* Sona trellis (charte: 64px desktop, 48px mobile) */
+  --mesh: 64px;
+}
+
+@media (max-width: 700px) {
+  :root {
+    --mesh: 48px;
+  }
+}
