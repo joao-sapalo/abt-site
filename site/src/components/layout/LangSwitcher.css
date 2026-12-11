@@ -1,0 +1,20 @@
+.lang {
+  display: inline-flex;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--abt-sable) 30%, transparent);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lang a {
+  padding: 6px 10px;
+  text-decoration: none;
+  min-width: 40px;
+  text-align: center;
+}
+
+.lang a.is-current {
+  background: var(--abt-sable);
+  color: var(--abt-nuit);
+}
