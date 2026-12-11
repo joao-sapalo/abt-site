@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ABT Studio · Africa Builds Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion : la page commerciale d'ABT Studio
+   (page Studio : quatre histoires client au choix, démo, offres)
+   IDEA on entre dans AFRICA BUILDS : la vidéo vit dans les lettres, puis chaque univers est une histoire vécue
+   PICTURE lettres-fenêtres plein écran, puis trois chapitres vidéo plein écran (stories sur téléphone)
+   COLOUR bleu nuit dominant, encre Studio, malachite Foundation, sable, orange pour boutons et bandeau
+   TYPE Montserrat 800 titres, 400 texte, bandeaux 700 capitales espacées
+   LAYOUT laptop : écrans pleins fixés au défilement ; phone : stories à toucher, blocs courts */
+:root{--nuit:#111B2E;--nuit2:#1A2640;--sable:#F2E6D3;--orange:#E8642C;--orange-t:#A8441A;--papier:#FBF7F0;--ardoise:#3A4250;--encre:#0D0F14;--graphite:#23262E;--pierre:#8A8F99;--mal:#1F7A5C;--mal2:#18644B;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--nuit);color:var(--sable);font:400 16px/1.6 Montserrat,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+a{color:inherit}button{font-family:inherit}
+.in{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:1.04;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(32px,4.6vw,64px)}
+h3{font-size:clamp(20px,2vw,26px);letter-spacing:-.01em}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tag{display:inline-block;font:700 12px/1 Montserrat,sans-serif;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px;background:var(--sable);color:var(--nuit);white-space:nowrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:700 15px Montserrat,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,border-color .2s;background:none;color:inherit}
+.btn.p{background:var(--orange);color:var(--nuit)}
+.btn.p:hover{transform:translateY(-2px)}
+.btn.s{border-color:color-mix(in srgb,currentColor 45%,transparent)}
+.btn.s:hover{border-color:currentColor}
+.btn .ar{transition:transform .2s}.btn:hover .ar{transform:translateX(4px)}
+.lk{font-weight:700;text-decoration:none;border-bottom:1px solid color-mix(in srgb,currentColor 40%,transparent)}
+.lk:hover{border-color:currentColor}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.ph{position:relative;margin:0;overflow:hidden;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--sable) 7%,transparent) 0 2px,transparent 2px 14px),linear-gradient(160deg,#2A3550,#151E31);min-height:200px}
+.ph figcaption{position:absolute;right:0;top:0;margin:14px;padding:10px 12px;background:color-mix(in srgb,var(--nuit) 88%,transparent);font-size:13px;line-height:1.45;max-width:32ch;border-left:3px solid var(--sable)}
+.ph figcaption b{display:block;letter-spacing:.14em;font-size:11px;margin-bottom:3px}
+.ph.real{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--sable) 6%,transparent) 0 2px,transparent 2px 14px),linear-gradient(160deg,#3A2E28,#1B1A22)}
+header{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);transition:background .3s}
+header.solid{background:color-mix(in srgb,var(--nuit) 92%,transparent);backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;gap:18px;height:76px}
+.nav>a img{height:44px;width:auto;display:block}
+.nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:500;font-size:15px}
+.nav ul a{text-decoration:none;opacity:.88}.nav ul a:hover{opacity:1}
+.snd{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--sable) 30%,transparent);background:none;color:var(--sable);font:700 13px Montserrat,sans-serif;cursor:pointer}
+.snd i{display:inline-flex;gap:2px;align-items:flex-end;height:12px}
+.snd i b{width:2px;height:4px;background:currentColor}
+.snd[aria-pressed=true] i b{animation:eq .9s ease-in-out infinite alternate}
+.snd[aria-pressed=true] i b:nth-child(2){animation-delay:.3s}.snd[aria-pressed=true] i b:nth-child(3){animation-delay:.6s}
+@keyframes eq{to{height:12px}}
+.lang{display:flex;font-size:13px;font-weight:700;border:1px solid color-mix(in srgb,var(--sable) 30%,transparent);border-radius:999px;overflow:hidden}
+.lang span{padding:6px 10px}.lang span:first-child{background:var(--sable);color:var(--nuit)}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14px}
+.mbtn{display:none;width:44px;height:44px;border-radius:50%;border:1px solid color-mix(in srgb,var(--sable) 35%,transparent);background:none;color:var(--sable);font-size:20px;cursor:pointer}
+.mq{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--sable);color:var(--nuit);font-size:12px;font-weight:500;padding:6px 10px;border-radius:6px;max-width:calc(100vw - 24px)}
+.cur{position:fixed;inset:0;z-index:60;display:grid;place-items:center;transform:scaleY(0);transform-origin:bottom;transition:transform .42s cubic-bezier(.7,0,.3,1);pointer-events:none}
+.cur.on{transform:scaleY(1)}.cur.off{transform-origin:top}
+.cur span{font-weight:800;font-size:clamp(28px,5vw,64px);letter-spacing:-.02em;opacity:0;transition:opacity .2s}
+.cur.on span{opacity:1}
+/* 1 ouverture signature */
+.sig{position:relative;height:230vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+@property --gx{syntax:'<percentage>';inherits:false;initial-value:30%}
+.media{position:absolute;inset:0;background:radial-gradient(60% 55% at var(--gx) 58%,rgba(232,100,44,.8),transparent 72%),radial-gradient(50% 50% at 75% 32%,rgba(242,230,211,.55),transparent 70%),radial-gradient(70% 60% at 45% 105%,rgba(31,122,92,.7),transparent 72%),linear-gradient(170deg,#4A3A5E,#24314F 55%,#15203A);animation:drift 12s ease-in-out infinite alternate}
+.media::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(242,230,211,.05) 0 2px,transparent 2px 16px)}
+@keyframes drift{from{--gx:20%}to{--gx:72%}}
+.mlabel{position:absolute;left:max(5vw,16px);top:calc(90px + env(safe-area-inset-top,0px));z-index:2;padding:10px 12px;background:color-mix(in srgb,var(--nuit) 88%,transparent);font-size:13px;line-height:1.45;max-width:32ch;border-left:3px solid var(--sable);opacity:var(--a,0)}
+.mlabel b{display:block;letter-spacing:.14em;font-size:11px}
+.mask{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.after{position:absolute;z-index:2;left:0;right:0;bottom:calc(150px + env(safe-area-inset-bottom,0px));opacity:var(--a,0);transform:translateY(calc((1 - var(--a,0))*20px))}
+.word{justify-self:start;display:inline-block;overflow:hidden;background:var(--orange);color:var(--nuit);padding:.12em .4em;font-weight:800;font-size:clamp(26px,4.4vw,64px);letter-spacing:.14em;line-height:1.1}
+.word .w{display:inline-block;transition:transform .45s cubic-bezier(.7,0,.3,1),opacity .3s}
+.word .w.out{transform:translateY(-110%);opacity:0}
+.word .w.pre{transform:translateY(110%);opacity:0;transition:none}
+.sub{font-size:clamp(17px,1.6vw,22px);font-weight:500;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.chips{position:absolute;z-index:3;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.uni{display:grid;gap:2px;text-align:left;padding:14px 16px;border:1px solid color-mix(in srgb,var(--sable) 28%,transparent);background:color-mix(in srgb,var(--nuit) 70%,transparent);color:var(--sable);cursor:pointer;transition:border-color .25s,background .25s}
+.uni b{font-size:15px}.uni span{font-size:13px;opacity:.8}
+.uni.on,.uni:hover{border-color:var(--sable);background:color-mix(in srgb,var(--nuit) 90%,transparent)}
+.uni.on b::after{content:" ●";color:var(--orange);font-size:10px;vertical-align:middle}
+.hint{position:absolute;z-index:2;left:0;right:0;text-align:center;bottom:calc(120px + env(safe-area-inset-bottom,0px));font-size:13px;font-weight:700;letter-spacing:.14em;opacity:calc(1 - var(--a,0)*3)}
+.leve{position:absolute;z-index:3;right:max(5vw,16px);top:calc(90px + env(safe-area-inset-top,0px));display:inline-flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;background:color-mix(in srgb,var(--nuit) 70%,transparent);padding:6px 10px;border-radius:6px}
+.leve input{width:18px;height:18px;accent-color:var(--orange)}
+/* 2 histoires */
+.jrn{position:relative;background:#05070B}
+.jrn ol{list-style:none;margin:0;padding:0}
+.jrn li{position:relative;min-height:70vh;display:grid;align-items:end}
+.jrn li .ph{position:absolute;inset:0;min-height:0}
+.jrn li .ph figcaption{top:calc(110px + env(safe-area-inset-top,0px));margin:0 max(5vw,16px)}
+.jrn li::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(5,7,11,.88));pointer-events:none}
+.jrn .cap{position:relative;z-index:2;padding-block:0 96px;display:grid;gap:22px;justify-items:start}
+.jrn .cap p{font-size:clamp(30px,4.6vw,66px);font-weight:800;line-height:1.05;letter-spacing:-.02em;max-width:18ch}
+.jrn .hd2{position:absolute;z-index:3;left:0;right:0;top:calc(88px + env(safe-area-inset-top,0px));display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:14px;font-weight:700;pointer-events:none}
+.jrn .hd2 img{height:30px;width:auto}
+.jrn .hd2 small{font-weight:500;opacity:.75}
+.jrn .seg{position:absolute;z-index:3;left:0;right:0;bottom:44px;display:flex;gap:6px}
+.jrn .seg i{flex:1;height:3px;background:color-mix(in srgb,var(--sable) 25%,transparent);overflow:hidden}
+.jrn .seg i::after{content:"";display:block;height:100%;width:0;background:var(--sable)}
+.jrn .seg i.done::after,.jrn .seg i.on::after{width:100%}
+.tapl,.tapr,.storyhint{display:none}
+html.pin .jrn{height:calc(var(--n)*85vh)}
+html.pin .jrn .sk{position:sticky;top:0;height:100vh;overflow:hidden}
+html.pin .jrn li,html.story .jrn li{position:absolute;inset:0;min-height:0;opacity:0;transition:opacity .5s;pointer-events:none}
+html.pin .jrn li.on,html.story .jrn li.on{opacity:1;pointer-events:auto}
+html.story .jrn .sk{position:relative;height:min(88svh,760px);overflow:hidden}
+html.story .jrn .seg{top:calc(76px + env(safe-area-inset-top,0px));bottom:auto}
+html.story .jrn .hd2{top:calc(88px + env(safe-area-inset-top,0px))}
+html.story .jrn .seg i.on::after{width:0;animation:fill 5s linear forwards}
+html.story .jrn.paused .seg i.on::after{animation-play-state:paused}
+html.story .jrn li .ph figcaption{top:auto;bottom:230px}
+html.story .tapl,html.story .tapr{display:block;position:absolute;z-index:2;top:130px;bottom:200px;background:none;border:0;cursor:pointer}
+html.story .tapl{left:0;width:30%}html.story .tapr{right:0;width:70%}
+html.story .storyhint{display:block;position:absolute;z-index:3;right:max(5vw,16px);bottom:18px;font-size:12px;opacity:.7}
+@keyframes fill{to{width:100%}}
+html.leve .jrn .seg{display:none}
+html.leve .jrn .hd2{position:static;padding-block:96px 16px}
+/* blocs de suite */
+.band{padding-block:clamp(64px,8vw,112px)}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) 290px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:44px}
+.secs{display:grid;gap:8px}
+.sec{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px;min-height:54px;border:1px solid var(--graphite);background:transparent;color:var(--sable);font:700 16px Montserrat,sans-serif;cursor:pointer;text-align:left;transition:background .25s,border-color .25s}
+.sec:hover{border-color:var(--pierre)}
+.sec[aria-checked=true]{background:var(--sable);color:var(--encre);border-color:var(--sable)}
+.sec small{font-weight:500;font-size:13px;opacity:.7}
+.feat{display:grid;gap:14px;align-content:center;justify-items:start}
+.feat .note{font-size:13px;color:var(--pierre)}
+.phone{width:290px;height:590px;border-radius:44px;border:11px solid #000;background:var(--bg);color:var(--ink);overflow:hidden;position:relative;box-shadow:0 0 0 1px #2c2f38,0 30px 60px -20px rgba(0,0,0,.6);transition:background .5s,color .5s;justify-self:center}
+.phone .sb{display:flex;justify-content:space-between;padding:12px 22px 6px;font-size:12px;font-weight:700}
+.phone .hd{display:flex;align-items:center;gap:10px;padding:6px 18px 12px}
+.phone .lg{width:34px;height:34px;border-radius:50%;background:var(--c);transition:background .5s}
+.phone .nm{font-weight:800;font-size:15px;line-height:1.15}
+.phone .pic{height:140px;margin:0 14px;border-radius:16px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 25%,transparent) 0 2px,transparent 2px 12px),color-mix(in srgb,var(--c) 14%,var(--bg));display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--c)}
+.phone .tl{padding:14px 18px 6px;font-weight:800;font-size:18px;line-height:1.15}
+.phone ul{list-style:none;margin:0;padding:4px 14px;display:grid;gap:8px}
+.phone li{display:flex;align-items:center;gap:12px;padding:8px;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:13px;font-weight:500;transition:transform .4s,opacity .4s}
+.phone li i{width:36px;height:36px;border-radius:9px;flex:none;background:color-mix(in srgb,var(--c) 22%,var(--bg))}
+.phone .cb{position:absolute;left:14px;right:14px;bottom:16px;height:46px;border-radius:999px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;transition:background .5s}
+.phone.sw li{transform:translateY(8px);opacity:0}
+.emp{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:56px;padding:22px 24px;background:var(--graphite)}
+.kpi{display:flex;gap:26px}.kpi b{display:block;font-size:clamp(28px,3vw,40px);font-weight:800;line-height:1;white-space:nowrap}.kpi span{font-size:13px;color:var(--pierre)}
+.studio{background:var(--encre)}
+.found{background:var(--mal)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.prg{background:var(--mal2);padding:24px;display:grid;gap:14px;align-content:start;text-decoration:none;transition:transform .25s}
+.prg:hover{transform:translateY(-4px)}
+.prg img{height:42px;width:auto}
+.prg p{font-size:15px;opacity:.92}
+.prg .go{font-weight:700;margin-top:6px}
+.part{margin-top:20px;font-size:16px;opacity:.88;max-width:70ch}
+.nums{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:40px}
+.nums div{padding:18px 0;border-top:2px solid var(--sable)}
+.nums b{display:block;font-size:clamp(30px,3.2vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.nums span{display:block;margin-top:8px;font-size:14px;opacity:.8}
+.fun{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);margin-top:64px;align-items:start}
+.fr{display:grid;grid-template-columns:minmax(0,1fr) 4em;gap:6px 14px;align-items:center;margin-bottom:12px}
+.fr .lb{grid-column:1/-1;font-size:15px;opacity:.85}
+.fr .bar{height:26px;background:color-mix(in srgb,var(--sable) 12%,transparent)}
+.fr .bar i{display:block;height:100%;width:100%;background:var(--sable);transform-origin:left;transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.fr b{font-size:22px;font-weight:800;text-align:right;white-space:nowrap}
+.y27{background:var(--sable);color:var(--nuit);padding:clamp(24px,3vw,40px);display:grid;gap:16px;align-content:start}
+.y27 .lp{background:var(--nuit);padding:18px;justify-self:start}
+.y27 .lp img{width:min(240px,100%);height:auto;display:block}
+.camp{font-weight:800;font-size:clamp(24px,2.6vw,34px);line-height:1.15;letter-spacing:-.01em}
+.camp em{font-style:normal;display:inline-block;background:var(--orange);padding:2px 10px;margin-top:6px}
+.y27 ul{margin:0;padding-left:18px;color:var(--ardoise)}
+.y27 small{color:var(--ardoise)}
+.who{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:44px}
+.who .ph{aspect-ratio:4/5;min-height:0}
+.who .t{display:grid;gap:14px;justify-items:start}
+.who .t b{font-size:clamp(28px,3vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.slot{border:1px dashed color-mix(in srgb,var(--sable) 35%,transparent);padding:10px 12px;font-size:13px;opacity:.8}
+.manif{font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.35;max-width:34ch}
+.wd{display:inline-block;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i)*55ms)}
+h2.pre .wd{opacity:0;transform:translateY(.45em)}
+.end{background:var(--nuit)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:44px}
+.door{position:relative;display:grid;align-content:space-between;gap:40px;min-height:260px;padding:28px;text-decoration:none;overflow:hidden;isolation:isolate}
+.door::before{content:"";position:absolute;inset:0;background:var(--sable);transform:scaleY(0);transform-origin:bottom;transition:transform .45s cubic-bezier(.7,0,.3,1);z-index:-1}
+.door:hover::before{transform:scaleY(1)}
+.door:hover{color:var(--nuit)}
+.door b{font-size:clamp(24px,2.4vw,32px);line-height:1.1;font-weight:800;letter-spacing:-.01em}
+.door span{font-weight:700;display:flex;justify-content:space-between}
+.d1{background:var(--encre)}.d2{background:var(--mal)}.d3{background:var(--nuit2)}
+footer{background:var(--encre);padding-block:56px 70px;font-size:15px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:28px}
+.ft img{height:44px;width:auto}
+.ft h4{margin:0 0 10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--pierre)}
+.ft ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ft a{text-decoration:none;opacity:.85}.ft a:hover{opacity:1;text-decoration:underline}
+.legal{margin-top:40px;padding-top:20px;border-top:1px solid var(--graphite);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--pierre);font-size:13px}
+html.leve .sig{height:auto}
+html.leve .stage{position:relative;height:auto;min-height:100svh;display:grid;align-content:end;padding-block:140px 28px}
+html.leve .media{animation:none}
+html.leve .mask,html.leve .hint{display:none}
+html.leve .after,html.leve .chips{position:relative;bottom:auto}
+html.leve .chips{margin-top:20px}
+@media(max-width:1100px){.nav ul{gap:14px;font-size:14px}.lang{display:none}}
+@media(max-width:980px){.nav ul,.nav .btn{display:none}.nav .snd{margin-left:auto}.mbtn{display:block}.nav.open ul{display:grid;position:absolute;top:76px;left:0;right:0;gap:0;background:var(--nuit);padding:8px max(5vw,16px) 16px;border-bottom:1px solid var(--graphite)}.nav.open ul a{display:block;padding:14px 0;font-size:17px}.demo{grid-template-columns:minmax(0,1fr)}.phone{order:-1}.trio,.doors{grid-template-columns:minmax(0,1fr)}.fun,.who{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(3,minmax(0,1fr))}.ft{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.chips{grid-template-columns:minmax(0,1fr);gap:6px}.uni{padding:10px 14px}.uni span{display:none}.after{bottom:calc(210px + env(safe-area-inset-bottom,0px))}.hint{bottom:calc(185px + env(safe-area-inset-bottom,0px))}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.who .ph{aspect-ratio:1}.snd span{display:none}.mlabel{display:none}}
+@media(max-width:420px){.ft{grid-template-columns:1fr}.phone{transform:scale(.92);transform-origin:top center;margin-bottom:-46px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+.shero{padding-block:calc(140px + env(safe-area-inset-top,0px)) clamp(48px,6vw,80px);background:var(--encre)}
+.shero img{height:56px;width:auto;margin-bottom:26px}
+.shero h1{font-size:clamp(44px,7vw,96px);max-width:14ch}
+.shero .lead{margin-top:20px;font-size:clamp(17px,1.5vw,20px);max-width:52ch;opacity:.88}
+.shero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.stabs{position:sticky;top:76px;z-index:20;background:color-mix(in srgb,var(--encre) 94%,transparent);backdrop-filter:blur(8px);padding-block:14px;border-bottom:1px solid var(--graphite)}
+.stabs .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.stabs b{font-size:15px;margin-right:6px}
+.stab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--graphite);background:none;color:var(--sable);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.stab[aria-selected=true]{background:var(--sable);color:var(--encre);border-color:var(--sable)}
+.stab small{font-weight:500;opacity:.7;margin-left:6px}
+.prods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.prods div{display:grid;gap:10px;align-content:start;padding:18px 0;border-top:1px solid var(--pierre)}
+.prods .tag{justify-self:start}
+.prods p{font-size:15px;opacity:.85}
+.offers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.off{background:var(--graphite);padding:22px;display:grid;gap:10px;align-content:start}
+.off .d{color:var(--pierre);font-weight:700;font-size:14px}
+.off p{font-size:15px;opacity:.85}
+.ents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.ents>div{background:var(--nuit2);padding:24px;display:grid;gap:12px;align-content:start}
+.ents p{font-size:15px;opacity:.85}
+.conds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:40px}
+.conds div{padding:18px 18px 0 0;border-top:2px solid var(--graphite)}
+.conds div:first-child{border-top-color:var(--orange)}
+.conds b{display:block;margin-bottom:6px}.conds p{font-size:14px;opacity:.75}
+.pf{margin-top:28px;padding:20px;border:1px dashed var(--pierre);font-size:15px;color:var(--pierre)}
+.note2{font-size:14px;opacity:.75;margin-top:14px}
+@media(max-width:980px){.prods,.ents{grid-template-columns:minmax(0,1fr)}.offers,.conds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.offers{grid-template-columns:minmax(0,1fr)}.stabs{top:76px}.stab small{display:none}}
+#historia .hd2{top:calc(160px + env(safe-area-inset-top,0px))}#historia li .ph figcaption{top:calc(200px + env(safe-area-inset-top,0px))}html.story #historia .seg{top:calc(150px + env(safe-area-inset-top,0px))}html.story #historia .hd2{top:calc(166px + env(safe-area-inset-top,0px))}html.story #historia .tapl,html.story #historia .tapr{top:220px}@media(max-width:520px){#historia .hd2,html.story #historia .hd2{top:calc(196px + env(safe-area-inset-top,0px))}html.story #historia .seg{top:calc(184px + env(safe-area-inset-top,0px))}}
+</style></head><body>
+<div class="mq">Maquette v0.4 · page Studio · ne pas publier · emplacements à remplir · portugais à relire</div>
+<header id="hdr" class="in"><nav class="nav wrap" id="nav" aria-label="Principal">
+  <a href="index.html" aria-label="Africa Builds Tech, início"><img src="logos/africa-builds-tech_dark.svg" alt="Africa Builds Tech"></a>
+  <ul><li><a href="#top" aria-current="page">Studio</a></li><li><a href="index.html#foundation">Foundation</a></li><li><a href="index.html#evento">Evento</a></li><li><a href="index.html#sobre">Sobre nós</a></li><li><a href="#contacto">Contacto</a></li></ul>
+  <button class="snd" id="snd" aria-pressed="false" title="Som de ambiente"><i aria-hidden="true"><b></b><b></b><b></b></i><span>Som</span></button>
+  <div class="lang" aria-label="Língua"><span>PT</span><span>EN</span><span>FR</span></div>
+  <a class="btn p" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20ABT%20Studio.">Pedir orçamento</a>
+  <button class="mbtn" id="mbtn" aria-label="Menu" aria-expanded="false">☰</button>
+</nav></header>
+<main>
+<section class="shero in" id="top"><div class="wrap">
+  <img src="logos/abt-studio_dark.svg" alt="ABT Studio">
+  <h1>Damos forma à sua marca.</h1>
+  <p class="lead">Branding, sites, aplicações e vídeo, do restaurante do bairro à grande empresa. Escolha a sua história e veja o que construímos para si.</p>
+  <div class="cta"><a class="btn p" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento%20ABT%20Studio.">Pedir orçamento <span class="ar">→</span></a><a class="btn s" href="#historia">Escolher a minha história</a></div>
+</div></section>
+
+<div class="stabs in"><div class="wrap" role="tablist" aria-label="Escolha a sua história">
+  <b>A sua história:</b>
+  <button class="stab" role="tab" aria-selected="true" data-k="restaurante">Restaurante</button>
+  <button class="stab" role="tab" aria-selected="false" data-k="loja">Loja</button>
+  <button class="stab" role="tab" aria-selected="false" data-k="hotel">Hotel <small>site imersivo</small></button>
+  <button class="stab" role="tab" aria-selected="false" data-k="empresa">Empresa <small>site imersivo</small></button>
+</div></div>
+
+<section class="jrn" id="historia" style="--n:6" aria-live="polite">
+  <div class="sk">
+    <div class="hd2 in"><img src="logos/abt-studio_dark.svg" alt="ABT Studio"><small id="htitle">A história de um restaurante · imagens ilustrativas geradas por IA</small></div>
+    <ol id="hlist"></ol>
+    <button class="tapl" aria-label="Plano anterior"></button><button class="tapr" aria-label="Plano seguinte"></button>
+    <div class="seg in" id="hseg"></div>
+    <span class="storyhint">Toque para avançar</span>
+  </div>
+</section>
+
+<section class="studio band in" id="demo"><div class="wrap">
+  <h2 data-w>Veja o seu site antes de pagar.</h2>
+  <div class="demo">
+    <div class="secs" role="radiogroup" aria-label="Setor">
+      <button class="sec" role="radio" aria-checked="true" data-s="0">Restaurante <small>e pastelaria</small></button>
+      <button class="sec" role="radio" aria-checked="false" data-s="1">Loja <small>e acessórios</small></button>
+      <button class="sec" role="radio" aria-checked="false" data-s="2">Salão <small>de beleza</small></button>
+      <button class="sec" role="radio" aria-checked="false" data-s="3">Perfumaria <small>e cosmética</small></button>
+    </div>
+    <div class="phone" id="phone" style="--bg:#FFF4E6;--ink:#2B1A12;--c:#8A3B1E">
+      <div class="sb"><span>9:41</span><span>4G ▮▮▮</span></div>
+      <div class="hd"><span class="lg"></span><span class="nm" id="pn">O seu restaurante</span></div>
+      <div class="pic">FOTO DO CLIENTE</div>
+      <p class="tl" id="pt">A cozinha de Luanda, à sua mesa.</p>
+      <ul id="pl"></ul>
+      <div class="cb" id="pc">Encomendar no WhatsApp</div>
+    </div>
+    <div class="feat">
+      <div class="tags"><span class="tag">Branding</span><span class="tag">Web</span><span class="tag">App</span></div>
+      <p id="pf">Menu por QR na mesa, pedidos enviados para a cozinha e promoções.</p>
+      <p class="note">Exemplo ilustrativo. A cor vem sempre de cada cliente.</p>
+      <a class="btn p" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20ver%20a%20demo%20do%20meu%20neg%C3%B3cio.">Quero a minha demo <span class="ar">→</span></a>
+      <a class="lk" href="studio.html">Ver todas as histórias, packs e ofertas do Studio →</a>
+    </div>
+  </div>
+  
+</div></section>
+
+<section class="band in" id="ofertas" style="background:var(--encre);padding-top:0"><div class="wrap">
+  <h2 data-w>Pequenos negócios.</h2>
+  <p class="note2">Restaurantes e pastelarias · lojas e acessórios · salões de beleza · perfumarias e cosmética</p>
+  <div class="prods">
+    <div><span class="tag">Branding</span><p>Logótipo, cores e visuais para o Instagram e o WhatsApp.</p></div>
+    <div><span class="tag">Web</span><p>Um site moderno e animado, pensado para o telemóvel: produtos ou menu, fotos, Google Maps e botão WhatsApp.</p></div>
+    <div><span class="tag">App</span><p>Instala-se a partir de um link, sem App Store: menu por QR e pedidos para a cozinha, catálogo e carrinho, ou marcações com lembretes. Pagamento por Multicaixa Express ou no local.</p></div>
+  </div>
+  <div class="offers">
+    <div class="off"><h3>Essencial</h3><span class="d">3 dias úteis</span><p>Branding e site, com 3 meses de alojamento incluídos.</p></div>
+    <div class="off"><h3>Completo</h3><span class="d">7 dias úteis</span><p>Branding, site e aplicação, com assinatura mensal para o alojamento e a aplicação.</p></div>
+    <div class="off"><h3>Pack Datas</h3><span class="d">48 h</span><p>8 visuais, 1 vídeo e os textos para cada data festiva.</p></div>
+    <div class="off"><h3>Gestão de Redes</h3><span class="d">Mensal</span><p>As suas redes sociais animadas todos os meses.</p></div>
+  </div>
+  <p class="note2">Preço sob orçamento: peça-o por WhatsApp.</p>
+</div></section>
+
+<section class="band in" id="empresas" style="background:var(--nuit)"><div class="wrap">
+  <h2 data-w>Empresas e instituições.</h2>
+  <div class="ents">
+    <div><h3>Sites institucionais imersivos</h3><p>Mostrar o que a empresa faz, em poucos segundos: a sua história ao ritmo do scroll, vídeo e 3D quando faz sentido, em três línguas, leve no telemóvel. Para empresas, hotéis e instituições.</p><div class="tags"><span class="tag">Web</span><span class="tag">3D</span><span class="tag">Vídeo</span></div></div>
+    <div><h3>Comunicação de eventos</h3><p>Site, inscrições, redes e vídeo. A nossa referência: o Africa Builds Tech 2026.</p><div class="kpi"><div><b>7 034</b><span>visitantes</span></div><div><b>28,7 %</b><span>de conversão</span></div></div></div>
+    <div><h3>Vídeo institucional</h3><p>Filmes de empresa, de produto e de evento, filmados em Angola.</p><div class="tags"><span class="tag">Vídeo</span></div></div>
+  </div>
+  <p class="note2">Sob orçamento.</p>
+</div></section>
+
+<section class="band in" id="metodo" style="background:var(--encre)"><div class="wrap">
+  <h2 data-w>Como trabalhamos.</h2>
+  <div class="conds">
+    <div><b>Veja antes de pagar</b><p>Mostramos a demo do seu projeto no nosso telemóvel.</p></div>
+    <div><b>50 % + 50 %</b><p>Metade na encomenda, metade na entrega.</p></div>
+    <div><b>2 rondas de correções</b><p>Incluídas.</p></div>
+    <div><b>O domínio é seu</b><p>Registado em nome do cliente.</p></div>
+  </div>
+  <div class="pf" id="portfolio"><b>Portfolio</b> · os projetos aparecem aqui apenas com a Autorização de Portfólio assinada por cada cliente.</div>
+</div></section>
+
+<section class="end band in" id="contacto"><div class="wrap">
+  <h2 data-w>Qual é a sua história?</h2>
+  <div class="doors">
+    <a class="door d1" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20ver%20a%20demo%20do%20meu%20neg%C3%B3cio."><b>Um pequeno negócio.</b><span>Quero a minha demo <span>→</span></span></a>
+    <a class="door d3" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20um%20site%20imersivo%20para%20a%20minha%20empresa."><b>Uma empresa, um hotel, uma instituição.</b><span>Site imersivo <span>→</span></span></a>
+    <a class="door d2" href="https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20comunicar%20um%20evento."><b>Um evento.</b><span>Comunicação de eventos <span>→</span></span></a>
+  </div>
+</div></section>
+</main>
+<footer class="in"><div class="wrap">
+  <div class="ft">
+    <div><img src="logos/africa-builds-tech_dark.svg" alt="Africa Builds Tech"><p style="margin-top:16px;color:var(--pierre)">Built in Africa. Luanda, Angola.</p></div>
+    <div><h4>Studio</h4><ul><li><a href="#ofertas">Ofertas e demos</a></li><li><a href="#portfolio">Portfolio</a></li></ul></div>
+    <div><h4>Foundation</h4><ul><li><a href="index.html#programas">Academy</a></li><li><a href="index.html#programas">Accelerator</a></li><li><a href="index.html#programas">Desafios</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li>WhatsApp +244 942 649 399</li><li><a href="https://www.instagram.com/africabuildstech/">Instagram</a></li><li><a href="https://www.tiktok.com/@africa.builds.tech">TikTok</a></li><li><a href="https://youtube.com/@Africa.buildstech">YouTube</a></li></ul></div>
+  </div>
+  <div class="legal"><span>© 2026 Africa Builds Tech</span><span>Privacidade · Termos · Aviso legal</span></div>
+</div></footer>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let leve=reduce||!!(navigator.connection&&navigator.connection.saveData);
+try{if(localStorage.getItem('abt-leve')==='1')leve=true}catch(e){}
+const wide=matchMedia('(min-width: 821px)');
+const ST={
+ restaurante:{t:'A história de um restaurante',p:[
+  ['Na cozinha, a dona prepara uma muamba de galinha; a sala está vazia.','Um restaurante cheio de sabor. Mesas vazias.'],
+  ['À mesa, a equipa ABT mostra-lhe o site do restaurante num telemóvel. Ela sorri.','Vê o seu site antes de pagar.'],
+  ['O novo logótipo aparece na fachada, nos menus e no telemóvel.','A marca ganha forma.'],
+  ['Uma cliente lê o QR na mesa, o menu abre-se, ela escolhe.','Os clientes encomendam à mesa.'],
+  ['Na cozinha, o pedido aparece; o telemóvel da dona vibra no WhatsApp.','O pedido chega à cozinha e ao WhatsApp.'],
+  ['À noite, a sala está cheia, conversas e risos.','Damos forma à sua marca.']],cta:['Quero a minha demo','https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20a%20demo%20do%20meu%20restaurante.']},
+ loja:{t:'A história de uma loja',p:[
+  ['Uma loja de sandálias e bolsas bem arrumada; a rua passa sem entrar.','Uma loja bonita. Ninguém a encontra online.'],
+  ['Uma cliente abre o catálogo da loja no telemóvel, no táxi.','O catálogo no telemóvel dos clientes.'],
+  ['Ela escolhe umas sandálias e junta-as ao carrinho.','Escolher, juntar ao carrinho.'],
+  ['O telemóvel da dona vibra: nova encomenda no WhatsApp.','A encomenda chega no WhatsApp.'],
+  ['A dona prepara o pacote com um sorriso.','A loja vende também online.']],cta:['Quero a minha demo','https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20a%20demo%20da%20minha%20loja.']},
+ hotel:{t:'A história de um hotel · site imersivo',p:[
+  ['Um hotel com vista sobre a baía de Luanda; no ecrã, um site antigo e sem vida.','Um hotel magnífico. Um site que não o mostra.'],
+  ['A equipa ABT filma o hall, os quartos, a piscina ao pôr do sol.','Filmamos o hotel como ele merece.'],
+  ['No ecrã, o site abre-se: percorre-se o hotel ao ritmo do scroll.','Uma visita imersiva, do hall à vista.'],
+  ['Em Lisboa, uma viajante descobre o hotel no telemóvel e fica encantada.','Os viajantes descobrem-no antes de chegar.'],
+  ['À chegada, ela reconhece o hall e sorri.','Damos forma à sua marca.']],cta:['Pedir orçamento','https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20um%20site%20imersivo%20para%20o%20meu%20hotel.']},
+ empresa:{t:'A história de uma empresa · site imersivo',p:[
+  ['Uma diretora mostra o site da empresa num portátil: texto, menus, nada vive.','Uma grande empresa. Um site que não conta o que ela faz.'],
+  ['A equipa ABT ouve a direção e filma no terreno: equipas, oficinas, clientes.','Ouvimos a equipa. Filmamos o terreno.'],
+  ['No ecrã, o novo site conta a história da empresa ao ritmo do scroll, com vídeo e 3D.','O que a empresa faz, contado ao ritmo do scroll.'],
+  ['Um parceiro estrangeiro descobre a empresa no tablet e percebe em segundos.','Clientes e parceiros percebem em segundos.'],
+  ['A diretora apresenta o site à sua equipa, orgulhosa.','Damos forma à sua marca.']],cta:['Pedir orçamento','https://wa.me/244942649399?text=Ol%C3%A1!%20Quero%20um%20site%20imersivo%20para%20a%20minha%20empresa.']}
+};
+const J=$('#historia');let K=0,N=0,vis=false;
+function show(k){const lis=J.querySelectorAll('li');k=Math.max(0,Math.min(lis.length-1,k));K=k;lis.forEach((l,i)=>l.classList.toggle('on',i===k));
+  J.querySelectorAll('.seg i').forEach((s,i)=>{s.classList.toggle('done',i<k);s.classList.remove('on');if(i===k){void s.offsetWidth;s.classList.add('on')}});}
+function story(key){const d=ST[key];N=d.p.length;J.style.setProperty('--n',N);
+  $('#htitle').textContent=d.t+' · imagens ilustrativas geradas por IA';
+  const ol=$('#hlist');ol.innerHTML='';
+  d.p.forEach((p,i)=>{const li=document.createElement('li');const f=document.createElement('figure');f.className='ph';const c=document.createElement('figcaption');const b=document.createElement('b');b.textContent='VÍDEO IA · '+(i+1)+'/'+N;c.append(b,p[0]);f.append(c);
+    const cap=document.createElement('div');cap.className='cap in';const t=document.createElement('p');t.textContent=p[1];cap.append(t);
+    if(i===N-1){const a=document.createElement('a');a.className='btn p';a.href=d.cta[1];a.textContent=d.cta[0]+' →';cap.append(a)}
+    li.append(f,cap);ol.append(li)});
+  const seg=$('#hseg');seg.innerHTML='';for(let i=0;i<N;i++){const s=document.createElement('i');s.addEventListener('animationend',()=>{if(root.classList.contains('story')&&s.classList.contains('on')&&vis&&K<N-1)show(K+1)});seg.append(s)}
+  $$('.stab').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===key));show(0);onScroll();}
+$$('.stab').forEach(b=>b.addEventListener('click',()=>{story(b.dataset.k);J.scrollIntoView({behavior:leve?'auto':'smooth'})}));
+J.querySelector('.tapr').addEventListener('click',()=>{if(K<N-1)show(K+1)});
+J.querySelector('.tapl').addEventListener('click',()=>show(K-1));
+J.addEventListener('pointerdown',()=>J.classList.add('paused'));['pointerup','pointercancel','pointerleave'].forEach(ev=>J.addEventListener(ev,()=>J.classList.remove('paused')));
+new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(root.classList.contains('story'))J.classList.toggle('paused',!vis)}),{threshold:.6}).observe(J);
+const S=[
+ {bg:'#FFF4E6',ink:'#2B1A12',c:'#8A3B1E',n:'O seu restaurante',t:'A cozinha de Luanda, à sua mesa.',l:['Muamba de galinha','Calulu de peixe','Funge','Sumos naturais'],b:'Encomendar no WhatsApp',f:'Menu por QR na mesa, pedidos enviados para a cozinha e promoções.'},
+ {bg:'#F4F4F2',ink:'#151515',c:'#1E1E1E',n:'A sua loja',t:'A nova coleção chegou.',l:['Sandálias','Bolsas','Óculos de sol','Bijuteria'],b:'Adicionar ao carrinho',f:'Catálogo, carrinho e encomenda por WhatsApp.'},
+ {bg:'#FBEFF1',ink:'#2E1420',c:'#8C2F5A',n:'O seu salão',t:'Marque a sua hora em 30 segundos.',l:['Tranças','Manicure','Maquilhagem','Tratamento capilar'],b:'Marcar hora',f:'Marcações online e lembretes automáticos para as clientes.'},
+ {bg:'#F3EFE8',ink:'#1D1B33',c:'#3D3A6B',n:'A sua perfumaria',t:'O seu perfume, entregue em Luanda.',l:['Perfumes','Cuidados de rosto','Corpo','Ofertas'],b:'Encomendar no WhatsApp',f:'Catálogo, carrinho e encomenda por WhatsApp.'}];
+const ph=$('#phone'),pl=$('#pl');
+function sector(i){const s=S[i];$$('.sec').forEach((b,k)=>b.setAttribute('aria-checked',k===i));ph.classList.add('sw');
+  setTimeout(()=>{ph.style.setProperty('--bg',s.bg);ph.style.setProperty('--ink',s.ink);ph.style.setProperty('--c',s.c);
+    $('#pn').textContent=s.n;$('#pt').textContent=s.t;$('#pc').textContent=s.b;$('#pf').textContent=s.f;
+    pl.innerHTML=s.l.map(x=>'<li><i></i>'+x+'</li>').join('');ph.classList.remove('sw')},leve?0:220);}
+$$('.sec').forEach((b,i)=>b.addEventListener('click',()=>sector(i)));
+pl.innerHTML=S[0].l.map(x=>'<li><i></i>'+x+'</li>').join('');
+const hs=$$('h2[data-w]');hs.forEach(h=>{h.innerHTML=h.textContent.split(' ').map((t,i)=>'<span class="wd" style="--i:'+i+'">'+t+'</span>').join(' ')});
+const hio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');hio.unobserve(e.target)}}),{threshold:.3});
+hs.forEach(h=>{if(!leve&&h.getBoundingClientRect().top>innerHeight){h.classList.add('pre');hio.observe(h)}});
+const hdr=$('#hdr');let tk=false;
+function onScroll(){if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;hdr.classList.toggle('solid',scrollY>40);
+  if(root.classList.contains('pin')){const r=J.getBoundingClientRect(),tot=J.offsetHeight-innerHeight,q=Math.max(0,Math.min(.999,-r.top/Math.max(1,tot)));const k=Math.floor(q*N);if(k!==K)show(k)}})}
+addEventListener('scroll',onScroll,{passive:true});
+function mode(){root.classList.toggle('leve',leve);root.classList.toggle('pin',!leve&&wide.matches);root.classList.toggle('story',!leve&&!wide.matches);show(0);onScroll()}
+wide.addEventListener('change',mode);
+$('#mbtn').addEventListener('click',()=>{const n=$('#nav');n.classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',n.classList.contains('open'))});
+let ac=null,master=null;const snd=$('#snd');
+snd.addEventListener('click',async()=>{try{
+  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;lp.connect(master);master.connect(ac.destination);
+    [110,164.81,220,277.18].forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.type=i%2?'triangle':'sine';o.frequency.value=f;g.gain.value=.18/(i+1);const l=ac.createOscillator(),lg=ac.createGain();l.frequency.value=.07+i*.03;lg.gain.value=.08/(i+1);l.connect(lg);lg.connect(g.gain);o.connect(g);g.connect(lp);o.start();l.start()})}
+  const on=snd.getAttribute('aria-pressed')!=='true';snd.setAttribute('aria-pressed',String(on));
+  if(on)await ac.resume();master.gain.setTargetAtTime(on?.05:0,ac.currentTime,.6);
+}catch(e){snd.hidden=true}});
+story(location.hash==='#hotel'?'hotel':location.hash==='#empresa'?'empresa':location.hash==='#loja'?'loja':'restaurante');mode();
+}
+</script>
+</body></html>

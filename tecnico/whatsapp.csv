@@ -1,0 +1,8 @@
+botao,pagina,mensagem_pre_preenchida,ligacao
+"Pedir orçamento","cabeçalho, todas","Olá! Quero um orçamento ABT Studio.",https://wa.me/244942649399?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20ABT%20Studio.
+"Pedir orçamento por WhatsApp","/studio","Olá! Quero um orçamento ABT Studio.",https://wa.me/244942649399?text=Ol%C3%A1%21%20Quero%20um%20or%C3%A7amento%20ABT%20Studio.
+"Quero a minha demo","/studio, demos","Olá! Quero ver a demo do meu negócio.",https://wa.me/244942649399?text=Ol%C3%A1%21%20Quero%20ver%20a%20demo%20do%20meu%20neg%C3%B3cio.
+"Propor um desafio","/foundation/desafios","Olá! Quero propor um desafio ABT Desafios.",https://wa.me/244942649399?text=Ol%C3%A1%21%20Quero%20propor%20um%20desafio%20ABT%20Desafios.
+"Ser parceiro","/evento/2027, /sobre","Olá! Quero ser parceiro do Africa Builds Tech.",https://wa.me/244942649399?text=Ol%C3%A1%21%20Quero%20ser%20parceiro%20do%20Africa%20Builds%20Tech.
+"Receber as novidades 2027","/evento","Olá! Quero receber as novidades 2027.",https://wa.me/244942649399?text=Ol%C3%A1%21%20Quero%20receber%20as%20novidades%202027.
+"Um desafio ou uma parceria","porta final","Olá! Quero propor um desafio ou uma parceria.",https://wa.me/244942649399?text=Ol%C3%A1%21%20Quero%20propor%20um%20desafio%20ou%20uma%20parceria.

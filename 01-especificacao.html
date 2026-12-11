@@ -1,0 +1,251 @@
+<title>Dossier Site ABT</title>
+<meta name="claude:search" content="Dossiê técnico em português para o programador que vai finalizar e publicar o novo site Africa Builds Tech: decisões, mapa de URLs, componentes imersivos, conteúdo de cada página, integrações (formulários, WhatsApp, estatísticas, cookies), vídeos, desempenho em telemóvel, acessibilidade, regras, etapas e pendentes. Página de referência sóbria azul-noite e areia, como um caderno de encargos web.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work : caderno de encargos para o programador
+   IDEA a ficha técnica de obra : cada secção responde a « o que construo e como »
+   PICTURE a tabela de URLs e o esquema dos componentes, nas cores de cada universo
+   COLOUR papel, tinta azul-noite, encre Studio, malaquite Foundation, laranja só como marcador
+   TYPE Montserrat 800 títulos, 400 texto, monoespaçada para código
+   LAYOUT laptop : sumário fixo à esquerda ; telemóvel : uma coluna */
+:root{--nuit:#111B2E;--sable:#F2E6D3;--orange:#E8642C;--orange-t:#A8441A;--papier:#FBF7F0;--ardoise:#3A4250;--filet:#E1D9CA;--encre:#0D0F14;--mal:#1F7A5C;--bg:var(--papier);--ink:var(--nuit);--soft:var(--ardoise);--line:var(--filet);--card:#fff;--code:#F1ECE2;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0E1626;--ink:#F2E6D3;--soft:#B9C0CC;--line:#2A3550;--card:#16213A;--code:#1C2843;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0E1626;--ink:#F2E6D3;--soft:#B9C0CC;--line:#2A3550;--card:#16213A;--code:#1C2843;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Montserrat,'Helvetica Neue',Arial,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--nuit);color:var(--sable);padding-block:calc(env(safe-area-inset-top,0px) + 40px) 44px;margin-top:calc(-1*env(safe-area-inset-top,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.top img{height:46px;width:auto;display:block;margin-bottom:28px}
+h1{font-size:clamp(30px,4.4vw,50px);font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0 0 14px;max-width:22ch}
+.top p{max-width:66ch;font-size:18px;opacity:.9;margin:0 0 8px}
+.meta{margin-top:16px;font-size:14px;opacity:.75}
+.grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:48px;padding-block:44px 80px}
+nav.toc{position:sticky;top:20px;align-self:start;font-size:14px}
+nav.toc a{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--line);text-decoration:none;color:var(--soft)}
+nav.toc a:hover{color:var(--ink);border-left-color:var(--orange)}
+section{padding-bottom:34px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(23px,2.5vw,30px);font-weight:800;letter-spacing:-.01em;line-height:1.15;margin:0 0 14px}
+h3{font-size:18px;font-weight:700;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:74ch}
+ol,ul{margin:0 0 14px;padding-left:22px;max-width:78ch}
+li{margin-bottom:6px}
+.lead{font-size:18px}
+.scroll{overflow-x:auto;margin:10px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card)}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:700;font-size:13px;color:var(--soft)}
+code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:14px 16px;overflow-x:auto;font:13px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0 16px}
+.pg{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--c,var(--nuit));padding:16px 20px;margin:14px 0}
+.pg h3{margin-top:0}
+.st{--c:var(--encre)}.fo{--c:var(--mal)}.ev{--c:#2A3B63}.so{--c:var(--orange-t)}
+.warn{border-left:4px solid var(--orange);background:var(--card);padding:12px 16px;margin:12px 0}
+.note{font-size:14px;color:var(--soft)}
+.check li{list-style:none;margin-left:-22px}
+.check li::before{content:"☐ ";color:var(--soft)}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}nav.toc{position:static;display:flex;flex-wrap:wrap;gap:4px 14px}nav.toc a{border:0;padding:2px 0}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 6px}}
+</style>
+
+<header class="top band"><div class="wrap">
+  <img src="marca/logos/africa-builds-tech_dark.svg" alt="Africa Builds Tech">
+  <h1>Dossiê técnico do novo site Africa Builds Tech</h1>
+  <p>Para o João: tudo o que é preciso para finalizar e publicar africabuildstech.ao. A maquete de referência está em <code>maquete/index.html</code>; este documento diz o que construir, como ligar e o que verificar antes de publicar.</p>
+  <p class="meta">Versão de 11 de dezembro de 2026 · preparado pelo Agente Sites imersivos · nada é publicado sem a validação de Leslie DIBY</p>
+</div></header>
+
+<div class="band"><div class="wrap grid">
+<nav class="toc" aria-label="Sumário">
+  <a href="#resumo">1. Resumo e decisões</a><a href="#pasta">2. Conteúdo da pasta</a><a href="#urls">3. Mapa de URLs</a><a href="#comp">4. Componentes</a><a href="#paginas">5. Páginas</a><a href="#integ">6. Integrações</a><a href="#video">7. Vídeos e imagens</a><a href="#perf">8. Desempenho</a><a href="#a11y">9. Acessibilidade</a><a href="#regras">10. Regras</a><a href="#etapas">11. Etapas</a><a href="#pend">12. Pendentes</a>
+</nav>
+<main>
+
+<section id="resumo">
+  <h2>1. Resumo e decisões</h2>
+  <p class="lead">Um só site para a marca-mãe e os seus três universos (ABT Studio, ABT Foundation, o evento anual) e a página Sobre nós. O visitante vive percursos em vídeo e chega à sua ação em três cliques no máximo.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Decisão</th><th>Detalhe</th></tr></thead>
+    <tbody>
+      <tr><td>Evoluir, não recomeçar</td><td>Mesmo domínio africabuildstech.ao, mesmo espaço admin e mesmas estatísticas (7 034 visitantes, 28,7 % de conversão em 2026).</td></tr>
+      <tr><td>Línguas</td><td>PT (padrão), EN, FR em <code>/pt</code>, <code>/en</code>, <code>/fr</code>, com <code>hreflang</code>. Textos PT revistos por um falante angolano.</td></tr>
+      <tr><td>Portal de formação</td><td>Site separado, desenvolvido com o Agente Academy; endereço proposto, não validado: academy.africabuildstech.ao, mesmo cabeçalho e mesma carta gráfica.</td></tr>
+      <tr><td>Preços</td><td>Nenhum preço no site. «Preço sob orçamento» e botão WhatsApp.</td></tr>
+      <tr><td>Vídeos</td><td>Percursos ilustrativos gerados por IA; imagens reais (Elísio) para o balanço 2026, Sobre nós, portfolio e projetos.</td></tr>
+      <tr><td>Telemóvel primeiro</td><td>Versão leve, modo «dados leves», primeiro ecrã em menos de 2,5 s em 4G.</td></tr>
+      <tr><td>Tecnologia</td><td>O site atual é uma aplicação React (um ficheiro JS de ~900 KB). Recomendação: páginas geradas em HTML estático (por exemplo Astro, ou Next.js em exportação estática) ligadas ao admin atual. A escolha final é tua, depois de veres o código e o alojamento.</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="pasta">
+  <h2>2. Conteúdo da pasta</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Ficheiro</th><th>Para quê</th></tr></thead>
+    <tbody>
+      <tr><td><code>00-LEIA-ME.md</code></td><td>Ordem de leitura e de trabalho</td></tr>
+      <tr><td><code>01-especificacao.html</code></td><td>Este documento</td></tr>
+      <tr><td><code>maquete/index.html</code></td><td>Maquete v0.4 da página inicial, código de referência (HTML, CSS e JS sem dependências)</td></tr>
+      <tr><td><code>marca/tokens.css</code>, <code>marca/logos/</code></td><td>Cores oficiais e os 48 logótipos SVG (versões <code>_dark</code>, <code>_light</code>, <code>_malachite</code>, <code>_mono</code>, ícones)</td></tr>
+      <tr><td><code>marca/*-FR.md</code></td><td>Resumo da carta gráfica e direção fotográfica (em francês)</td></tr>
+      <tr><td><code>conteudos/textos-pt.md</code></td><td>Textos PT de todas as páginas, a rever</td></tr>
+      <tr><td><code>conteudos/medias.csv</code></td><td>Todos os espaços de foto e vídeo: página, descrição, formato, origem, estado</td></tr>
+      <tr><td><code>tecnico/redirecionamentos.csv</code></td><td>Redirecionamentos 301 das antigas URLs</td></tr>
+      <tr><td><code>tecnico/whatsapp.csv</code></td><td>Ligações WhatsApp pré-preenchidas por botão</td></tr>
+      <tr><td><code>tecnico/checklist-publicacao.md</code></td><td>Verificações antes de publicar</td></tr>
+    </tbody></table></div>
+</section>
+
+<section id="urls">
+  <h2>3. Mapa de URLs</h2>
+  <p>Mesma estrutura em <code>/en</code> e <code>/fr</code>. Os slugs ficam em português nas três línguas, para simplificar.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>URL</th><th>Página</th><th>Ação principal</th></tr></thead>
+    <tbody>
+      <tr><td><code>/pt</code></td><td>Início (maquete v0.4)</td><td>Entrar num universo</td></tr>
+      <tr><td><code>/pt/studio</code></td><td>ABT Studio</td><td>Pedir orçamento (WhatsApp)</td></tr>
+      <tr><td><code>/pt/studio/demos</code></td><td>Demos por setor (do Agente Studio)</td><td>Quero a minha demo</td></tr>
+      <tr><td><code>/pt/studio/portfolio</code> e <code>/[projeto]</code></td><td>Portfolio (só com Autorização de Portfólio)</td><td>Pedir orçamento</td></tr>
+      <tr><td><code>/pt/foundation</code></td><td>ABT Foundation</td><td>Começar grátis · Apoiar</td></tr>
+      <tr><td><code>/pt/foundation/academy</code></td><td>ABT Academy</td><td>Ir para o portal</td></tr>
+      <tr><td><code>/pt/foundation/accelerator</code> e <code>/[projeto]</code></td><td>ABT Accelerator: os 16 projetos do concurso 2026 e as suas fichas</td><td>Contacto</td></tr>
+      <tr><td><code>/pt/foundation/desafios</code> e <code>/[desafio]</code></td><td>ABT Desafios</td><td>Propor um desafio · Participar</td></tr>
+      <tr><td><code>/pt/evento/2026</code></td><td>Balanço 2026</td><td>Receber as novidades 2027</td></tr>
+      <tr><td><code>/pt/evento/2027</code></td><td>Edição de junho 2027</td><td>Receber as novidades · Ser parceiro</td></tr>
+      <tr><td><code>/pt/sobre</code> (+ <code>/equipa</code>, <code>/imprensa</code>, <code>/parceiros</code>)</td><td>Sobre nós</td><td>Falar connosco · Ser parceiro</td></tr>
+      <tr><td><code>/pt/noticias</code> e <code>/[artigo]</code></td><td>Notícias de todos os universos</td><td>—</td></tr>
+      <tr><td><code>/pt/contacto</code></td><td>Contacto</td><td>Formulário ou WhatsApp</td></tr>
+      <tr><td><code>/pt/privacidade</code>, <code>/termos</code>, <code>/aviso-legal</code></td><td>Páginas legais atuais, mantidas</td><td>—</td></tr>
+    </tbody></table></div>
+  <p class="note">Redirecionamentos 301 das antigas URLs: <code>tecnico/redirecionamentos.csv</code>.</p>
+</section>
+
+<section id="comp">
+  <h2>4. Componentes</h2>
+  <p>Todos estão implementados na maquete, sem biblioteca externa. Reutiliza o comportamento e adapta o código ao framework escolhido.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Componente</th><th>Comportamento</th><th>No telemóvel / modo leve</th></tr></thead>
+    <tbody>
+      <tr><td>Cabeçalho</td><td>Fixo, transparente sobre o vídeo, fundo azul-noite após 40 px de scroll. Menu: Studio · Foundation · Evento · Sobre nós · Contacto, línguas, botão laranja «Pedir orçamento».</td><td>Botão ☰ que abre o menu.</td></tr>
+      <tr><td>Abertura «vídeo nas letras»</td><td>Secção de 230vh com ecrã <code>sticky</code>: o vídeo é visto através das letras AFRICA BUILDS (máscara SVG); ao descer, as letras crescem até o vídeo ocupar o ecrã; depois aparecem a faixa laranja (BRANDS · TALENT · FOR THE WORLD) e a frase. Três botões de universo sempre visíveis.</td><td>Mesmo efeito no telemóvel; no modo leve, foto fixa e texto direto.</td></tr>
+      <tr><td>Cortina de transição</td><td>Ao mudar de universo, um painel da cor do universo cobre o ecrã 0,5 s.</td><td>Desligada no modo leve.</td></tr>
+      <tr><td>Histórias (3 capítulos)</td><td>Computador: secção de <code>n × 85vh</code>, ecrã <code>sticky</code>, o scroll escolhe o plano. Telemóvel: formato «stories», toque à direita/esquerda, avanço automático de 5 s, barras de progresso em cima, pausa ao pressionar.</td><td>Modo leve: planos empilhados.</td></tr>
+      <tr><td>Som de ambiente</td><td>Botão «Som» no cabeçalho, desligado por defeito; na maquete é sintetizado (Web Audio), na versão final um ficheiro curto em loop (≤ 300 KB).</td><td>Igual.</td></tr>
+      <tr><td>Demo no telemóvel</td><td>4 setores (rádio); o site dentro do telemóvel muda cores, produtos e botão. Navegável com as setas.</td><td>Telemóvel por cima, setores por baixo.</td></tr>
+      <tr><td>Títulos palavra a palavra</td><td>Os títulos H2 aparecem palavra a palavra ao entrar no ecrã (texto sempre presente no HTML).</td><td>Sem animação no modo leve.</td></tr>
+      <tr><td>Funil Jovens Talentos</td><td>Barras à escala real 755 → 112 → 16 → 3, animadas ao entrar no ecrã.</td><td>Sem animação no modo leve.</td></tr>
+      <tr><td>Contadores</td><td>Números oficiais que contam até ao valor ao entrar no ecrã; o valor final está no HTML.</td><td>Valor final direto.</td></tr>
+      <tr><td>Portas finais</td><td>«O que quer construir?» com 3 portas; fundo de areia sobe no hover.</td><td>Empilhadas.</td></tr>
+      <tr><td>Modo «dados leves»</td><td>Caixa no topo; guardada em <code>localStorage</code>. Ativar também quando <code>navigator.connection.saveData</code> é verdadeiro ou com <code>prefers-reduced-motion</code>.</td><td>Sem vídeo nem animação, texto completo.</td></tr>
+    </tbody></table></div>
+  <div class="warn">A faixa «Maquette v0.4 · ne pas publier» e as fichas dos espaços de média (cartões com <code>figcaption</code>) são só da maquete: retira-as na versão final.</div>
+</section>
+
+<section id="paginas">
+  <h2>5. Páginas</h2>
+  <p>Ordem das secções de cada página. Os textos estão em <code>conteudos/textos-pt.md</code>.</p>
+  <div class="pg so"><h3>Início <code>/pt</code></h3><ol><li>Abertura «vídeo nas letras» AFRICA BUILDS</li><li>História Studio (pastelaria, 6 planos) + demo telemóvel + linha empresas</li><li>História Foundation (jovem, 5 planos) + 3 programas em cartões</li><li>História do evento 2026 (5 fotos/vídeos reais) + números, funil, bloco 2027</li><li>Sobre nós em resumo: manifesto, fundadora, ligação para a equipa</li><li>Portas finais + rodapé</li></ol><p class="note">Nas páginas internas, a página inicial pode encurtar cada universo e ligar à página completa; decide com Leslie.</p></div>
+  <div class="pg st"><h3>ABT Studio <code>/pt/studio</code></h3><ol><li>Capítulo vídeo da pastelaria</li><li>«Veja o seu site antes de pagar»: demo telemóvel</li><li>Pequenos negócios: 3 produtos, 4 packs (Essencial 3 dias úteis, Completo 7 dias úteis, Pack Datas 48 h, Gestão de Redes mensal), sem preços</li><li>Empresas e instituições: comunicação de eventos (7 034 visitantes, 28,7 %), sites imersivos, vídeo institucional</li><li>Método: demo antes de pagar, 50 % + 50 %, 2 rondas de correções, domínio em nome do cliente</li><li>Portfolio (vazio até haver autorizações)</li><li>Botão WhatsApp</li></ol></div>
+  <div class="pg fo"><h3>ABT Foundation <code>/pt/foundation</code> e subpáginas</h3><ul><li><b>Foundation:</b> capítulo vídeo do jovem, Subida, impacto (só números oficiais), apoiar.</li><li><b>Academy:</b> 3 percursos grátis (IA no Dia a Dia, Gestor de Redes Sociais, Design e Conteúdo), certificado, botão para o portal. Tom: tu.</li><li><b>Accelerator:</b> acompanhamento dos 16 projetos do concurso Jovens Talentos 2026 (melhorar, vender, encontrar clientes); apresentam os resultados no Live de junho de 2027; uma ficha por projeto (texto e fotos reais, com acordo escrito). O concurso Jovens Talentos 2027 é um novo concurso.</li><li><b>Desafios:</b> como funciona (empresa propõe, equipas de 4 a 6 estudantes, várias semanas, final no evento), desafios em curso (#01, #02…), formulário «Propor um desafio».</li></ul></div>
+  <div class="pg ev"><h3>Evento <code>/pt/evento/2026</code> e <code>/2027</code></h3><ul><li><b>2026:</b> percurso do visitante em imagens reais, números oficiais, funil 755 → 112 → 16 expostos → 3 vencedores, vencedores, imprensa, «Com o apoio de». Conteúdo do antigo <code>/concurso</code> e <code>/imprensa</code> integrado. Texto: 1.ª edição levada a cabo pela Intellico; parceiros oficiais União Africana e AMDC (nomes; logótipos só com autorização renovada).</li><li><b>2027:</b> logótipo da edição «LUANDA · JUNHO 2027», tema proposto (não validado) «Built in Africa. Ready for the World.», estrutura Summit / Live, momentos fortes (Final ABT Desafios, Jovens Talentos, formação ABT Academy, resultados dos 16 projetos do ABT Accelerator no Live). Sem datas nem locais até validação.</li></ul></div>
+  <div class="pg so"><h3>Sobre nós <code>/pt/sobre</code></h3><ol><li>Manifesto</li><li>Leslie DIBY, Cofundadora e Diretora-Geral: retrato real, biografia, citação</li><li>Cofundadores e conselho (só com acordo escrito)</li><li>Equipa (cartões geridos no admin)</li><li>Organização: Studio, Foundation, evento</li><li>Parceiros e imprensa (kit, contacto)</li></ol></div>
+</section>
+
+<section id="integ">
+  <h2>6. Integrações</h2>
+  <ul>
+    <li><b>Formulários</b> (orçamento, desafio, parceria, contacto, novidades 2027) → espaço admin atual. Campos mínimos: nome, contacto (e-mail ou WhatsApp), tipo de pedido, mensagem, consentimento obrigatório (Lei n.º 22/11). Guardar a página de origem.</li>
+    <li><b>WhatsApp</b> +244 942 649 399: ligações <code>wa.me</code> com mensagem pré-preenchida por botão (<code>tecnico/whatsapp.csv</code>). Mostrar também o número em texto.</li>
+    <li><b>Estatísticas</b>: manter as do admin; registar um evento por clique em cada botão de ação (nome do botão + página) para medir a conversão como em 2026.</li>
+    <li><b>Cookies</b>: manter o banner atual (Meta e TikTok só após aceitação). Não o mostrar por cima do título no telemóvel: barra fina em baixo.</li>
+    <li><b>SEO</b>: <code>title</code>, <code>description</code>, Open Graph e <code>canonical</code> por página e língua; <code>hreflang</code> pt/en/fr + x-default; <code>sitemap.xml</code>; dados estruturados <code>Organization</code> e <code>Event</code> (2027, quando o programa estiver validado).</li>
+    <li><b>Conteúdos dos agentes</b>: notícias, projetos Accelerator, desafios, equipa e parceiros editáveis no admin (coleções simples: título, texto, imagem, data, universo, língua).</li>
+    <li><b>Portal Academy</b>: ligação de saída; mesmo cabeçalho no portal.</li>
+  </ul>
+</section>
+
+<section id="video">
+  <h2>7. Vídeos e imagens</h2>
+  <p>A lista completa dos espaços está em <code>conteudos/medias.csv</code> (página, descrição do plano, formato, origem IA ou Elísio, estado).</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Tipo</th><th>Formato de entrega</th></tr></thead>
+    <tbody>
+      <tr><td>Vídeo de plano (IA)</td><td>MP4 H.264 + WebM, 1280×720, sem som, 4 a 6 s, ≤ 1,5 MB; imagem <code>poster</code> WebP ≤ 150 KB</td></tr>
+      <tr><td>Vídeo de abertura</td><td>8 s em loop, ≤ 1,5 MB; versão telemóvel = foto WebP ≤ 150 KB</td></tr>
+      <tr><td>Fotos</td><td>WebP/AVIF com <code>srcset</code> (640, 1280, 1920 px), ≤ 200 KB na maior</td></tr>
+      <tr><td>Retratos</td><td>Quadrado e 4:5, WebP, ≤ 120 KB</td></tr>
+    </tbody></table></div>
+  <pre>&lt;video muted playsinline loop preload="none" poster="plano-1.webp"&gt;
+  &lt;source src="plano-1.webm" type="video/webm"&gt;
+  &lt;source src="plano-1.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+// carregar e tocar só quando visível (IntersectionObserver), pausar fora do ecrã</pre>
+  <p>Nos capítulos imersivos, cada plano é um vídeo curto que toca quando o plano fica ativo (mais leve e mais fiável do que controlar o tempo do vídeo pelo scroll). Legenda discreta «Imagens ilustrativas geradas por IA» sob cada capítulo IA.</p>
+</section>
+
+<section id="perf">
+  <h2>8. Desempenho (orçamento a respeitar)</h2>
+  <ul>
+    <li>Primeiro ecrã (LCP) &lt; 2,5 s em 4G lenta; total na abertura &lt; 1 MB no telemóvel (o site atual carrega 3,6 MB).</li>
+    <li>JavaScript inicial &lt; 150 KB comprimido; nada de bibliotecas pesadas para as animações (CSS + <code>requestAnimationFrame</code> chegam).</li>
+    <li>Montserrat 400/500/700/800 alojada no próprio domínio, <code>font-display: swap</code>, subconjunto latino.</li>
+    <li>Todos os textos presentes no HTML (sem conteúdo escondido à espera do scroll).</li>
+    <li>Cache longa para ficheiros com hash; CDN se o alojamento permitir.</li>
+    <li>Testar num Android de entrada de gama e medir com Lighthouse (telemóvel) antes de cada publicação.</li>
+  </ul>
+</section>
+
+<section id="a11y">
+  <h2>9. Acessibilidade</h2>
+  <ul>
+    <li>Contraste suficiente (texto areia sobre azul-noite, encre ou malaquite já verificado na maquete).</li>
+    <li>Foco visível laranja em todos os elementos; navegação por teclado no menu, nos setores e nos botões.</li>
+    <li><code>prefers-reduced-motion</code> = modo leve automático.</li>
+    <li>Textos alternativos para todas as fotos; vídeos decorativos com <code>aria-hidden</code>.</li>
+    <li>Alvos de toque ≥ 44 px; texto mínimo 13 px, corpo 16 px.</li>
+  </ul>
+</section>
+
+<section id="regras">
+  <h2>10. Regras a respeitar</h2>
+  <ul>
+    <li>Logótipos: só os ficheiros de <code>marca/logos</code>, na versão do fundo (<code>_dark</code> em azul-noite ou encre, <code>_malachite</code> em verde). Nunca recompor, deformar ou recolorir.</li>
+    <li>Cores: <code>marca/tokens.css</code>. Laranja #E8642C só para botões de ação e ponto de partida.</li>
+    <li>Nunca escrever «em constituição».</li>
+    <li>Nunca mencionar COMTELL nem Reinaldo de Sousa Viriato. Nenhum número, nome, parceiro ou data que não esteja validado. Números oficiais 2026: Summit 200; Baobab Live 3 000+; ≈2 000 jovens formados; 3 241 inscritos online; 755 candidaturas (960 jovens nas equipas), 112 dossiers completos, 16 projetos expostos, 3 vencedores; 20 províncias em 21; 524 instituições.</li>
+    <li>Logótipos de terceiros e retratos só com autorização escrita. Dados pessoais: Lei n.º 22/11.</li>
+    <li>Personagens IA nunca apresentados como clientes ou beneficiários reais.</li>
+  </ul>
+</section>
+
+<section id="etapas">
+  <h2>11. Etapas</h2>
+  <ol>
+    <li>Acesso ao código e ao alojamento do site atual; escolha da tecnologia.</li>
+    <li>Atualização imediata do site atual: retirar o aviso de inscrições, «Obrigado, Luanda», botão novidades 2027.</li>
+    <li>Estrutura de URLs, cabeçalho, rodapé, línguas, redirecionamentos.</li>
+    <li>Página inicial a partir da maquete; depois Studio, Foundation, Evento, Sobre nós.</li>
+    <li>Ligação dos formulários ao admin, WhatsApp, estatísticas, cookies.</li>
+    <li>Integração dos vídeos IA e das fotos reais à medida que chegam.</li>
+    <li>Testes (checklist) e validação de Leslie.</li>
+    <li>Publicação da versão 1.</li>
+  </ol>
+</section>
+
+<section id="pend" style="border:0">
+  <h2>12. Pendentes</h2>
+  <ul class="check">
+    <li>Programa 2027: datas, locais, intervenientes, concerto (estrutura Summit / Live e momentos fortes já validados)</li>
+    <li>Biografia completa e retrato de Leslie; membros do conselho com acordo</li>
+    
+    <li>Balanço 2026: vencedores e fotos (com acordo escrito dos jovens), prémios, imprensa, parceiros validados</li>
+    <li>Ligações das demos do Agente Studio e endereço do portal Academy</li>
+    <li>Ferramenta de vídeo IA e produção dos planos</li>
+    <li>Fotos e vídeos reais de Elísio</li>
+    <li>Revisão do português por um falante angolano; traduções EN e FR</li>
+    <li>Data alvo da versão 1</li>
+  </ul>
+</section>
+</main>
+</div></div>
