@@ -1,0 +1,278 @@
+/**
+ * Français — brouillon professionnel traduit depuis la source PT.
+ * Relecture humaine en attente (voir situation.md). Les clés absentes retombent sur le PT.
+ */
+const fr = {
+  meta: {
+    siteName: 'Africa Builds Tech',
+    tagline: 'Built in Africa. Ready for the World.',
+    description:
+      'Nous formons, construisons et montrons ce que l’Angola sait faire : des marques, des compétences et des projets prêts pour le monde.',
+  },
+
+  common: {
+    skip: 'Aller au contenu',
+    menu: 'Menu',
+    closeMenu: 'Fermer le menu',
+    language: 'Langue',
+    sound: 'Son',
+    soundTitle: 'Son d’ambiance',
+    lightMode: 'Données légères',
+    lightModeLong: 'Mode données légères : sans vidéo ni animation',
+    aiCaption: 'Images illustratives générées par IA',
+    realCaption: 'Photographies et vidéos réelles',
+    quote: 'Demander un devis',
+    home: 'Accueil',
+    next: 'Plan suivant',
+    prev: 'Plan précédent',
+    tapHint: 'Touchez pour avancer',
+    scrollHint: 'DÉFILEZ POUR ENTRER ↓',
+    toBeAnnounced: 'Dates, lieux et programme complet : à annoncer.',
+    priceOnRequest: 'Prix sur devis.',
+    readMore: 'En savoir plus',
+  },
+
+  nav: {
+    studio: 'Studio',
+    foundation: 'Foundation',
+    event: 'Événement',
+    about: 'À propos',
+    contact: 'Contact',
+  },
+
+  universes: {
+    studio: 'ABT Studio',
+    foundation: 'ABT Foundation',
+    event: 'Africa Builds Tech',
+    about: 'À propos',
+  },
+
+  footer: {
+    signature: 'Built in Africa. Luanda, Angola.',
+    studio: 'Studio',
+    studioLinks: { offers: 'Offres et démos', portfolio: 'Portfolio' },
+    foundation: 'Foundation',
+    contact: 'Contact',
+    privacy: 'Confidentialité',
+    terms: 'Conditions',
+    legal: 'Mentions légales',
+    copyright: '© 2026 Africa Builds Tech',
+  },
+
+  doors: {
+    title: 'Que voulez-vous construire ?',
+    items: [
+      { title: 'Une marque, un site ou une application.', meta: 'ABT Studio · WhatsApp', action: 'quote' },
+      { title: 'Mes compétences.', meta: 'ABT Academy · gratuit', to: 'foundation/academy' },
+      { title: 'Un défi ou un partenariat.', meta: 'Entreprises et institutions', action: 'challengeOrPartner' },
+    ],
+  },
+
+  cookies: {
+    title: 'Cookies',
+    text: 'Nous utilisons des cookies nécessaires et, avec votre accord, des cookies d’analyse et de marketing.',
+    accept: 'Tout accepter',
+    reject: 'Nécessaires seulement',
+    settings: 'Choisir',
+    save: 'Enregistrer',
+    necessary: 'Nécessaires',
+    analytics: 'Analyse',
+    marketing: 'Marketing (Meta, TikTok)',
+    policy: 'Politique de confidentialité',
+  },
+
+  home: {
+    seoTitle: 'Africa Builds Tech — Built in Africa. Ready for the World.',
+    hero: {
+      title: 'Africa Builds',
+      words: [
+        { word: 'BRANDS', text: 'ABT Studio : marques, sites, applications et vidéo.' },
+        { word: 'TALENT', text: 'ABT Foundation : formation gratuite et projets de jeunes.' },
+        { word: 'FOR THE WORLD', text: 'L’événement annuel : Luanda, juin 2027.' },
+      ],
+      chips: [
+        { title: 'ABT Studio', text: 'Nous donnons forme à votre marque', go: 'studio' },
+        { title: 'ABT Foundation', text: 'Formation et projets de jeunes', go: 'foundation' },
+        { title: 'L’événement annuel', text: 'Luanda, juin 2027', go: 'evento' },
+      ],
+      mediaNote: 'Vidéo d’ouverture en production : Luanda, mains au travail, lumière chaude.',
+    },
+
+    journeys: {
+      studio: {
+        label: 'ABT Studio : l’histoire d’un restaurant',
+        kicker: 'L’histoire d’un restaurant',
+        logo: 'abt-studio_dark.svg',
+        logoAlt: 'ABT Studio',
+        kind: 'ai',
+        frames: [
+          { media: 'En cuisine, la patronne prépare une muamba de poulet ; la salle est vide.', text: 'Un restaurant plein de saveurs. Des tables vides.' },
+          { media: 'À table, l’équipe ABT lui montre le site du restaurant sur un téléphone. Elle sourit.', text: 'Voyez votre site avant de payer.' },
+          { media: 'Le nouveau logo apparaît sur la façade, les menus et le téléphone.', text: 'La marque prend forme.' },
+          { media: 'Une cliente scanne le QR à table, le menu s’ouvre, elle choisit.', text: 'Les clients commandent à table.' },
+          { media: 'En cuisine, la commande s’affiche ; le téléphone de la patronne vibre sur WhatsApp.', text: 'La commande arrive en cuisine et sur WhatsApp.' },
+          { media: 'Le soir, la salle est pleine, conversations et rires.', text: 'Nous donnons forme à votre marque.' },
+        ],
+        cta: { label: 'Voir la démo de mon commerce', anchor: 'studio-demo' },
+      },
+      foundation: {
+        label: 'ABT Foundation : le chemin d’un jeune',
+        kicker: 'Le chemin d’un jeune',
+        logo: 'abt-foundation_dark.svg',
+        logoAlt: 'ABT Foundation',
+        kind: 'ai',
+        frames: [
+          { media: 'Un jeune ouvre ABT Academy sur son téléphone, assis dans son quartier.', text: 'Apprends sur ton téléphone, où que tu sois.' },
+          { media: 'Le soir, il termine le cours ; le certificat apparaît à l’écran.', text: 'Fais-toi certifier. C’est gratuit.' },
+          { media: 'Il présente son projet à un jury, sur scène.', text: 'Présente ton projet.' },
+          { media: 'Avec un mentor, il améliore le prototype sur un ordinateur portable.', text: 'Affine-le avec un mentor.' },
+          { media: 'Une poignée de main avec le premier client.', text: 'Vends.' },
+        ],
+        cta: { label: 'Commencer gratuitement', anchor: 'programas' },
+      },
+      event: {
+        label: 'Africa Builds Tech 2026 : une journée à la Praça da Família',
+        kicker: '28 novembre 2026 · photographies et vidéos réelles',
+        logo: 'africa-builds-tech_dark.svg',
+        logoAlt: 'Africa Builds Tech',
+        kind: 'real',
+        frames: [
+          { media: 'Le QR code d’entrée reçu sur WhatsApp, sur un téléphone.', text: 'Le QR code arrive sur WhatsApp.' },
+          { media: 'Arrivée à la Praça da Família, la foule grandit.', text: 'Plus de 3 000 personnes à la Praça da Família.' },
+          { media: 'Formation IA : des jeunes, téléphone en main.', text: 'Environ 2 000 jeunes formés à l’IA, sur place.' },
+          { media: 'Les projets Jovens Talentos sur scène, face au jury.', text: '16 projets sur scène. 3 lauréats.' },
+          { media: 'Concert Baobab Live à la tombée de la nuit.', text: 'En juin 2027, nous revenons.' },
+        ],
+        cta: { label: 'Voir le bilan', anchor: 'prova' },
+      },
+    },
+
+    demo: {
+      title: 'Voyez votre site avant de payer.',
+      text: 'C’est notre méthode : nous vous montrons la démo de votre commerce sur notre téléphone. Choisissez votre secteur.',
+      sectorsLabel: 'Secteur',
+      note: 'Exemple illustratif. La couleur vient toujours de chaque client.',
+      cta: 'Je veux ma démo',
+      more: 'Voir toutes les histoires, packs et offres du Studio',
+      photo: 'PHOTO DU CLIENT',
+      tags: ['Branding', 'Web', 'App'],
+      sectors: [
+        {
+          label: 'Restaurant', sub: 'et pâtisserie',
+          bg: '#FFF4E6', ink: '#2B1A12', c: '#8A3B1E',
+          name: 'Votre restaurant', title: 'La cuisine de Luanda, à votre table.',
+          items: ['Muamba de poulet', 'Calulu de poisson', 'Funge', 'Jus naturels'],
+          button: 'Commander sur WhatsApp',
+          feature: 'Menu par QR à table, commandes envoyées en cuisine et promotions.',
+        },
+        {
+          label: 'Boutique', sub: 'et accessoires',
+          bg: '#F4F4F2', ink: '#151515', c: '#1E1E1E',
+          name: 'Votre boutique', title: 'La nouvelle collection est arrivée.',
+          items: ['Sandales', 'Sacs', 'Lunettes de soleil', 'Bijoux'],
+          button: 'Ajouter au panier',
+          feature: 'Catalogue, panier et commande par WhatsApp.',
+        },
+        {
+          label: 'Salon', sub: 'de beauté',
+          bg: '#FBEFF1', ink: '#2E1420', c: '#8C2F5A',
+          name: 'Votre salon', title: 'Réservez en 30 secondes.',
+          items: ['Tresses', 'Manucure', 'Maquillage', 'Soin capillaire'],
+          button: 'Réserver',
+          feature: 'Réservations en ligne et rappels automatiques pour les clientes.',
+        },
+        {
+          label: 'Parfumerie', sub: 'et cosmétique',
+          bg: '#F3EFE8', ink: '#1D1B33', c: '#3D3A6B',
+          name: 'Votre parfumerie', title: 'Votre parfum, livré à Luanda.',
+          items: ['Parfums', 'Soins du visage', 'Corps', 'Cadeaux'],
+          button: 'Commander sur WhatsApp',
+          feature: 'Catalogue, panier et commande par WhatsApp.',
+        },
+      ],
+    },
+
+    enterprise: {
+      title: 'Entreprises et institutions',
+      text: 'Communication d’événements, sites immersifs, vidéo. Sur devis.',
+      kpis: [
+        { value: '7 034', label: 'visiteurs ABT 2026' },
+        { value: '28,7 %', label: 'de conversion' },
+      ],
+    },
+
+    programs: {
+      title: 'Apprendre. Construire. Vendre.',
+      items: [
+        {
+          logo: 'abt-academy_malachite.svg', alt: 'ABT Academy', to: 'foundation/academy',
+          text: 'Formation en ligne gratuite, avec certificat : IA au quotidien, Gestionnaire de réseaux sociaux, Design et contenu.',
+          cta: 'Commencer gratuitement',
+        },
+        {
+          logo: 'abt-accelerator_malachite.svg', alt: 'ABT Accelerator', to: 'foundation/accelerator',
+          text: 'Les 16 projets du concours Jovens Talentos 2026 : améliorer, vendre, trouver des clients. Résultats en juin 2027.',
+          cta: 'Découvrir les projets',
+        },
+        {
+          logo: 'abt-desafios_malachite.svg', alt: 'ABT Desafios', to: 'foundation/desafios',
+          text: 'Une entreprise propose un problème réel. Des équipes d’étudiants le résolvent et présentent la solution en finale.',
+          cta: 'Proposer un défi',
+        },
+      ],
+    },
+
+    proof: {
+      title: 'Novembre 2026. Luanda a répondu.',
+      partners: 'La première édition a été menée par Intellico, avec l’Union africaine et l’AMDC comme partenaires officiels.',
+      funnelTitle: 'Jovens Talentos 2026, à l’échelle réelle.',
+      accelerator: 'Les 16 projets exposés continuent avec ABT Accelerator',
+      full: 'Voir le bilan complet',
+    },
+
+    y2027: {
+      logoAlt: 'Africa Builds Tech, Luanda, juin 2027',
+      line1: 'Built in Africa.',
+      line2: 'Ready for the World.',
+      intro: 'Luanda, juin 2027. Le Summit et le Live, avec :',
+      moments: [
+        'la finale ABT Desafios',
+        'le nouveau concours Jovens Talentos',
+        'la formation ABT Academy sur place',
+        'les résultats des 16 projets ABT Accelerator',
+      ],
+      note: 'Thème proposé. Dates, lieux et programme complet : à annoncer.',
+      news: 'Recevoir les nouvelles',
+      partner: 'Devenir partenaire',
+    },
+
+    about: {
+      title: 'Qui construit Africa Builds Tech.',
+      manifesto: 'Nous formons, construisons et montrons ce que l’Angola sait faire : des marques, des compétences et des projets prêts pour le monde.',
+      name: 'Leslie DIBY',
+      role: 'Cofondatrice et directrice générale. Elle a cofondé Africa Builds Tech et créé le concours Jovens Talentos.',
+      portrait: 'Portrait réel à intégrer. Leslie DIBY au travail, lumière naturelle. Par Elísio.',
+      quote: 'Citation de Leslie · à fournir et valider',
+      team: 'Découvrir l’équipe et le conseil',
+    },
+  },
+
+  stats: {
+    numbers: [
+      { value: 3000, suffix: '+', label: 'personnes au Baobab Live' },
+      { value: 2000, prefix: '≈', label: 'jeunes formés à l’IA' },
+      { value: 3241, label: 'inscrits en ligne' },
+      { value: 200, label: 'participants au Summit' },
+      { display: '20/21', label: 'provinces' },
+      { value: 524, label: 'institutions' },
+    ],
+    funnel: [
+      { value: 755, label: 'Candidatures · 960 jeunes dans les équipes' },
+      { value: 112, label: 'Dossiers complets' },
+      { value: 16, label: 'Projets exposés, aujourd’hui dans ABT Accelerator' },
+      { value: 3, label: 'Lauréats' },
+    ],
+  },
+};
+
+export default fr;
