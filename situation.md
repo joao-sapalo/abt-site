@@ -15,7 +15,7 @@
 | Repositório | Git local em `main`; remoto `origin` = `github.com/joao-sapalo/abt-site` (**ainda público — não fazer push até ficar privado**); credencial GitHub guardada no Git Credential Manager |
 | Autor dos commits | `joao-sapalo <269934922+joao-sapalo@users.noreply.github.com>` (config local do repo) |
 | Commits | ~92 (meta do cliente: ~500 commits com sentido, um por feature ou fix) |
-| App | `site/` (CRA / react-scripts 5.0.1, React 18) |
+| App | `site/` (Vite 8 + React 18; testes Vitest; ESLint 9 flat config) |
 | Node | 20 LTS (`.nvmrc`) |
 | Responsável de validação | Leslie DIBY |
 
@@ -26,7 +26,7 @@
 **Base**
 - [x] Dossier lido integralmente (spec, maquete, conteúdos, marca, técnico).
 - [x] `prompt.md`, `situation.md`, `README.md` (com 10 capturas em `docs/images/`), `docs/DEPLOY.md`.
-- [x] Scaffold CRA manual: scripts `start/build/test/test:ci/lint/serve/sitemap`.
+- [x] Scaffold inicial em CRA, migrado para **Vite** a pedido do utilizador (arranque de ~1 s em vez de ~1 min). Scripts `start/dev/build/preview/test/test:ci/lint/serve/sitemap`.
 - [x] 48 logótipos oficiais em `site/public/logos/`; Montserrat self-hosted.
 
 **Design system e layout**
@@ -100,7 +100,9 @@
 | Data | Decisão | Motivo |
 |---|---|---|
 | 2026-12-11 | App em `site/`, dossier preservado na raiz | Não alterar referências; deploy claro. |
-| 2026-12-11 | CRA manual com `react-scripts@5.0.1` | O inicializador CRA foi descontinuado; o build CRA é requisito para cPanel. |
+| 2026-12-11 | ~~CRA (`react-scripts@5.0.1`)~~ → **Vite** | O CRA arrancava muito devagar. O Vite gera o mesmo tipo de build estático para cPanel. |
+| 2026-12-11 | Vite mantém `build/` com `static/js|css|media` e o prefixo `REACT_APP_` (`envPrefix`) | Deploy, `.htaccess`, CI e segredos do GitHub ficam iguais. Ficheiros com JSX passaram a `.jsx`; usar `import.meta.env.*`, nunca `process.env`. |
+| 2026-12-11 | ESLint 9 (não 10) | `eslint-plugin-jsx-a11y` ainda não suporta ESLint 10. |
 | 2026-12-11 | GSAP + ScrollTrigger + Lenis (Lenis no ticker do GSAP) | Scroll imersivo, sincronizado e leve. |
 | 2026-12-11 | Lenis só em pointer fino e fora do modo leve | Toque nativo é melhor no telemóvel. |
 | 2026-12-11 | Histórias: sticky CSS (sem pin do GSAP) | Menos JS, sem saltos de layout. |
@@ -171,6 +173,10 @@ Ficheiros-chave para editar conteúdos:
   - trama a cruzar logótipos;
   - logo Foundation invisível no verde;
   - LCP do PageHero.
+
+### 2026-12-11 — Migração para Vite
+- `react-scripts` removido; Vite 8 + Vitest 5 + ESLint 9. Dev server pronto em ~0,7 s; build em ~2 s; JS principal 131 KB gzip.
+- PostgreSQL 18 instalado no PC do utilizador via winget (fora do projeto; o site ainda não usa base de dados).
 
 ### 2026-12-11 — Fase 2 (documentação)
 - 10 capturas em `docs/images/`; README completo; `docs/DEPLOY.md`; este ficheiro atualizado.

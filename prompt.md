@@ -160,7 +160,7 @@ Estrutura em `/pt` (padrão), `/en` e `/fr`. Slugs iguais nas três línguas, co
 | Camada | Escolha | Justificação |
 |---|---|---|
 | Base | **React 18 puro com JavaScript** | Pedido do cliente; código simples, sem TypeScript. |
-| Build | **Create React App (`react-scripts` 5.0.1)** | Deploy simples em cPanel/VPS: `npm run build` gera `build/` estático. |
+| Build | **Vite 8** | Arranque em menos de 1 s; `npm run build` gera `build/` estático para cPanel/VPS. |
 | Routing | **react-router-dom 6** | Rotas por língua, lazy loading, redirects. |
 | Animação | **GSAP + ScrollTrigger** | Timelines fiáveis, pinning e scrub. |
 | Scroll suave | **Lenis** | Leve, integra com GSAP. |
@@ -168,7 +168,7 @@ Estrutura em `/pt` (padrão), `/en` e `/fr`. Slugs iguais nas três línguas, co
 | i18n | Dicionários próprios | Evita dependência pesada; PT/EN/FR sob controlo. |
 | SEO | Hook próprio + JSON-LD | Metadados por rota, canonical, hreflang, OG. |
 | Estilos | CSS moderno + design tokens | Sem Tailwind; controlo total da identidade ABT. |
-| Testes | Jest + React Testing Library | Já incluído no CRA. |
+| Testes | Vitest + React Testing Library | Mesma API do Jest, integrado no Vite. |
 | CI/CD | GitHub Actions | Lint, testes, build e deploy por SSH/rsync ou FTP. |
 
 ### Dependências de produção previstas
@@ -180,15 +180,15 @@ Estrutura em `/pt` (padrão), `/en` e `/fr`. Slugs iguais nas três línguas, co
 
 ### Dependências de desenvolvimento previstas
 
-- `react-scripts`
+- `vite`, `@vitejs/plugin-react`, `vitest`, `jsdom`
 - `@testing-library/react`, `@testing-library/jest-dom`, `@testing-library/user-event`
-- `eslint` (config CRA)
+- `eslint` 9 (flat config com `react`, `react-hooks`, `jsx-a11y`)
 - `sharp` (otimização de imagens, opcional)
 - `serve` (pré-visualização local do build)
 
-### Nota sobre o CRA
+### Nota sobre o CRA → Vite
 
-O inicializador `create-react-app` foi descontinuado oficialmente em 2025 e o comando já recusa criar projetos. Para cumprir o requisito de deploy em cPanel, o projeto usa a **arquitetura CRA** com `react-scripts@5.0.1` (o mesmo build, a mesma pasta `build/`), criada manualmente. O resultado é idêntico para efeitos de deploy. Node recomendado: **20 LTS**; o build também foi validado em Node 26.
+O projeto começou em CRA (`react-scripts@5.0.1`), mas o arranque era muito lento e foi migrado para **Vite** a pedido do cliente. O build continua estático, na mesma pasta `build/` (`static/js|css|media`), com o prefixo `REACT_APP_` nas variáveis de ambiente. O deploy em cPanel não muda. Node recomendado: **20 LTS**; o build também foi validado em Node 26.
 
 ---
 
@@ -204,7 +204,7 @@ O inicializador `create-react-app` foi descontinuado oficialmente em 2025 e o co
 ├── tecnico/                    # redirects, WhatsApp, checklist (dossier)
 ├── docs/
 │   └── images/                 # imagens do README e capturas
-├── site/                       # aplicação CRA
+├── site/                       # aplicação React (Vite)
 │   ├── public/
 │   │   ├── fonts/              # Montserrat self-hosted
 │   │   ├── logos/              # logótipos oficiais
@@ -374,7 +374,7 @@ Sim, é possível automatizar a VPS **se** houver acesso autorizado (SSH ou API 
 ## 13. Etapas
 
 1. Base do repositório, documentação e decisões. ✅
-2. Scaffold CRA, dependências e estrutura. ✅
+2. Scaffold (CRA → Vite), dependências e estrutura. ✅
 3. Design system, fontes, logótipos e layout base. ✅
 4. Abertura imersiva e histórias com scroll. ✅
 5. Página inicial completa. ✅
