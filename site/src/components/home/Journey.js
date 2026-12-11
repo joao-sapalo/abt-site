@@ -121,17 +121,23 @@ export default function Journey({ id, data, tone = 'night', mode: forcedMode }) 
                   <p className="wrap journey__text">{f.text}</p>
                   {i === n - 1 && data.cta && (
                     <div className="wrap">
-                      <Button
-                        arrow
-                        href={`#${data.cta.anchor}`}
-                        onClick={(e) => {
-                          e.preventDefault();
-                          scrollTo(data.cta.anchor);
-                        }}
-                        tabIndex={mode !== 'stack' && !on ? -1 : undefined}
-                      >
-                        {data.cta.label}
-                      </Button>
+                      {data.cta.whatsapp ? (
+                        <Button arrow whatsapp={data.cta.whatsapp} track={`journey_${id}`} tabIndex={mode !== 'stack' && !on ? -1 : undefined}>
+                          {data.cta.label}
+                        </Button>
+                      ) : (
+                        <Button
+                          arrow
+                          href={`#${data.cta.anchor}`}
+                          onClick={(e) => {
+                            e.preventDefault();
+                            scrollTo(data.cta.anchor);
+                          }}
+                          tabIndex={mode !== 'stack' && !on ? -1 : undefined}
+                        >
+                          {data.cta.label}
+                        </Button>
+                      )}
                     </div>
                   )}
                 </div>
