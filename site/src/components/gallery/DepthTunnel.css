@@ -1,0 +1,255 @@
+/* Fly-through opening of the event gallery. */
+.tunnel {
+  position: relative;
+  /* ~55vh of scroll per photo, plus room for the intro and the landing. */
+  height: calc(var(--n, 16) * 55vh + 140vh);
+  background: var(--abt-night-deep);
+  color: var(--abt-sable);
+}
+
+.tunnel__stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1000px;
+  perspective-origin: 50% 50%;
+}
+
+.tunnel__glow {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(40% 35% at 50% 50%, rgba(232, 100, 44, 0.16), transparent 70%),
+    radial-gradient(70% 60% at 50% 55%, rgba(26, 38, 64, 0.9), transparent 75%);
+  pointer-events: none;
+}
+
+.tunnel__world {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.tunnel__card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(220px, 34vw, 560px);
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: zoom-in;
+  background-size: cover;
+  background-position: center;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(242, 230, 211, 0.08);
+  opacity: 0;
+  visibility: hidden;
+  will-change: opacity;
+  backface-visibility: hidden;
+}
+
+.tunnel__card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tunnel__num {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--abt-sable);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
+}
+
+/* Intro and landing copy, centred above the 3D world. */
+.tunnel__intro,
+.tunnel__end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  padding: var(--header-h) var(--gutter) 0;
+  pointer-events: none;
+}
+
+.tunnel__intro {
+  background: radial-gradient(50% 45% at 50% 50%, rgba(5, 7, 11, 0.72), transparent 80%);
+}
+
+.tunnel__kicker {
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--abt-brume);
+  margin: 0 0 18px;
+}
+
+.tunnel__title {
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0;
+  max-width: 12ch;
+  animation: tunnel-in 1.1s var(--ease-out) both;
+}
+
+.tunnel__lead {
+  max-width: 46ch;
+  margin: 22px 0 0;
+  font-size: clamp(1rem, 1.4vw, 1.1875rem);
+  opacity: 0.85;
+  animation: tunnel-in 1.1s 0.15s var(--ease-out) both;
+}
+
+.tunnel__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 40px;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  animation: tunnel-in 1.1s 0.3s var(--ease-out) both;
+}
+
+.tunnel__mouse {
+  width: 20px;
+  height: 32px;
+  border: 2px solid currentColor;
+  border-radius: 12px;
+  position: relative;
+}
+
+.tunnel__mouse::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 4px;
+  height: 7px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--abt-orange);
+  animation: tunnel-wheel 1.6s var(--ease-in-out) infinite;
+}
+
+.tunnel__end {
+  opacity: 0;
+  gap: 18px;
+  background: radial-gradient(55% 50% at 50% 50%, rgba(5, 7, 11, 0.85), transparent 85%);
+}
+
+.tunnel__end p {
+  max-width: 44ch;
+  margin: 0 0 8px;
+  opacity: 0.85;
+}
+
+.tunnel__endTitle {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: 1;
+  margin: 0;
+  max-width: 14ch;
+}
+
+.tunnel__meter {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: calc(24px + var(--cookie-h, 0px));
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: var(--fs-tiny);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tunnel__meter i {
+  flex: 1;
+  height: 2px;
+  background: rgba(242, 230, 211, 0.16);
+  overflow: hidden;
+}
+
+.tunnel__meter b {
+  display: block;
+  height: 100%;
+  background: var(--abt-sable);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@keyframes tunnel-in {
+  from { opacity: 0; transform: translateY(24px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+@keyframes tunnel-wheel {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(10px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* Light mode: static collage, no 3D. */
+.tunnel--static {
+  height: auto;
+  padding: calc(var(--header-h) + var(--band-y)) var(--gutter) var(--band-y);
+}
+
+.tunnel--static .tunnel__title {
+  animation: none;
+  max-width: 14ch;
+}
+
+.tunnel__collage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 40px;
+}
+
+.tunnel__collage button {
+  padding: 0;
+  border: 0;
+  cursor: zoom-in;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.tunnel__collage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .tunnel {
+    height: calc(var(--n, 16) * 45vh + 120vh);
+  }
+
+  .tunnel__card {
+    width: 62vw;
+  }
+
+  .tunnel__collage {
+    grid-template-columns: 1fr;
+  }
+}
