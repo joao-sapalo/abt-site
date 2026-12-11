@@ -1,7 +1,7 @@
 # Ponto de situação — novo site Africa Builds Tech
 
-> **Para agentes:** lê este ficheiro antes de qualquer alteração. Depois confirma `git status`, `git log --oneline -15` e o estado do build.
-> **Última atualização:** 2026-12-11, fase 0 → 1.
+> **Para agentes:** lê este ficheiro antes de qualquer alteração. Depois confirma `git status`, `git log --oneline -15` e que os testes e o build passam (secção 9).
+> **Última atualização:** 2026-12-11. Fase 2 (v1 construída, à espera de conteúdos e validação).
 
 ---
 
@@ -9,53 +9,88 @@
 
 | Campo | Valor |
 |---|---|
-| Fase | 0 — arranque e fundação do repositório |
-| Saúde do projeto | 🟢 A arrancar |
-| Site em produção | Não (dossier de referência apenas) |
-| Repositório | Local, a inicializar |
-| App | `site/` (CRA / react-scripts 5.0.1) |
-| Node recomendado | 20 LTS (build validado também em Node 26) |
-| Package manager | npm |
+| Fase | 2 — v1 completa em local; falta remoto, conteúdos reais e validação |
+| Saúde do projeto | 🟢 Lint ✔ · 17 testes ✔ · build ✔ (JS 131,7 KB gzip / limite 150) |
+| Site em produção | Não |
+| Repositório | Git local em `main`, **sem remoto** (o `gh` CLI não está instalado) |
+| Commits | ~92 (meta do cliente: ~500 commits com sentido, um por feature ou fix) |
+| App | `site/` (CRA / react-scripts 5.0.1, React 18) |
+| Node | 20 LTS (`.nvmrc`) |
 | Responsável de validação | Leslie DIBY |
-| Agente atual | Agente Sites Imersivos |
 
 ---
 
 ## 2. O que está feito
 
-- [x] Leitura integral do dossier: especificação, maquete, textos, media, marca, técnico.
-- [x] `prompt.md` com visão, arquitetura, rotas, stack, design system, requisitos e critérios de aceitação.
-- [x] `situation.md` (este ficheiro) criado para handoff entre agentes.
-- [x] `.gitignore`, `.editorconfig` e `.nvmrc`.
-- [x] Decisão de stack registada: React 18 + CRA (`react-scripts`), GSAP, Lenis, react-router-dom.
-- [x] Validação técnica do build CRA em Node 26.
+**Base**
+- [x] Dossier lido integralmente (spec, maquete, conteúdos, marca, técnico).
+- [x] `prompt.md`, `situation.md`, `README.md` (com 10 capturas em `docs/images/`), `docs/DEPLOY.md`.
+- [x] Scaffold CRA manual: scripts `start/build/test/test:ci/lint/serve/sitemap`.
+- [x] 48 logótipos oficiais em `site/public/logos/`; Montserrat self-hosted.
+
+**Design system e layout**
+- [x] Tokens (cores por universo, tipografia, espaçamentos), base e utilitários.
+- [x] Header com menu, seletor de língua, botão de som e botão de dados leves.
+- [x] Footer, skip link, barra de progresso do scroll, cortina de transição.
+- [x] Banner de cookies com consentimento e altura publicada em `--cookie-h`, para não tapar o hero no telemóvel.
+- [x] Trama lusona `SonaGrid` com zonas livres à volta de logótipos e títulos.
+
+**Experiência**
+- [x] `SignatureHero`: máscara SVG com o “vídeo nas letras”, zoom por scroll (GSAP ScrollTrigger), palavras rotativas e chips que abrem a cortina.
+- [x] `Journey` (Studio, Foundation, Evento) com três modos:
+  - pin: palco sticky no desktop;
+  - stories: toques no telemóvel;
+  - stack: modo leve.
+- [x] Demo ao vivo num telemóvel (restaurante, loja, hotel, empresa), Números 2026 e Funil Jovens Talentos.
+- [x] Secções da home: Studio demo, Programas, Edição 2027, Prova, Sobre, Portas.
+- [x] Modo dados leves: liga-se com *Save-Data*, *reduced motion* ou o botão; desliga o Lenis e o vídeo.
+
+**Páginas** (19 rotas × PT/EN/FR, lazy-loaded)
+- [x] Studio, Studio/Demos, Studio/Portfólio.
+- [x] Foundation, Academy, Accelerator, Desafios.
+- [x] Evento 2026, Evento 2027.
+- [x] Sobre, Equipa, Imprensa (kit de logótipos), Parceiros.
+- [x] Contacto, Notícias, Privacidade, Termos, Aviso legal, 404.
+
+**Funcionalidades**
+- [x] i18n próprio: PT é a origem. EN e FR cobrem o shell e a home; o resto cai para PT, chave a chave.
+- [x] Formulários com validação, consentimento (Lei 22/11) e honeypot. Enviam para o endpoint configurável ou, sem ele, abrem o WhatsApp.
+- [x] Mensagens WhatsApp pré-preenchidas por contexto (`lib/whatsapp.js`).
+- [x] Analytics por dataLayer, ativo só com consentimento.
+- [x] SEO por rota: title, description, canonical, hreflang, x-default, OG.
+- [x] `sitemap.xml` com 57 URLs, gerado no prebuild.
+- [x] `.htaccess`: SPA fallback, 301 do site antigo, HTTPS, cache e cabeçalhos de segurança.
+
+**Qualidade e CI/CD**
+- [x] Testes: i18n, routes, whatsapp, analytics, forms e App.
+- [x] Verificado no browser:
+  - desktop: abertura, jornada fixa, Studio, Academy;
+  - 375 px: sem scroll horizontal, modo stories, demo.
+- [x] `ci.yml`: lint, testes, build, tamanho do bundle, grep de palavras proibidas.
+- [x] `deploy.yml`: SSH/rsync com backup, ou FTPS, mais smoke test.
+- [x] Dependabot e template de PR.
 
 ---
 
-## 3. Em curso
+## 3. Em curso / próximo imediato
 
-- [ ] Inicializar o repositório Git e configurar autor local.
-- [ ] Criar o scaffold CRA em `site/`.
-- [ ] Copiar logótipos oficiais e fontes Montserrat.
-- [ ] Gerar imagens ilustrativas para as histórias e README.
-- [ ] Construir o design system e o layout base.
+- [ ] **Criar o repositório remoto (privado)** e fazer push. Precisa da ação do utilizador (secção 6).
+- [ ] Configurar no GitHub os Secrets e Variables do deploy, seguindo `docs/DEPLOY.md`.
 
 ---
 
 ## 4. Próximos passos (ordem recomendada)
 
-1. Scaffold `site/` com `package.json`, `public/index.html`, `src/` e dependências.
-2. Copiar os 48 logótipos de `marca/logos/` para `site/public/logos/`.
-3. Instalar Montserrat self-hosted (400/500/700/800) e licença OFL.
-4. Criar tokens, base CSS, layout e componentes de navegação.
-5. Implementar abertura assinatura e histórias com GSAP/Lenis.
-6. Página inicial com todas as secções da maquete.
-7. Páginas internas e rotas em PT/EN/FR.
-8. Formulários, cookies, analytics, SEO e `.htaccess`.
-9. Testes, performance, acessibilidade e imagens finais do README.
-10. CI/CD e documentação de deploy.
-11. Atualizar `README.md` com capturas reais e instruções finais.
-12. Validação de Leslie e publicação.
+1. Remoto GitHub privado → `git remote add origin … && git push -u origin main`.
+2. Secrets de deploy e ambiente `production` com aprovação obrigatória (Leslie).
+3. Criar `og-image.png` (1200×630, logótipo oficial). Está referenciado em `public/index.html` e `useSeo.js`, mas ainda não existe.
+4. JSON-LD `Organization` + `Event` (só com dados validados).
+5. Traduzir as páginas internas para EN/FR em `en.js`/`fr.js`. Criar `en-pages.js`/`fr-pages.js` no mesmo formato que `pt-pages.js`.
+6. Rota de artigo `/:lang/noticias/:slug`, quando houver notícias reais.
+7. Lazy-load dos dicionários EN/FR, para reduzir o bundle principal.
+8. Medir Lighthouse mobile e documentar os valores. Objetivo: LCP < 2,5 s.
+9. Substituir os placeholders (`Pending`, `MediaSlot`) pelos conteúdos reais da secção 6.
+10. Validação de Leslie e publicação.
 
 ---
 
@@ -63,16 +98,19 @@
 
 | Data | Decisão | Motivo |
 |---|---|---|
-| 2026-12-11 | App em `site/`, dossier preservado na raiz | Evita mover/alterar ficheiros de referência; deploy claro. |
-| 2026-12-11 | CRA manual com `react-scripts@5.0.1` | O inicializador CRA foi descontinuado, mas o build CRA é requisito para cPanel. |
-| 2026-12-11 | React 18 + JavaScript puro | Requisito do cliente; compatibilidade com CRA. |
-| 2026-12-11 | GSAP + ScrollTrigger + Lenis | Animações imersivas com controlo e boa performance. |
-| 2026-12-11 | i18n próprio (PT/EN/FR) | Menos peso e controlo total dos textos. |
-| 2026-12-11 | SEO com hook próprio + JSON-LD | Evita dependência extra; metadados por rota. |
-| 2026-12-11 | Formulários com endpoint configurável + fallback WhatsApp | Funciona já em alojamento estático; liga ao admin quando o endpoint existir. |
-| 2026-12-11 | Imagens IA claramente legendadas | Respeita a regra de não apresentar IA como realidade. |
-| 2026-12-11 | Retrato de Leslie como placeholder editorial | Não gerar rostos de pessoas reais; foto real virá de Elísio. |
-| 2026-12-11 | Sem preços, sem dados inventados | Regra absoluta do dossier. |
+| 2026-12-11 | App em `site/`, dossier preservado na raiz | Não alterar referências; deploy claro. |
+| 2026-12-11 | CRA manual com `react-scripts@5.0.1` | O inicializador CRA foi descontinuado; o build CRA é requisito para cPanel. |
+| 2026-12-11 | GSAP + ScrollTrigger + Lenis (Lenis no ticker do GSAP) | Scroll imersivo, sincronizado e leve. |
+| 2026-12-11 | Lenis só em pointer fino e fora do modo leve | Toque nativo é melhor no telemóvel. |
+| 2026-12-11 | Histórias: sticky CSS (sem pin do GSAP) | Menos JS, sem saltos de layout. |
+| 2026-12-11 | i18n próprio com fallback PT por chave | EN/FR ainda são rascunho; nada fica vazio. |
+| 2026-12-11 | URLs iguais nas 3 línguas | Simplicidade e hreflang direto. |
+| 2026-12-11 | Formulários: endpoint configurável + fallback WhatsApp | Funciona já em alojamento estático. |
+| 2026-12-11 | Logo Foundation `_malachite` sobre fundo verde | A versão `_dark` tem traço malaquite e desaparece no verde. |
+| 2026-12-11 | Título do PageHero com animação CSS (sem observer) | Pinta logo, melhor LCP. |
+| 2026-12-11 | Botão do portal Academy só com `REACT_APP_ACADEMY_URL` | URL do portal ainda não validada. |
+| 2026-12-11 | Sem preços, sem dados inventados; IA sempre legendada | Regras absolutas do dossier. |
+| 2026-12-11 | Repositório deve ser **privado** | `prompt.md` contém notas internas e nomes restritos. |
 
 ---
 
@@ -80,18 +118,18 @@
 
 | Item | Estado | Precisa de |
 |---|---|---|
-| Acesso ao código e alojamento atuais | ❌ Não recebido | João / Leslie |
-| Endpoint dos formulários (admin atual) | ❌ Não recebido | Equipa técnica |
+| Repositório GitHub (remoto) | ❌ Por criar | Utilizador: criar repo privado ou instalar `gh` e autenticar |
+| Credenciais VPS/cPanel → GitHub Secrets | ❌ Não configuradas | João (nunca no chat) |
+| Endpoint dos formulários (admin) | ❌ Não recebido | Equipa técnica |
 | IDs de analytics (Meta, TikTok, GA) | ❌ Não recebidos | Equipa técnica |
-| Portal Academy (URL) | ❌ Não validado | Agente Academy |
+| URL do portal Academy | ❌ Não validado | Agente Academy |
 | Retrato, biografia e citação de Leslie | ❌ Não recebidos | Leslie / Elísio |
-| Fotos e vídeos reais 2026 | ❌ Não recebidos | Elísio |
-| Nomes/fichas dos 16 projetos | ❌ Não recebidos | Agente Accelerator |
+| Fotos e vídeos reais 2026 (vídeo do hero) | ❌ Não recebidos | Elísio |
+| Nomes e fichas dos 16 projetos Accelerator | ❌ Não recebidos | Agente Accelerator |
 | Programa 2027 | ❌ Não validado | Leslie |
-| Credenciais da VPS / cPanel | ❌ Não recebidas | João |
-| Repositório GitHub | ⏳ A criar | João (auth) ou token |
+| Revisão das traduções EN/FR | ❌ Pendente | Tradutor nativo |
 
-**Importante:** não inventar nenhum destes dados. Usar placeholders explícitos.
+**Importante:** não inventar nenhum destes dados. Os placeholders explícitos (`Pending`) ficam até chegarem os conteúdos reais.
 
 ---
 
@@ -99,31 +137,45 @@
 
 ```text
 .
-├── 00-LEIA-ME.md          # dossier original
-├── 01-especificacao.html  # especificação original
-├── conteudos/             # textos e media do dossier
-├── maquete/               # maquete HTML de referência
-├── marca/                 # tokens + 48 logótipos
-├── tecnico/               # redirects, WhatsApp, checklist
-├── docs/images/           # imagens do README (a criar)
-├── site/                  # aplicação React/CRA (a criar)
-├── .github/workflows/     # CI/CD (a criar)
-├── prompt.md              # direção do projeto
-├── situation.md           # este ficheiro
-└── README.md              # a criar
+├── 00-LEIA-ME.md, 01-especificacao.html   # dossier original (não alterar)
+├── conteudos/ maquete/ marca/ tecnico/    # referência
+├── docs/DEPLOY.md, docs/images/           # deploy + capturas do README
+├── .github/                               # ci.yml, deploy.yml, dependabot, PR template
+├── .claude/launch.json                    # previews: abt-site (3000), abt-build (5000)
+├── site/                                  # aplicação React (ver README §Estrutura)
+├── prompt.md · situation.md · README.md
 ```
+
+Ficheiros-chave para editar conteúdos:
+- `site/src/i18n/dictionaries/pt.js`: shell e home.
+- `site/src/i18n/dictionaries/pt-pages.js`: páginas internas.
+- `site/src/routes.js`: rotas e navegação. Também é a fonte do sitemap.
+- `site/src/lib/whatsapp.js`: número e mensagens.
 
 ---
 
 ## 8. Diário de bordo
 
 ### 2026-12-11 — Fase 0
+- Dossier lido; `prompt.md` e base do repositório.
 
-- Dossier lido integralmente.
-- `prompt.md` escrito com a arquitetura e os critérios.
-- Base do repositório preparada.
-- Confirmado que `create-react-app` já não cria projetos; o build CRA foi validado manualmente com `react-scripts@5.0.1` em Node 26.
-- Próximo marco: scaffold e design system.
+### 2026-12-11 — Fase 1 (construção)
+- Scaffold CRA, design system, layout, abertura imersiva, jornadas, home completa.
+- 19 páginas em PT, EN e FR, i18n, formulários, cookies, analytics, SEO, sitemap, `.htaccess`.
+- CI/CD (ci, deploy, dependabot).
+- Correções visuais:
+  - banner de cookies sobre o hero;
+  - legenda das histórias sobre o título;
+  - trama a cruzar logótipos;
+  - logo Foundation invisível no verde;
+  - LCP do PageHero.
+
+### 2026-12-11 — Fase 2 (documentação)
+- 10 capturas em `docs/images/`; README completo; `docs/DEPLOY.md`; este ficheiro atualizado.
+- Problemas de ambiente para o próximo agente:
+  - O Edge headless e o puppeteer não arrancam no sandbox. Para capturas, usar o painel do browser (preview `abt-build`) e copiar os JPG de `tool-results`.
+  - Não há Python. Usar scripts Node para edições em lote.
+  - O `npm install` em OneDrive é lento (> 10 min); correr em background.
 
 ---
 
@@ -132,16 +184,19 @@
 ```bash
 git status
 git log --oneline -15
-cd site && npm test -- --watchAll=false
-cd site && npm run build
+cd site && npm ci
+npm run lint
+npm run test:ci
+npm run build && npm run serve   # http://localhost:5000
 ```
 
 ---
 
 ## 10. Regras de handoff
 
-1. Atualiza a secção 1, 2, 3 e 8 antes de terminar a sessão.
+1. Antes de terminar a sessão, atualiza as secções 1, 2, 3 e 8.
 2. Regista decisões novas na secção 5 e bloqueios na secção 6.
-3. Não apagues trabalho de outro agente sem confirmar no histórico.
-4. Mantém o dossier original intacto.
-5. Cada marco fechado deve ter commit e atualização deste ficheiro.
+3. Um commit por feature ou fix, em Conventional Commits (`feat(scope):`, `fix(scope):`, `docs:` …).
+4. Não apagues trabalho de outro agente sem confirmar no histórico.
+5. Mantém o dossier original intacto. Nunca escrevas “em constituição” e nunca menciones as entidades proibidas (o CI verifica).
+6. Nada vai para produção sem a validação de Leslie DIBY.
