@@ -15,6 +15,7 @@ export const PAGES = {
   Accelerator: lazy(() => import('./foundation/Accelerator')),
   Desafios: lazy(() => import('./foundation/Desafios')),
   Event2026: lazy(() => import('./event/Event2026')),
+  EventGallery: lazy(() => import('./event/EventGallery')),
   Event2027: lazy(() => import('./event/Event2027')),
   About: lazy(() => import('./about/About')),
   Team: lazy(() => import('./about/Team')),

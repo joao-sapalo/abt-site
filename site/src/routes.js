@@ -20,6 +20,7 @@ export const ROUTES = [
   { path: 'foundation/accelerator', page: 'Accelerator', universe: 'foundation' },
   { path: 'foundation/desafios', page: 'Desafios', universe: 'foundation' },
   { path: 'evento/2026', page: 'Event2026', universe: 'event' },
+  { path: 'evento/2026/galeria', page: 'EventGallery', universe: 'event' },
   { path: 'evento/2027', page: 'Event2027', universe: 'event' },
   { path: 'sobre', page: 'About', universe: 'about' },
   { path: 'sobre/equipa', page: 'Team', universe: 'about' },
