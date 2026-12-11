@@ -191,8 +191,9 @@
 }
 
 .journey--story .journey__media .media__caption {
-  top: auto;
-  bottom: 230px;
+  top: calc(150px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+  max-width: calc(100% - 2 * var(--gutter));
 }
 
 .journey--story .journey__tap {
