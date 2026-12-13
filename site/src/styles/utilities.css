@@ -48,6 +48,17 @@
 
 .u-studio { background: var(--abt-encre); }
 .u-foundation { background: var(--abt-malachite); }
+
+/* Sand on malachite is 4.26:1, just under WCAG AA for body text: use white there. */
+.u-foundation,
+.phero--foundation {
+  color: #fff;
+}
+
+.u-foundation .lead,
+.phero--foundation .lead {
+  opacity: 1;
+}
 .u-event { background: var(--abt-nuit-2); }
 .u-night { background: var(--abt-nuit); }
 .u-sable { background: var(--abt-sable); color: var(--abt-nuit); }
