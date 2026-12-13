@@ -21,14 +21,14 @@ export default function Footer() {
             <p className="footer__sig">{t('footer.signature')}</p>
           </div>
           <div>
-            <h4>{t('footer.studio')}</h4>
+            <h2 className="footer__heading">{t('footer.studio')}</h2>
             <ul>
               <li><Link to={path('studio')}>{t('footer.studioLinks.offers')}</Link></li>
               <li><Link to={path('studio/portfolio')}>{t('footer.studioLinks.portfolio')}</Link></li>
             </ul>
           </div>
           <div>
-            <h4>{t('footer.foundation')}</h4>
+            <h2 className="footer__heading">{t('footer.foundation')}</h2>
             <ul>
               <li><Link to={path('foundation/academy')}>Academy</Link></li>
               <li><Link to={path('foundation/accelerator')}>Accelerator</Link></li>
@@ -36,7 +36,7 @@ export default function Footer() {
             </ul>
           </div>
           <div>
-            <h4>{t('footer.contact')}</h4>
+            <h2 className="footer__heading">{t('footer.contact')}</h2>
             <ul>
               <li>
                 <a href={whatsappLink()} target="_blank" rel="noopener noreferrer">

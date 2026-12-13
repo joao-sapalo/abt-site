@@ -15,7 +15,8 @@
   color: var(--abt-pierre);
 }
 
-.footer h4 {
+.footer__heading {
+  font-weight: 700;
   margin: 0 0 10px;
   font-size: 13px;
   letter-spacing: 0.12em;
