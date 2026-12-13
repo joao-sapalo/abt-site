@@ -14,11 +14,12 @@ export default function LangSwitcher() {
           to={`${switchLangPath(pathname, l)}${hash}`}
           hrefLang={l}
           lang={l}
-          aria-label={LANG_LABELS[l]}
+          title={LANG_LABELS[l]}
           aria-current={l === lang ? 'true' : undefined}
           className={l === lang ? 'is-current' : ''}
         >
-          {l.toUpperCase()}
+          <span aria-hidden="true">{l.toUpperCase()}</span>
+          <span className="sr-only">{LANG_LABELS[l]}</span>
         </Link>
       ))}
     </div>
