@@ -159,7 +159,9 @@ export default function DepthTunnel({ photos, logo, logoAlt, kicker, title, lead
                 tabIndex={-1}
                 aria-hidden="true"
               >
-                <img src={p.sm} alt="" width="640" height="360" decoding="async" />
+                {/* React 18 only passes the lowercase attribute through to the DOM. */}
+                {/* eslint-disable-next-line react/no-unknown-property */}
+                <img src={p.sm} alt="" width="640" height="360" decoding="async" fetchpriority={i < 2 ? 'high' : 'low'} />
                 <span className="tunnel__num">{p.id}</span>
               </button>
             );
