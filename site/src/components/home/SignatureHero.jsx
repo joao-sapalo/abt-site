@@ -38,6 +38,10 @@ export default function SignatureHero() {
     const W = stage.clientWidth;
     const H = stage.clientHeight;
     if (!W || !H) return;
+    // Rebuilding the mask forces a layout (getExtentOfChar): only redo it when
+    // the stage size changes or the web font finishes loading.
+    const key = `${W}x${H}:${document.fonts ? document.fonts.status : ''}`;
+    if (geo.current.key === key && geo.current.g && svg.contains(geo.current.g)) return;
     const fs = Math.min(W * 0.17, H * 0.26);
     const y1 = H * 0.42;
     const y2 = y1 + fs * 0.92;
@@ -87,7 +91,7 @@ export default function SignatureHero() {
     } catch (e) {
       /* jsdom / old engines */
     }
-    geo.current = { origin, g, cover };
+    geo.current = { origin, g, cover, key };
   }, []);
 
   const apply = useCallback(
