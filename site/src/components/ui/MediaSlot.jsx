@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useLightMode } from '../../context/LightModeContext';
+import { logoSize } from './Logo';
 import './MediaSlot.css';
 
 /**
@@ -60,7 +61,7 @@ export default function MediaSlot({
       {!image && !hasVideo && <div className="media__art" aria-hidden="true" />}
       {logo && !image && !hasVideo && (
         <div className="media__logo">
-          <img src={`${import.meta.env.BASE_URL}logos/${logo}`} alt={logoAlt} aria-hidden={logoAlt ? undefined : true} decoding="async" />
+          <img src={`${import.meta.env.BASE_URL}logos/${logo}`} {...logoSize(logo)} alt={logoAlt} aria-hidden={logoAlt ? undefined : true} decoding="async" />
         </div>
       )}
       {showCaption && caption && !image && !hasVideo && (

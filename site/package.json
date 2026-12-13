@@ -15,7 +15,8 @@
     "test:ci": "vitest run --passWithNoTests",
     "lint": "eslint src --max-warnings=0",
     "serve": "serve -s build -l 5000",
-    "prebuild": "node scripts/generate-sitemap.js",
+    "prebuild": "node scripts/logo-sizes.mjs && node scripts/generate-sitemap.js",
+    "logos": "node scripts/logo-sizes.mjs",
     "sitemap": "node scripts/generate-sitemap.js",
     "gallery": "node scripts/build-gallery.mjs"
   },

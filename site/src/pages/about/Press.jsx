@@ -4,6 +4,7 @@ import PageHero from '../../components/shared/PageHero';
 import Section from '../../components/shared/Section';
 import Pending from '../../components/shared/Pending';
 import Doors from '../../components/shared/Doors';
+import { logoSize } from '../../components/ui/Logo';
 import './About.css';
 
 const KIT = [
@@ -28,7 +29,7 @@ export default function Press() {
         <div className="press-logos">
           {KIT.map((k) => (
             <a key={k.file} className={k.bg} href={`${import.meta.env.BASE_URL}logos/${k.file}`} target="_blank" rel="noopener noreferrer">
-              <img src={`${import.meta.env.BASE_URL}logos/${k.file}`} alt={k.file.replace('.svg', '')} loading="lazy" />
+              <img src={`${import.meta.env.BASE_URL}logos/${k.file}`} {...logoSize(k.file)} alt={k.file.replace('.svg', '')} loading="lazy" />
               <span>{k.file}</span>
             </a>
           ))}
