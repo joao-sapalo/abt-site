@@ -102,3 +102,24 @@
 @media (max-width: 700px) {
   .who__photo { aspect-ratio: 1; }
 }
+
+/* Rendered only when near the viewport; sizes are typical heights so the scrollbar stays stable. */
+#prova {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1270px;
+}
+
+#sobre {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 650px;
+}
+
+@media (max-width: 700px) {
+  #prova {
+    contain-intrinsic-size: auto 1880px;
+  }
+
+  #sobre {
+    contain-intrinsic-size: auto 980px;
+  }
+}

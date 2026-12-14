@@ -71,3 +71,15 @@
   .doors__grid { grid-template-columns: minmax(0, 1fr); }
   .door { min-height: 180px; }
 }
+
+/* Rendered only when near the viewport; sizes are typical heights so the scrollbar stays stable. */
+.doors {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 520px;
+}
+
+@media (max-width: 700px) {
+  .doors {
+    contain-intrinsic-size: auto 770px;
+  }
+}

@@ -66,3 +66,15 @@
 @media (max-width: 420px) {
   .footer__grid { grid-template-columns: 1fr; }
 }
+
+/* Rendered only when near the viewport; sizes are typical heights so the scrollbar stays stable. */
+.footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 370px;
+}
+
+@media (max-width: 700px) {
+  .footer {
+    contain-intrinsic-size: auto 730px;
+  }
+}
