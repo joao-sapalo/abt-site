@@ -148,8 +148,8 @@
   backdrop-filter: blur(6px);
 }
 
-.hero__chip b { font-size: 15px; }
-.hero__chip span { font-size: 13px; opacity: 0.8; }
+.hero__chip b { font-size: 15px; line-height: 20px; }
+.hero__chip span { font-size: 13px; line-height: 18px; opacity: 0.8; }
 
 .hero__chip.is-on,
 .hero__chip:hover {
