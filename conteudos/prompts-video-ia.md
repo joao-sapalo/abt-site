@@ -1,6 +1,6 @@
-# Prompts vidéo IA — histoires Restaurante et Empresa
+# Prompts vidéo IA — histoires du site
 
-Version du 11 décembre 2026 · Agent Sites immersifs · à valider par Leslie DIBY avant production.
+Version du 11 décembre 2026 (Restaurante, Empresa), complétée le 15 décembre 2026 (Loja, Hotel, Foundation, vidéo d'ouverture) · à valider par Leslie DIBY avant production.
 
 Les prompts sont en anglais, la langue que les outils de vidéo IA comprennent le mieux. La phrase affichée à l'écran (en portugais) est ajoutée par le site, **jamais incrustée dans la vidéo**.
 
@@ -55,10 +55,68 @@ Objectif : montrer qu'un site immersif fait comprendre en quelques secondes **ce
 
 ---
 
-## Histoires suivantes (après validation de ces deux)
+## Histoire 3 · Loja (page Studio, onglet « Loja »)
 
-- **Loja** (5 plans) et **Hotel, site immersif** (5 plans) : textes déjà écrits dans la page Studio de la maquette ; prompts à rédiger ensuite.
-- **Foundation, le chemin d'un jeune** (5 plans) : à rédiger ensuite.
+Objectif : montrer qu'une petite boutique se met à vendre en ligne, du catalogue au colis. Personnage : la propriétaire, femme angolaise d'environ 35 ans, élégante et sûre d'elle ; une cliente d'environ 25 ans. Lieu : une boutique de sandales et de sacs à Luanda, étagères claires, bois, lumière de rue.
+
+| Plan | Phrase à l'écran (PT) | Prompt (EN) |
+|---|---|---|
+| L1 | Uma loja bonita. Ninguém a encontra online. | A small, beautifully arranged shop in Luanda selling leather sandals and handbags on light wooden shelves. The Angolan owner in her thirties tidies a display while, through the glass door, people walk past on the busy street without coming in. Slow push-in from the doorway. |
+| L2 | O catálogo no telemóvel dos clientes. | In the back seat of a Luanda taxi, a young Angolan woman in her twenties scrolls through a shop catalogue on her smartphone: product photos of sandals and handbags slide by. The city passes in the window, warm afternoon light. Close-up on the phone and her focused face. The screen has no readable text. |
+| L3 | Escolher, juntar ao carrinho. | Extreme close-up of the same smartphone: her thumb taps on a pair of tan leather sandals, the product photo enlarges, then she taps again and a small cart icon animates. Shallow depth of field, her smile softly blurred in the background. No readable text, no app logos. |
+| L4 | A encomenda chega no WhatsApp. | Back in the shop, the owner's phone on the counter vibrates and lights up with a new message notification. She picks it up, reads, and smiles. Natural light from the shop window, steady handheld camera. The notification shows no readable text and no app logo. |
+| L5 | A loja vende também online. | The owner carefully wraps the tan leather sandals in tissue paper and places them in a kraft paper bag, then hands the parcel to a young delivery rider at the shop door. Golden hour light, slow camera move from her hands to her proud face. |
+
+---
+
+## Histoire 4 · Hotel, site immersif (page Studio, onglet « Hotel »)
+
+Objectif : montrer qu'un site immersif fait vivre l'hôtel avant l'arrivée. Personnages : le directeur de l'hôtel, homme angolais d'environ 50 ans ; une voyageuse étrangère d'environ 35 ans. Lieu : un hôtel élégant fictif avec vue sur la baie de Luanda. Aucun hôtel réel reconnaissable, aucune enseigne ni logo.
+
+| Plan | Phrase à l'écran (PT) | Prompt (EN) |
+|---|---|---|
+| H1 | Um hotel magnífico. Um site que não o mostra. | In the elegant lobby of a fictional hotel overlooking the bay of Luanda, an Angolan hotel manager in his fifties looks at an old, dull website on a laptop at the reception desk: small grey photos, plain layout. Through the large windows behind him, the bay shines in the sun. Slow push-in. |
+| H2 | Filmamos o hotel como ele merece. | A small Angolan creative team films the same hotel: a camera on a gimbal glides through the lobby, a drone rises above the pool at sunset, a camera operator frames a bright room with sea view. Behind-the-scenes documentary feel. No hotel name, no logos. |
+| H3 | Uma visita imersiva, do hall à vista. | Close-up of a laptop screen showing an immersive hotel website: as a hand scrolls on the trackpad, the image glides from the lobby through a corridor into a room and out to the balcony with the bay view. The screen content has no readable text. |
+| H4 | Os viajantes descobrem-no antes de chegar. | In a café in Lisbon, with tiled façades and a tram passing outside, a European woman in her thirties explores the same immersive hotel website on her smartphone, eyes wide, delighted. Soft daylight, shallow depth of field. No readable text on screen. |
+| H5 | Damos forma à sua marca. | The same traveller arrives in the hotel lobby in Luanda with her suitcase; she stops, recognises the place she saw on her phone, and smiles. The manager welcomes her. Warm late-afternoon light, slow camera move around her. |
+
+---
+
+## Histoire 5 · Foundation, le chemin d'un jeune (accueil + page Foundation)
+
+Objectif : montrer le parcours gratuit de la ABT Foundation, de la formation au premier client. Personnage : un jeune Angolais d'environ 20 ans, vêtements simples et soignés, regard déterminé ; le même d'un plan à l'autre. Il n'est jamais présenté comme un vrai lauréat ni comme un projet réel du concours Jovens Talentos. Dignité avant tout : un jeune compétent et fier, jamais un « bénéficiaire ».
+
+| Plan | Phrase à l'écran (PT) | Prompt (EN) |
+|---|---|---|
+| F01 | Aprende no teu telemóvel, onde estiveres. | In a lively Luanda neighbourhood, a young Angolan man around twenty sits on a low wall in the late afternoon, earphones in, following a video lesson on his smartphone. Children play and neighbours chat in the soft background. Close-up on his focused face lit by the screen, then on the phone. No readable text, no app logos. |
+| F02 | Certifica-te. É grátis. | At night, in a small, tidy room lit by a desk lamp, the same young man finishes the lesson on his smartphone; a certificate with an abstract seal appears on the screen. He leans back and smiles quietly, proud. Slow push-in. The certificate has no readable text. |
+| F03 | Apresenta o teu projeto. | On a modern stage with warm spotlights, the same young man presents his project to a jury of three people seated at a table: behind him, a large screen shows an abstract prototype diagram. He speaks with confident gestures. Slow camera move from the jury to his face. No readable text, no logos, no event branding. |
+| F04 | Afina-o com um mentor. | In a bright co-working space in Luanda, the same young man and an Angolan mentor in her forties lean over a laptop and a small hardware prototype with wires; she points at the screen, he nods and adjusts a component. Natural daylight, documentary feel, close-up on their hands. No readable text. |
+| F05 | Vende. | In front of a small business in Luanda, the same young man shakes hands with his first customer, a shop owner in his fifties, who holds the finished device. Both smile. Golden hour light, slow camera move from the handshake to their faces. |
+
+---
+
+## Vidéo d'ouverture (accueil, M01)
+
+Rôle : l'image qui remplit les lettres « AFRICA BUILDS » en haut de la page d'accueil (le site la place derrière un masque en forme de lettres). Elle doit donc être lisible à travers des lettres : des formes nettes, du contraste, un mouvement lent et continu.
+
+- **Durée :** 8 s, en boucle parfaite (la dernière image rejoint la première), sans son.
+- **Formats :** 16:9 en 1920×1080 (ordinateur) et 9:16 en 1080×1920 (téléphone) ; poids final ≤ 1,5 Mo ; plus une image fixe WebP ≤ 150 Ko pour les téléphones en mode données légères.
+- **Prompt (EN) :**
+
+```
+Seamless 8-second loop. Slow, continuous camera glide over hands building in Luanda: a young Angolan woman's hands sketching a logo on paper next to a laptop, then hands soldering a small circuit board, then hands assembling a wooden frame, each shot dissolving smoothly into the next. Warm golden late-afternoon light, deep soft shadows, high contrast between light and shadow, rich textures of wood, paper and metal. No faces in close-up, no text, no logos. The movement never stops and the last frame matches the first for a perfect loop.
+```
+
+- **Variante plan aérien réel :** si Elísio dispose d'un plan de drone du Baobab Live, il remplace la vidéo IA (une image réelle vaut mieux). Dans ce cas, retirer la mention IA de l'en-tête.
+- **Intégration :** à la livraison, João branche la vidéo dans le hero (`SignatureHero`). Elle ne se lance pas en mode données légères.
+
+---
+
+## Histoire suivante
+
+- **ABT Desafios** (4 plans, D01 à D04) : la page Desafios n'a pas encore d'espace pour cette histoire. Prompts à rédiger quand l'espace sera créé.
 
 ## Points de vigilance
 

@@ -12,7 +12,7 @@ Data: 15 de dezembro de 2026. Feito no site a correr (as 20 páginas em PT), cru
 | Campos de texto em branco (aviso «A integrar») | **16** campos, em 16 páginas |
 | Dados técnicos em falta | 3 |
 
-Os prompts de 11 dos 26 vídeos estão escritos e esperam a validação da Leslie. Os outros 15, e o vídeo de abertura, ainda não têm prompt.
+Os prompts dos 26 vídeos e do vídeo de abertura estão escritos (`conteudos/prompts-video-ia.md`) e esperam a validação da Leslie. Falta só a história ABT Desafios, que ainda não tem lugar no site.
 
 ---
 
@@ -29,10 +29,10 @@ e 9:16 (720×1280), no máximo 1,5 MB por plano, e uma imagem fixa WebP de 150 K
 |---|---|---|---|---|
 | R1–R6 | Restaurante | Início + Studio | 6 | ✅ Escrito, por validar pela Leslie |
 | E1–E5 | Empresa (site imersivo) | Studio, separador «Empresa» | 5 | ✅ Escrito, por validar pela Leslie |
-| L1–L5 | Loja | Studio, separador «Loja» | 5 | ❌ Por escrever (textos do ecrã prontos) |
-| H1–H5 | Hotel (site imersivo) | Studio, separador «Hotel» | 5 | ❌ Por escrever (textos do ecrã prontos) |
-| F01–F05 | O caminho de um jovem | Início + Foundation | 5 | ❌ Por escrever |
-| M01 | Vídeo de abertura (8 s em loop) | Início, topo | 1 | ❌ Por escrever. Hoje mostra um gradiente animado |
+| L1–L5 | Loja | Studio, separador «Loja» | 5 | ✅ Escrito a 15/12, por validar pela Leslie |
+| H1–H5 | Hotel (site imersivo) | Studio, separador «Hotel» | 5 | ✅ Escrito a 15/12, por validar pela Leslie |
+| F01–F05 | O caminho de um jovem | Início + Foundation | 5 | ✅ Escrito a 15/12, por validar pela Leslie |
+| M01 | Vídeo de abertura (8 s em loop) | Início, topo | 1 | ✅ Escrito a 15/12, por validar. Hoje mostra um gradiente animado |
 
 Planos de cada história, como aparecem no ecrã:
 
@@ -111,8 +111,8 @@ das pessoas fotografadas.
 
 ## Ordem sugerida
 
-1. **Leslie valida** os prompts Restaurante e Empresa: são 11 vídeos que podem avançar já.
-2. **Escrever os prompts que faltam** (Loja, Hotel, Foundation, vídeo de abertura), no mesmo formato.
+1. **Leslie valida** os prompts (27 vídeos, em `conteudos/prompts-video-ia.md`); a produção pode começar logo a seguir.
+2. **Produzir os vídeos** e entregar 16:9 + 9:16 com a imagem fixa; o João comprime e integra.
 3. **Elísio:** retrato da Leslie, fotos da equipa, e a seleção das fotos do percurso do evento.
 4. **Autorizações de imagem** das fotos do evento: sem elas não se publica a galeria nem o percurso.
 5. **Textos da Leslie:** citação, biografia, equipa, conselho, contacto de imprensa e textos legais.
