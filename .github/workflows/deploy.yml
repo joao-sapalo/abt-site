@@ -8,6 +8,10 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Least privilege: the workflow can read the code, nothing else.
+permissions:
+  contents: read
+
 concurrency:
   group: deploy-production
   cancel-in-progress: false
@@ -72,10 +76,19 @@ jobs:
           PORT: ${{ secrets.VPS_PORT || '22' }}
           TARGET: ${{ secrets.VPS_PATH }}
           KEY: ${{ secrets.VPS_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
         run: |
           mkdir -p ~/.ssh && chmod 700 ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          # Verify the server's identity with its pinned host key (VPS_KNOWN_HOSTS),
+          # so a man-in-the-middle cannot receive the site or the key.
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::VPS_KNOWN_HOSTS is not set: trusting the host key on first use. See docs/DEPLOY.md"
+            ssh-keyscan -p "$PORT" -H "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          fi
+          chmod 600 ~/.ssh/known_hosts
           SSH="ssh -i ~/.ssh/deploy_key -p $PORT -o StrictHostKeyChecking=yes"
           STAMP=$(date +%Y%m%d-%H%M%S)
           # Keep a compressed backup of the live site (last 5 kept)
@@ -84,12 +97,13 @@ jobs:
             --exclude '.well-known/' --exclude 'cgi-bin/' --exclude '.user.ini' \
             -e "$SSH" site/build/ "$USER@$HOST:$TARGET/"
           $SSH "$USER@$HOST" "find '$TARGET' -type d -exec chmod 755 {} + && find '$TARGET' -type f -exec chmod 644 {} +"
-          rm -f ~/.ssh/deploy_key
+          rm -f ~/.ssh/deploy_key ~/.ssh/known_hosts
 
       # ---- FTP (shared cPanel without SSH) ----
       - name: Deploy with FTP
         if: env.DEPLOY_METHOD == 'ftp'
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        # Third-party action pinned to the exact v4.3.5 commit, so a moved tag cannot inject code
+        uses: SamKirkland/FTP-Deploy-Action@8e83cea8672e3fbcbb9fdafff34debf6ae4c5f65 # v4.3.5
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}

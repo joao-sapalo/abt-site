@@ -49,8 +49,11 @@ Testar a ligação: `ssh -i abt_deploy -p 22 utilizador@servidor "echo ok"`.
 | `VPS_PORT` | `22` (opcional) |
 | `VPS_PATH` | `/home/utilizador/public_html` |
 | `VPS_SSH_KEY` | conteúdo **completo** de `abt_deploy` (privada) |
+| `VPS_KNOWN_HOSTS` | impressão digital do servidor (recomendado, ver abaixo) |
 
 Depois de copiada para o GitHub, a chave privada local pode ser apagada.
+
+`VPS_KNOWN_HOSTS` garante que o deploy só envia o site e a chave para **o seu** servidor, e não para um impostor no caminho. Obtém-se a partir de um computador de confiança com `ssh-keyscan -p 22 servidor.exemplo.ao`; confirme a impressão digital no painel do fornecedor antes de a colar. Sem este segredo, o workflow aceita a chave que o servidor apresentar e mostra um aviso.
 
 ### 1.4 Variáveis (*… → Variables*)
 
@@ -122,6 +125,8 @@ npm run build
 - [ ] `http://` passa a `https://`.
 - [ ] `/sitemap.xml` e `/robots.txt` respondem.
 - [ ] Em modo anónimo: banner de cookies, formulários e botões WhatsApp funcionam.
+- [ ] Cabeçalhos de segurança: `curl -sI https://dominio/pt` mostra `content-security-policy`, `strict-transport-security` e `x-frame-options`. Pode confirmar a nota em securityheaders.com.
+- [ ] `https://dominio/.git/config`, `https://dominio/.env` e `https://dominio/static/js/main.js.map` respondem 403 ou 404.
 
 ## Site numa subpasta
 
