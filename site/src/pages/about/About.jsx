@@ -8,6 +8,9 @@ import Doors from '../../components/shared/Doors';
 import { AboutTeaser } from '../../components/home/HomeSections';
 import Logo from '../../components/ui/Logo';
 import Button from '../../components/ui/Button';
+import { Numbers } from '../../components/home/Stats';
+import TeamGallery from '../../components/team/TeamGallery';
+import { STAFF } from '../../data/team';
 import './About.css';
 
 export default function About() {
@@ -28,9 +31,26 @@ export default function About() {
       <Section tone="night">
         <Pending>{p('bioPending')}</Pending>
       </Section>
-      <Section tone="event" title={p('boardTitle')}>
-        <div style={{ marginTop: 28 }}>
-          <Pending>{p('boardPending')}</Pending>
+      <Section tone="event" title={p('storyTitle')}>
+        <ol className="story">
+          {p('story').map((s, i) => (
+            <li key={s.when} className="story__step" style={{ '--i': i }}>
+              <span className="story__when">{s.when}</span>
+              <h3 className="story__title">{s.title}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+      <Section tone="night" title={p('numbersTitle')}>
+        <Numbers />
+      </Section>
+      <Section tone="event" title={p('teamTitle')}>
+        <TeamGallery members={STAFF.slice(0, 4)} filters={false} />
+        <div className="row" style={{ marginTop: 28 }}>
+          <Link className="link-underline" to={path('sobre/equipa')}>
+            {p('teamLink')} →
+          </Link>
         </div>
       </Section>
       <Section tone="night" title={p('orgTitle')}>

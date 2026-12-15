@@ -284,6 +284,26 @@ const pages = {
       { name: 'O evento anual', text: 'Luanda, junho de 2027.', logo: 'africa-builds-tech_evenement-2027_dark.svg', to: 'evento/2027', tone: 'event' },
     ],
     intellico: 'A 1.ª edição, em 2026, foi levada a cabo pela Intellico.',
+    storyTitle: "O nosso percurso",
+    story: [
+      {
+        when: "27 e 28 de novembro de 2026",
+        title: "A 1.ª edição, em Luanda.",
+        text: "Levada a cabo pela Intellico, com a União Africana e o AMDC como parceiros oficiais. O Summit no Hotel InterContinental, o Baobab Live na Praça da Família.",
+      },
+      {
+        when: "Hoje",
+        title: "Três frentes, todo o ano.",
+        text: "O ABT Studio cria marcas, sites e aplicações. A ABT Foundation forma jovens com a ABT Academy, acompanha os 16 projetos do concurso Jovens Talentos no ABT Accelerator e põe equipas de estudantes a resolver desafios de empresas com o ABT Desafios.",
+      },
+      {
+        when: "Junho de 2027",
+        title: "A 2.ª edição, em Luanda.",
+        text: "Dois momentos: o Summit e o Live. Datas, locais e programa completo: a anunciar.",
+      },
+    ],
+    numbersTitle: "A 1.ª edição em números",
+    teamLink: "Conhecer toda a equipa e o conselho",
     partnersTitle: 'Parceiros oficiais 2026',
     pressTitle: 'Imprensa',
     pressText: 'Kit de imprensa: logótipos, fotos e ficha. Contacto de imprensa a confirmar.',
@@ -293,8 +313,29 @@ const pages = {
 
   team: {
     seoTitle: 'Equipa · Sobre nós',
+    seoDescription: 'Conheça as pessoas que fazem o Africa Builds Tech: o evento, o ABT Studio e a ABT Foundation.',
     title: 'A equipa.',
     lead: 'Quem faz o Africa Builds Tech, todos os dias.',
+    teamLead: 'O evento, o ABT Studio e a ABT Foundation. Toque num cartão para conhecer cada pessoa.',
+    morePending: 'Os restantes membros da equipa são apresentados à medida que cada pessoa dá o seu acordo escrito (nome, função, texto e fotografia).',
+    filterLabel: 'Filtrar a equipa por área',
+    all: 'Todos',
+    profile: 'Ver perfil',
+    prev: 'Pessoa anterior',
+    next: 'Pessoa seguinte',
+    close: 'Fechar o perfil',
+    areas: {
+      direcao: 'Direção',
+      evento: 'Evento',
+      studio: 'ABT Studio',
+      foundation: 'ABT Foundation',
+      tecnologia: 'Tecnologia',
+      comunicacao: 'Comunicação',
+      conselho: 'Conselho',
+    },
+    joinTitle: 'Construir connosco.',
+    joinText: 'Profissionais, voluntários, universidades e empresas: fale connosco.',
+    joinCta: 'Falar connosco',
   },
 
   press: {
