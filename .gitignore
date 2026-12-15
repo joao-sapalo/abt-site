@@ -37,3 +37,7 @@ Desktop.ini
 *.tmp
 *.bak
 .cache/
+
+# Team photo originals (may carry GPS/camera metadata); only optimised copies are published
+site/equipa-fotos/*
+!site/equipa-fotos/LEIA-ME.md
