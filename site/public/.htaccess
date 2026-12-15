@@ -1,12 +1,30 @@
 # Africa Builds Tech — Apache / cPanel
 # SPA fallback, 301 redirects, HTTPS, compression, cache and security headers.
+# The site is static (no database, no server code): the server only hands out files.
 
 Options -Indexes -MultiViews
 DirectoryIndex index.html
+ServerSignature Off
+
+# Never serve source maps, backups, logs or config files if one ever lands here
+<FilesMatch "\.(map|bak|old|orig|swp|log|ini|sh|sql|env|lock|ya?ml|md)$">
+  Require all denied
+</FilesMatch>
+
+# Requests have no business sending large bodies to a static site
+LimitRequestBody 102400
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
+
+  # Never serve hidden files (.git, .env, .htaccess...) except /.well-known (SSL checks)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/
+  RewriteRule (^|/)\. - [F,L]
+
+  # Static site: only read requests are meaningful
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD|OPTIONS)$
+  RewriteRule ^ - [R=405,L]
 
   # Force HTTPS (behind proxies too)
   RewriteCond %{HTTPS} !=on
@@ -63,8 +81,18 @@ DirectoryIndex index.html
   <FilesMatch "(index\.html|service-worker\.js|asset-manifest\.json)$">
     Header set Cache-Control "no-cache, no-store, must-revalidate"
   </FilesMatch>
+  # Security headers
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set X-Frame-Options "SAMEORIGIN"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set X-Frame-Options "DENY"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set Cross-Origin-Resource-Policy "same-origin"
+  # HTTPS only, for a year, once a visitor has reached the site over HTTPS
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+  # Only this site's own scripts, styles, fonts and images may load or run.
+  # If an external form endpoint or analytics is added, list its domain in connect-src / script-src.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
 </IfModule>
